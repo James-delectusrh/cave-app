@@ -187,7 +187,7 @@ form label{display:block;font-size:12px;color:var(--mute)}
 form input,form select,form textarea{display:block;width:100%;font:inherit;margin-top:3px;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:#fff}
 form .full{grid-column:1/-1}
 form textarea{min-height:62px;resize:vertical}
-.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#2b2326;color:#fff;padding:10px 16px;border-radius:10px;z-index:50;font-size:14px}
+.toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);background:#2b2326;color:#fff;padding:10px 16px;border-radius:10px;z-index:99999;font-size:14px;max-width:90vw;box-shadow:0 4px 14px #0004}
 .banner{background:#fbecd9;border-bottom:1px solid #efd0a8;padding:10px 20px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 @media(max-width:640px){form .g{grid-template-columns:1fr}.kv{grid-template-columns:100px 1fr}.row{grid-template-columns:88px 1fr;padding:12px}.thumb,.ph{width:88px;height:120px}}
 .ro #btnOpen,.ro #btnExport,.ro [data-add],.ro .acts button,.ro dialog .df button:not([data-close]){display:none!important}
@@ -1199,7 +1199,7 @@ async function artRead(uri) {
 }
 const PPROBE = new Set();
 let photoQ = Promise.resolve(), photoBase = '', photoOk = 0, photoErr = '', photoLast = '';
-const BUILD = 'v50-gh';
+const BUILD = 'v51-gh';
 const photoLog = [];
 function photoBanner() {
   let d = document.getElementById('pdbg');
