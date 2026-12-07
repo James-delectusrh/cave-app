@@ -916,7 +916,7 @@ function ficheBody(v, isCave) {
     fact('Garde', gtxt, true), ...(isCave ? [fact('Emplacement', esc(v.emplacement))] : [fact('Lieu', esc(v.lieu))]),
     fact(isCave ? 'Prix payé' : 'Prix indicatif', v.prix != null ? eur(v.prix) : '', true), fact('Estimation', pxRange(v), true)].join('');
   const det = (t, body) => `<details class="sc"><summary>${t}</summary>${body}</details>`;
-  const left = `<div class="hero">${canWrite ? `<div class="hphoto" data-photoid="${esc(v.id)}" title="Cliquer pour changer la photo" style="cursor:pointer;position:relative">${visuel(v)}<span style="position:absolute;right:6px;bottom:6px;background:#000a;color:#fff;border-radius:8px;padding:2px 6px;font-size:13px">📷</span></div>` : visuel(v)}<div><div class="dom">${esc(v.domaine || '')}</div><h2>${title(v)}</h2>${origine(v, true)}
+  const left = `<div class="hero">${canWrite ? `<div class="hphoto" data-photoid="${esc(v.id)}" title="Cliquer pour changer la photo" style="cursor:pointer;position:relative">${visuel(v)}<span style="position:absolute;right:6px;bottom:6px;background:#000a;color:#fff;border-radius:8px;padding:2px 6px;font-size:13px">📷</span></div>` : visuel(v)}<div><div class="dom">${esc(v.domaine || '')}</div><h2>${title(v)}</h2>${origine(v, true)}${photoSrc(v) ? `<div style="margin:6px 0"><button type="button" data-copyphoto="${esc(v.id)}" title="Copier la photo pour la retravailler">📋 Copier la photo</button> <button type="button" data-savephoto="${esc(v.id)}" title="Choisir le dossier et le nom du fichier">💾 Enregistrer sous…</button></div>` : ''}
     <div class="pill"><i style="background:${colorOf(v.categorie)}"></i>${esc(v.categorie || '')}${isCave ? ' · <b>' + v.quantite + '</b> en cave' : ' · 🗓 ' + fmtDate(v.date)}${rate(v)}</div>
     ${g.label ? `<div class="tags"><span class="tag ${g.cls}">${g.label}</span></div>` : ''}</div></div>` +
     (v.aVerifier ? `<div class="warnbox"><b>Fiche à vérifier.</b> ${esc(v.notes || '')}</div>` : '') +
@@ -1196,7 +1196,7 @@ async function artRead(uri) {
 }
 const PPROBE = new Set();
 let photoQ = Promise.resolve(), photoBase = '', photoOk = 0, photoErr = '', photoLast = '';
-const BUILD = 'v47-gh';
+const BUILD = 'v50-gh';
 const photoLog = [];
 function photoBanner() {
   let d = document.getElementById('pdbg');
@@ -1324,6 +1324,40 @@ document.addEventListener('click', async e => {
   } catch (err) { if (err.name !== 'AbortError') say('Échec : ' + (err.message || err.name)); else tip.remove(); }
   setTimeout(() => tip.remove(), 4000);
 });
+
+async function photoBlob(v) {
+  const p = String(v.photo || '');
+  if (p && LIVE[p]) return (await fetch(LIVE[p])).blob();
+  if (p && canWrite) { const dir = await photoDir(() => {}); const fh = await (await dir.getDirectoryHandle('photos')).getFileHandle(p.replace(/^photos\//, '')); return fh.getFile(); }
+  const u = photoSrc(v); if (!u) throw new Error('pas de photo'); return (await fetch(u)).blob();
+}
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-copyphoto]'); if (!b) return;
+  const v = [...data.vins, ...(data.historique || [])].find(x => x.id === b.dataset.copyphoto); if (!v) return;
+  try {
+    const blob = await photoBlob(v), bmp = await createImageBitmap(blob), c = document.createElement('canvas'); c.width = bmp.width; c.height = bmp.height; c.getContext('2d').drawImage(bmp, 0, 0);
+    const png = await new Promise(r => c.toBlob(r, 'image/png'));
+    await navigator.clipboard.write([new ClipboardItem({ 'image/png': png })]); toast('Photo copiée ✓ — Ctrl+V pour la coller');
+  } catch (err) {
+    try { const blob = await photoBlob(v), a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = (v.photo || 'photo.jpg').split('/').pop(); document.body.appendChild(a); a.click(); a.remove(); toast('Photo téléchargée'); }
+    catch (e2) { if (!photoRemote(v)) toast('Copie impossible : ' + (e2.message || 'photo non accessible')); }
+  }
+});
+
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-savephoto]'); if (!b) return;
+  const v = [...data.vins, ...(data.historique || [])].find(x => x.id === b.dataset.savephoto); if (!v) return;
+  try {
+    const blob = await photoBlob(v), name = (String(v.photo || '').split('/').pop()) || ((v.nom || 'vin') + '.jpg').replace(/[^\w.\- ]+/g, '');
+    if (window.showSaveFilePicker) {
+      const ext = (name.match(/\.(\w+)$/) || [, 'jpg'])[1].toLowerCase(), mt = ext === 'png' ? 'image/png' : ext === 'webp' ? 'image/webp' : 'image/jpeg';
+      const h = await showSaveFilePicker({ suggestedName: name, types: [{ description: 'Image', accept: { [mt]: ['.' + ext] } }] });
+      const w = await h.createWritable(); await w.write(blob); await w.close(); toast('Photo enregistrée ✓');
+    } else { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); toast('Photo téléchargée'); }
+  } catch (err) { if (err && err.name === 'AbortError') return; if (!photoRemote(v)) toast('Enregistrement impossible : ' + (err.message || 'photo non accessible')); }
+});
+
+function photoRemote(v) { const u = photoSrc(v); if (/^https:\/\//.test(u)) { window.open(u, '_blank', 'noopener'); toast('Photo Vivino : elle s\'ouvre dans un nouvel onglet — clic droit puis « Enregistrer l\'image sous… »'); return true; } return false; }
 </script>
 </body>
 </html>
