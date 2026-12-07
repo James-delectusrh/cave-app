@@ -138,6 +138,7 @@ main.wide{max-width:1840px}
 dialog[open]{animation:dlgIn .22s ease-out}@keyframes dlgIn{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
 .epuise{margin-top:8px;font-size:13px;color:#8a5a14;background:#fbf0dc;border-radius:8px;padding:5px 9px;display:inline-block}
 .tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.qtyb{display:inline-block;background:var(--acc);color:#fff;border-radius:999px;padding:1px 10px;font-weight:700;font-size:14px;margin-left:8px;vertical-align:middle;white-space:nowrap}
 .tag{font-size:12px;border-radius:6px;padding:2px 7px;background:#f1ebe6;color:#55484d}
 .tag.ok{background:#e1f2e8;color:var(--ok)}.tag.warn{background:#fbecd9;color:#9a5d12}.tag.bad{background:#f9dcda;color:var(--bad)}.tag.info{background:#dcebf7;color:var(--info)}
 .qty{display:flex;align-items:center;gap:8px}
@@ -413,6 +414,8 @@ function exportCsv() {
 /* ---------- logique métier ---------- */
 const vinById = id => data.vins.find(v => v.id === id);
 const sameV = (a, b) => (a.nom || '').trim().toLowerCase() === (b.nom || '').trim().toLowerCase() && (a.domaine || '').trim().toLowerCase() === (b.domaine || '').trim().toLowerCase() && (a.millesime ?? null) === (b.millesime ?? null);
+const hq = h => Math.max(1, Math.round(Number(h && h.quantite) || 1));
+const hsum = L => L.reduce((a, h) => a + hq(h), 0);
 const histosOf = v => data.historique.filter(h => h.vinId === v.id || sameV(h, v));
 function lastDrunk(v) { const d = histosOf(v).map(h => h.date || '').filter(Boolean).sort().pop(); return d || ''; }
 function garde(v) {
@@ -456,15 +459,15 @@ function renderStats() {
   const refs = data.vins.filter(v => v.quantite > 0).length;
   const val = data.vins.reduce((s, v) => s + (pxEff(v) != null ? pxEff(v) * v.quantite : 0), 0);
   const noPrice = data.vins.filter(v => v.quantite > 0 && pxEff(v) == null).length;
-  const H = data.historique, hv = H.filter(h => pxEff(h) != null), hval = hv.reduce((a, h) => a + pxEff(h), 0);
+  const H = data.historique, hv = H.filter(h => pxEff(h) != null), hval = hv.reduce((a, h) => a + pxEff(h) * hq(h), 0);
   const hrefs = H.filter((h, i) => H.findIndex(z => sameV(z, h)) === i).length;
   const st = (n, l) => `<div class="stat"><b>${n}</b><span>${l}</span></div>`;
   const row = (tb, lab, a1, a2, a3, a4) => `<button class="srow" data-tab="${tb}"><i>${lab}</i>${st(a1, 'bouteilles')}${st(a2, 'références')}${st(a3, a4)}</button>`;
   $('#stats').innerHTML = row('cave', 'Ma cave', bt, refs, eur(val), 'valeur' + (noPrice ? ' (' + noPrice + ' sans prix)' : '')) +
-    row('histo', 'Mes vins bus', H.length, hrefs, eur(hval), 'dépensés' + (H.length - hv.length ? ' (' + (H.length - hv.length) + ' sans prix)' : '')) + hbars();
+    row('histo', 'Mes vins bus', hsum(H), hrefs, eur(hval), 'dépensés' + (hsum(H) - hsum(hv) ? ' (' + (hsum(H) - hsum(hv)) + ' sans prix)' : '')) + hbars();
 }
 function renderTabs() {
-  const T = [['cave', 'Ma cave (' + data.vins.reduce((a, v) => a + (v.quantite > 0 ? v.quantite : 0), 0) + ')'], ['boire', 'À boire (' + data.vins.reduce((a, v) => a + (v.quantite > 0 && ['past', 'soon', 'now'].includes(garde(v).k) ? v.quantite : 0), 0) + ')'], ['carte', 'Carte'], ['histo', 'Mes vins bus (' + data.historique.length + ')'], ['envies', 'Envies (' + data.envies.length + ')']];
+  const T = [['cave', 'Ma cave (' + data.vins.reduce((a, v) => a + (v.quantite > 0 ? v.quantite : 0), 0) + ')'], ['boire', 'À boire (' + data.vins.reduce((a, v) => a + (v.quantite > 0 && ['past', 'soon', 'now'].includes(garde(v).k) ? v.quantite : 0), 0) + ')'], ['carte', 'Carte'], ['histo', 'Mes vins bus (' + hsum(data.historique) + ')'], ['envies', 'Envies (' + data.envies.length + ')']];
   $('#tabs').innerHTML = T.map(([k, l]) => `<button data-tab="${k}" class="${tab === k ? 'on' : ''}">${l}</button>`).join('');
 }
 function matches(v) {
@@ -473,7 +476,7 @@ function matches(v) {
   return q.toLowerCase().split(/\s+/).every(w => s.includes(w));
 }
 function epuiseHtml(v) {
-  const n = histosOf(v).length, d = lastDrunk(v);
+  const n = hsum(histosOf(v)), d = lastDrunk(v);
   return `<div class="epuise">Épuisé${d ? ' · dernière bouteille bue le ' + fmtDate(d) : ''}${n ? ' · ' + n + ' bue' + (n > 1 ? 's' : '') + ' au total' : ''}</div>
   <div class="acts"><button class="pri" data-rachat="${esc(v.id)}" title="Remettre des bouteilles en cave avec cette fiche">↻ Racheter</button><button data-v2envie="${esc(v.id)}" title="Mettre dans mes envies d'achat">♡ Envie</button></div>`;
 }
@@ -703,7 +706,7 @@ function viewCarte() {
   setCountry(carteCountry);
   let items = [];
   if (carteMode === 'cave') data.vins.filter(v => v.quantite > 0).forEach(v => items.push({ k: 'v', v, w: v.quantite }));
-  if (carteMode === 'histo') data.historique.forEach(h => items.push({ k: 'h', v: h, w: 1 }));
+  if (carteMode === 'histo') data.historique.forEach(h => items.push({ k: 'h', v: h, w: hq(h) }));
   const fq = String(q || '').trim(), fc = fCep;
   const zInfoTxt = k => norm([(ZONES.find(z => z[0] === k) || [])[1], ...(INFO[k] ? [...INFO[k].r, ...INFO[k].b, ...INFO[k].a] : []), ...(ANNU[k] ? ANNU[k].groups.flatMap(g => [g[0], ...g[1].map(x => x[0] + ' ' + x[1])]) : [])].join(' '));
   const cepOk = k => !fc || (INFO[k] && [...INFO[k].r, ...INFO[k].b].some(c => norm(c).includes(norm(fc))));
@@ -833,7 +836,7 @@ function viewBoire() {
 function viewHisto() {
   const base = data.historique;
   const regs = [...new Set(base.map(h => h.region).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'fr'));
-  const count = c => base.filter(h => h.categorie === c).length;
+  const count = c => hsum(base.filter(h => h.categorie === c));
   const CMP = { 'date-desc': (a, b) => (b.date || '').localeCompare(a.date || ''), 'date-asc': (a, b) => (a.date || '').localeCompare(b.date || ''), nom: byStr('nom'), domaine: byStr('domaine'), categorie: byStr('categorie'), region: byStr('region'), note: byNum('noteVivino', -1), 'millesime-asc': byNum('millesime', 1), 'millesime-desc': byNum('millesime', -1), fiche: (a, b) => ficheScore(a, false).pct - ficheScore(b, false).pct };
   const L = base.filter(h => (!hCat || h.categorie === hCat) && (!hReg || h.region === hReg) && matches(h)).sort(CMP[hSort] || CMP['date-desc']);
   const groupOf = h => hSort.startsWith('date') ? (/^\d{4}-\d{2}/.test(h.date || '') ? new Date(h.date.slice(0, 7) + '-01T12:00:00').toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' }) : 'Sans date')
@@ -843,18 +846,18 @@ function viewHisto() {
    <select id="hSort">${opt('date-desc', 'Tri : date (récent d\'abord)')}${opt('date-asc', 'Tri : date (ancien d\'abord)')}${opt('nom', 'Tri : nom')}${opt('domaine', 'Tri : domaine')}${opt('categorie', 'Tri : couleur')}${opt('region', 'Tri : région')}${opt('note', 'Tri : note Vivino')}${opt('millesime-desc', 'Tri : millésime (récent)')}${opt('millesime-asc', 'Tri : millésime (ancien)')}${opt('fiche', 'Tri : fiche la moins complète')}</select>
    <select id="hReg"><option value="">Toutes les régions</option>${regs.map(r => `<option value="${esc(r)}" ${hReg === r ? 'selected' : ''}>${esc(r)}</option>`).join('')}</select>
    ${vueBtn()}<button class="pri" data-add="histo">+ Vin bu (hors cave)</button>${canWrite && !ARCH.length ? `<button data-act="arch" title="Charge vivino-archive.json (historique des scans Vivino)">📥 ${archMsg === 'reconnect' ? 'Reconnecter l\'archive Vivino' : 'Archive Vivino'}</button>` : ''}</div>
-   <div class="chips"><button class="chip ${!hCat ? 'on' : ''}" data-hcat="">Toutes (${base.length})</button>${cats().filter(c => count(c) > 0 || c === hCat).map(c => `<button class="chip ${hCat === c ? 'on' : ''}" data-hcat="${esc(c)}"><i style="background:${colorOf(c)}"></i>${esc(c)} (${count(c)})</button>`).join('')}</div>`;
+   <div class="chips"><button class="chip ${!hCat ? 'on' : ''}" data-hcat="">Toutes (${hsum(base)})</button>${cats().filter(c => count(c) > 0 || c === hCat).map(c => `<button class="chip ${hCat === c ? 'on' : ''}" data-hcat="${esc(c)}"><i style="background:${colorOf(c)}"></i>${esc(c)} (${count(c)})</button>`).join('')}</div>`;
   if (!L.length) return html + '<div class="empty-msg">' + (base.length ? 'Aucun résultat avec ces filtres.' : 'Aucune bouteille bue enregistrée.') + '</div>';
   let last = null, rows = '';
   L.forEach(h => {
     const g = groupOf(h);
     if (g !== null && g !== last) { rows += `<div class="sec">${esc(g)}</div>`; last = g; }
-    rows += `<div class="row" data-hfiche="${esc(h.id)}">${visuel(h)}<div><div class="dom">${esc(h.domaine || '')}</div><div class="t" data-hfiche="${esc(h.id)}">${title(h)}</div>${origine(h)}
+    rows += `<div class="row" data-hfiche="${esc(h.id)}">${visuel(h)}<div><div class="dom">${esc(h.domaine || '')}</div><div class="t" data-hfiche="${esc(h.id)}">${title(h)}${hq(h) > 1 ? '<span class="qtyb">× ' + hq(h) + '</span>' : ''}</div>${origine(h)}
       <div class="pill"><i style="background:${colorOf(h.categorie)}"></i>${esc(h.categorie || '')}${pxShort(h) ? ' · <span class="px">' + pxShort(h) + '</span>' : ''}${rate(h)}</div><div class="s">🗓 ${fmtDate(h.date)}</div>${h.lieu ? `<div class="s">📍 ${esc(h.lieu)}</div>` : ''}${h.note ? `<div class="s" style="color:var(--ink)">« ${esc(h.note)} »</div>` : ''}
       <div class="tags">${h.vinId ? '' : '<span class="tag">Hors cave</span>'}${h.aVerifier ? '<span class="tag warn">Fiche à vérifier</span>' : ''}${scoreBadge(h, false)}</div>
       <div class="acts"><button data-h2envie="${esc(h.id)}" title="Ajouter ce vin à mes envies">♡ Envie</button><button class="pri" data-h2qty="${esc(h.id)}" title="Ajouter des bouteilles à ma cave">+ Cave</button></div></div></div>`;
   });
-  return html + `<div class="s" style="margin:0 0 8px;color:var(--mute)">${L.length} sur ${base.length} bouteille(s) bue(s)</div><div class="${listCls()}">${rows}</div>`;
+  return html + `<div class="s" style="margin:0 0 8px;color:var(--mute)">${hsum(L)} sur ${hsum(base)} bouteille(s) bue(s)</div><div class="${listCls()}">${rows}</div>`;
 }
 function viewEnvies() {
   return `<div class="tools">${vueBtn()}<button class="pri" data-add="envie">+ Ajouter une envie</button></div>` +
@@ -941,7 +944,7 @@ function openForm(kind, v, isNew) {
   v = v || {};
   const isCave = kind === 'vin';
   const extra = isCave ? F('quantite', 'Quantité', v.quantite ?? 1, { type: 'number' }) + F('emplacement', 'Emplacement', v.emplacement) + F('prix', 'Prix payé (€)', v.prix, { step: 'any' }) + F('prixMin', 'Estimation min (€)', v.prixMin, { step: 'any' }) + F('prixMax', 'Estimation max (€)', v.prixMax, { step: 'any' }) + F('gardeDe', 'Garde : de (année)', v.gardeDe, { type: 'number' }) + F('gardeA', 'Garde : à (année)', v.gardeA, { type: 'number' })
-    : F('date', 'Date', v.date || today(), { type: 'date' }) + F('lieu', 'Lieu', v.lieu) + F('prix', 'Prix indicatif (€)', v.prix, { step: 'any' }) + F('prixMin', 'Estimation min (€)', v.prixMin, { step: 'any' }) + F('prixMax', 'Estimation max (€)', v.prixMax, { step: 'any' }) + F('note', 'Ma note', v.note, { full: true, area: true });
+    : F('date', 'Date', v.date || today(), { type: 'date' }) + F('quantite', 'Nombre de bouteilles bues', v.quantite ?? 1, { type: 'number' }) + F('lieu', 'Lieu', v.lieu) + F('prix', 'Prix indicatif (€)', v.prix, { step: 'any' }) + F('prixMin', 'Estimation min (€)', v.prixMin, { step: 'any' }) + F('prixMax', 'Estimation max (€)', v.prixMax, { step: 'any' }) + F('note', 'Ma note', v.note, { full: true, area: true });
   openDlg(`<form id="frm" data-kind="${kind}" data-id="${esc(v.id || '')}" data-new="${isNew ? 1 : ''}"><div class="dh"><h2>${isNew ? 'Ajouter' : 'Modifier'} — ${isCave ? 'vin en cave' : 'vin bu'}</h2><button type="button" data-close>✕</button></div><div class="db"><div class="g">
   ${F('nom', 'Nom de la cuvée *', v.nom, { req: true })}${F('domaine', 'Domaine / producteur', v.domaine)}${F('appellation', 'Appellation', v.appellation)}
   <label>Catégorie<input name="categorie" value="${esc(v.categorie)}" list="catl"><datalist id="catl">${cats().map(c => `<option value="${esc(c)}">`).join('')}</datalist></label>
@@ -959,7 +962,7 @@ function readForm(f) {
   const o = { nom: g('nom'), domaine: g('domaine'), appellation: g('appellation'), categorie: g('categorie'), millesime: num(g('millesime')), region: g('region'), pays: g('pays'), cepages: g('cepages'), alcool: num(g('alcool')), service: g('service'), photo: g('photo'),
     description: g('description'), degustation: g('degustation'), accords: lines(g('accords')), sources: lines(g('sources')), notes: g('notes'), aVerifier: f.elements.aVerifier.checked, gardeEstimee: f.elements.gardeEstimee.checked, prix: num(g('prix')), prixMin: num(g('prixMin')), prixMax: num(g('prixMax')), noteVivino: num(g('noteVivino')), avisVivino: num(g('avisVivino')) };
   if (f.dataset.kind === 'vin') Object.assign(o, { quantite: Math.max(0, num(g('quantite')) ?? 0), emplacement: g('emplacement'), gardeDe: num(g('gardeDe')), gardeA: num(g('gardeA')) });
-  else Object.assign(o, { date: g('date') || today(), lieu: g('lieu'), note: g('note') });
+  else Object.assign(o, { date: g('date') || today(), lieu: g('lieu'), note: g('note'), quantite: Math.max(1, Math.round(num(g('quantite')) || 1)) });
   return o;
 }
 function openBu(id) {
@@ -1110,7 +1113,9 @@ document.addEventListener('submit', e => {
     const v = vinById(f.dataset.id); if (!v) return;
     const n = Math.min(Math.max(1, Math.round(num(f.elements.n.value) || 1)), Math.max(1, v.quantite));
     v.quantite = Math.max(0, v.quantite - n);
-    for (let i = 0; i < n; i++) data.historique.unshift(snapshot(v, { vinId: v.id, date: f.elements.date.value || today(), lieu: f.elements.lieu.value.trim(), note: f.elements.note.value.trim() }));
+    const dt = f.elements.date.value || today(), lieu = f.elements.lieu.value.trim(), note = f.elements.note.value.trim();
+    const ex = data.historique.find(h => !h._a && h.vinId === v.id && (h.date || '') === dt && (h.lieu || '') === lieu && (h.note || '') === note);
+    if (ex) ex.quantite = hq(ex) + n; else data.historique.unshift(snapshot(v, { vinId: v.id, date: dt, lieu, note, quantite: n }));
     closeDlg(); touch(); toast(n + ' bue' + (n > 1 ? 's' : '') + ' — il reste ' + v.quantite + ' en cave');
   } else if (f.id === 'qtyFrm' && f.dataset.vid) {
     const v = vinById(f.dataset.vid); if (!v) return;
@@ -1191,7 +1196,7 @@ async function artRead(uri) {
 }
 const PPROBE = new Set();
 let photoQ = Promise.resolve(), photoBase = '', photoOk = 0, photoErr = '', photoLast = '';
-const BUILD = 'v44-gh';
+const BUILD = 'v47-gh';
 const photoLog = [];
 function photoBanner() {
   let d = document.getElementById('pdbg');
