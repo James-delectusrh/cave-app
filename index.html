@@ -1203,7 +1203,7 @@ async function artRead(uri) {
 }
 const PPROBE = new Set();
 let photoQ = Promise.resolve(), photoBase = '', photoOk = 0, photoErr = '', photoLast = '';
-const BUILD = 'v54-gh';
+const BUILD = 'v55-gh';
 const photoLog = [];
 function photoBanner() {
   let d = document.getElementById('pdbg');
@@ -1365,6 +1365,22 @@ document.addEventListener('click', async e => {
 });
 
 function photoRemote(v) { const u = photoSrc(v); if (/^https:\/\//.test(u)) { window.open(u, '_blank', 'noopener'); toast('Photo Vivino : elle s\'ouvre dans un nouvel onglet — clic droit puis « Enregistrer l\'image sous… »'); return true; } return false; }
+
+/* mise à jour automatique : compare avec la page publiée (contourne le cache) et recharge si une version plus récente existe */
+(function () {
+  let busy = false;
+  async function verif() {
+    if (busy) return; busy = true;
+    try {
+      const r = await fetch(location.pathname + '?chk=' + Date.now(), { cache: 'no-store' });
+      const t = await r.text(); const m = /const BUILD = '([^']+)'/.exec(t);
+      if (m && m[1] !== BUILD && location.search.indexOf('v=' + m[1]) < 0) location.replace(location.pathname + '?v=' + encodeURIComponent(m[1]));
+    } catch (e) { }
+    busy = false;
+  }
+  setTimeout(verif, 2000);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') verif(); });
+})();
 </script>
 </body>
 </html>
