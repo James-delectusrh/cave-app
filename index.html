@@ -768,7 +768,7 @@ function viewCarte() {
   ZONES.forEach(z => {
     const [x, y] = mapXY(z[2], z[3]); const g = Z[z[0]];
     const sd = LSIDE[z[0]] || 0, anc = sd > 0 ? 'start' : sd < 0 ? 'end' : 'middle';
-    if (!g) { svg += `<g class="mlg"> <text x="${x}" y="${+y + 5 / (kz * sc)}" class="mlab dim" text-anchor="middle">${esc(z[1])}</text></g>`; return; }
+    if (!g) { if (!effSel) svg += `<g class="mlg"> <text x="${x}" y="${+y + 5 / (kz * sc)}" class="mlab dim" text-anchor="middle">${esc(z[1])}</text></g>`; return; }
     const r = Math.min(24, 12 + Math.sqrt(g.w) * 2.6) / (kz * sc);
     svg += `<g class="mz ${effSel === z[0] ? 'sel' : ''} ${filt && !hitZ.includes(z[0]) ? 'dim' : ''}" data-czone="${z[0]}" tabindex="0"><circle cx="${x}" cy="${y}" r="${r}" class="bub"/><text x="${x}" y="${+y + 5 / (kz * sc)}" class="mnum" text-anchor="middle">${g.w}</text><text x="${x}" y="${+y + r + 14 / (kz * sc)}" class="mlab" text-anchor="middle">${esc(z[1])}</text></g>`;
   });
@@ -1203,7 +1203,7 @@ async function artRead(uri) {
 }
 const PPROBE = new Set();
 let photoQ = Promise.resolve(), photoBase = '', photoOk = 0, photoErr = '', photoLast = '';
-const BUILD = 'v55-gh';
+const BUILD = 'v56-gh';
 const photoLog = [];
 function photoBanner() {
   let d = document.getElementById('pdbg');
