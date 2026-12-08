@@ -192,11 +192,13 @@ form textarea{min-height:62px;resize:vertical}
 @media(max-width:640px){form .g{grid-template-columns:1fr}.kv{grid-template-columns:100px 1fr}.row{grid-template-columns:88px 1fr;padding:12px}.thumb,.ph{width:88px;height:120px}}
 .ro #btnOpen,.ro #btnExport,.ro [data-add],.ro .acts button,.ro dialog .df button:not([data-close]){display:none!important}
 .ro .acts{margin-top:6px}
+@media(min-width:900px){.mapbox .fmap{width:min(100%,max(380px,calc(100vh - 360px)));margin:0 auto}}
 </style>
 </head>
 <body>
 <header>
   <h1>🍷 Ma cave</h1>
+  <span id="meteo" style="font-size:16px;font-weight:600"></span>
   <div class="stats" id="stats"></div>
   <div class="filebar">
     <span id="status"></span>
@@ -472,7 +474,7 @@ function renderStats() {
     row('histo', 'Mes vins bus', hsum(H), hrefs, eur(hval), 'dépensés' + (hsum(H) - hsum(hv) ? ' (' + (hsum(H) - hsum(hv)) + ' sans prix)' : '')) + hbars();
 }
 function renderTabs() {
-  const T = [['cave', 'Ma cave (' + data.vins.reduce((a, v) => a + (v.quantite > 0 ? v.quantite : 0), 0) + ')'], ['boire', 'À boire (' + data.vins.reduce((a, v) => a + (v.quantite > 0 && ['past', 'soon', 'now'].includes(garde(v).k) ? v.quantite : 0), 0) + ')'], ['carte', 'Carte'], ['histo', 'Mes vins bus (' + hsum(data.historique) + ')'], ['envies', 'Envies (' + data.envies.length + ')']];
+  const T = [['cave', 'Ma cave (' + data.vins.reduce((a, v) => a + (v.quantite > 0 ? v.quantite : 0), 0) + ')'], ['boire', 'À boire (' + data.vins.reduce((a, v) => a + (v.quantite > 0 && ['past', 'soon', 'now'].includes(garde(v).k) ? v.quantite : 0), 0) + ')'], ['carte', 'Carte'], ['histo', 'Mes vins bus (' + hsum(data.historique) + ')'], ['envies', 'Envies (' + data.envies.length + ')'], ['actus', 'Actualités']];
   $('#tabs').innerHTML = T.map(([k, l]) => `<button data-tab="${k}" class="${tab === k ? 'on' : ''}">${l}</button>`).join('');
 }
 function matches(v) {
@@ -885,7 +887,7 @@ function render() {
     $('#view').innerHTML = handle ? `<div class="welcome"><h2>Reconnexion</h2><p>Autorise l'accès au fichier pour reprendre.</p><button class="pri" data-act="reconnect">Reconnecter ${esc(handle.name || 'cave.json')}</button></div>` : viewWelcome();
     return;
   }
-  $('#view').innerHTML = { cave: viewCave, boire: viewBoire, carte: viewCarte, histo: viewHisto, envies: viewEnvies }[tab]();
+  $('#view').innerHTML = { cave: viewCave, boire: viewBoire, carte: viewCarte, actus: viewActus, histo: viewHisto, envies: viewEnvies }[tab]();
   $('#view').classList.toggle('wide', vue !== 'liste' || tab === 'carte');
   const s = $('#sort'); if (s) s.value = sort;
   if (tab === 'carte') { const sv = $('#view svg.fmap'); if (sv) { const w = sv.getBoundingClientRect().width; if (w > 120 && Math.abs(w - (mapPx || 650)) / (mapPx || 650) > 0.06 && !render._m) { mapPx = w; render._m = 1; try { render(); } finally { render._m = 0; } return; } } }
@@ -1203,7 +1205,7 @@ async function artRead(uri) {
 }
 const PPROBE = new Set();
 let photoQ = Promise.resolve(), photoBase = '', photoOk = 0, photoErr = '', photoLast = '';
-const BUILD = 'v56-gh';
+const BUILD = 'v59-gh';
 const photoLog = [];
 function photoBanner() {
   let d = document.getElementById('pdbg');
@@ -1381,6 +1383,43 @@ function photoRemote(v) { const u = photoSrc(v); if (/^https:\/\//.test(u)) { wi
   setTimeout(verif, 2000);
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') verif(); });
 })();
+
+/* ---------- météo (Open-Meteo, position du téléphone) et actualités (news.json publié avec la page) ---------- */
+const WMO = c => c === 0 ? '☀️' : c <= 2 ? '🌤️' : c === 3 ? '☁️' : c <= 48 ? '🌫️' : c <= 57 ? '🌦️' : c <= 67 ? '🌧️' : c <= 77 ? '🌨️' : c <= 82 ? '🌦️' : c <= 86 ? '🌨️' : '⛈️';
+let meteoBusy = false;
+function meteoPos() { try { const p = JSON.parse(localStorage.getItem('meteoPos') || 'null'); if (p && isFinite(p.la) && isFinite(p.lo)) return p; } catch (e) { } return null; }
+function meteoAsk() {
+  return new Promise(ok => { if (!navigator.geolocation) return ok(null); navigator.geolocation.getCurrentPosition(g => { const p = { la: +g.coords.latitude.toFixed(2), lo: +g.coords.longitude.toFixed(2) }; try { localStorage.setItem('meteoPos', JSON.stringify(p)); } catch (e) { } ok(p); }, () => ok(null), { timeout: 8000, maximumAge: 3600000 }); });
+}
+async function meteo(ask) {
+  const el = document.getElementById('meteo'); if (!el || meteoBusy) return; meteoBusy = true;
+  try {
+    let p = meteoPos(); if (!p && ask) p = await meteoAsk();
+    if (!p) { el.innerHTML = '<button id="meteoBtn" title="Autoriser la localisation pour la météo">📍 Météo</button>'; return; }
+    const r = await fetch('https://api.open-meteo.com/v1/forecast?latitude=' + p.la + '&longitude=' + p.lo + '&current=temperature_2m,weather_code&timezone=auto');
+    const j = await r.json(); const c = j.current;
+    if (c) el.textContent = WMO(c.weather_code) + ' ' + Math.round(c.temperature_2m) + '°';
+  } catch (e) { } finally { meteoBusy = false; }
+}
+document.addEventListener('click', e => { if (e.target && e.target.id === 'meteoBtn') meteo(true); });
+setTimeout(() => meteo(false), 1200);
+setInterval(() => meteo(false), 1800000);
+let NEWS = null, newsAt = 0, newsErr = '';
+async function loadNews() {
+  if (Date.now() - newsAt < 600000) return; newsAt = Date.now();
+  try { const r = await fetch((location.protocol === 'file:' ? 'https://james-delectusrh.github.io/cave-app/news.json' : 'news.json') + '?t=' + Date.now(), { cache: 'no-store' }); if (!r.ok) throw new Error('HTTP ' + r.status); NEWS = await r.json(); newsErr = ''; } catch (e) { newsErr = location.protocol === 'file:' ? 'Actualités pas encore publiées : clique sur « 📱 Téléphone » pour les envoyer, puis rouvre cet onglet.' : 'Actualités indisponibles pour le moment.'; }
+  if (tab === 'actus') render();
+}
+function viewActus() {
+  loadNews();
+  if (!NEWS) return '<div class="empty-msg">' + esc(newsErr || 'Chargement des actualités…') + '</div>';
+  const L = Array.isArray(NEWS.items) ? NEWS.items : [];
+  if (!L.length) return '<div class="empty-msg">Aucune actualité pour le moment.</div>';
+  return '<div class="list">' + L.map(n => {
+    const u = /^https?:\/\//i.test(String(n.url || '')) ? String(n.url) : '';
+    return '<div class="row" style="grid-template-columns:1fr"><div><div class="t">' + (u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none">' + esc(n.titre) + '</a>' : esc(n.titre)) + '</div><div class="dom">' + esc(n.source || '') + (n.date ? ' · ' + esc(fmtDate(n.date)) : '') + '</div><div class="s" style="font-size:14px;color:var(--ink)">' + esc(n.resume || '') + '</div>' + (u ? '<div class="acts"><a href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">Lire l\'article ↗</a></div>' : '') + '</div></div>';
+  }).join('') + '</div>' + (NEWS.maj ? '<div class="s" style="text-align:center;margin-top:10px">Mis à jour : ' + esc(String(NEWS.maj).slice(0, 10)) + '</div>' : '');
+}
 </script>
 </body>
 </html>
