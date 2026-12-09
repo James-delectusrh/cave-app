@@ -190,6 +190,8 @@ form textarea{min-height:62px;resize:vertical}
 .toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);background:#2b2326;color:#fff;padding:10px 16px;border-radius:10px;z-index:99999;font-size:14px;max-width:90vw;box-shadow:0 4px 14px #0004}
 .banner{background:#fbecd9;border-bottom:1px solid #efd0a8;padding:10px 20px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 @media(max-width:640px){form .g{grid-template-columns:1fr}.kv{grid-template-columns:100px 1fr}.row{grid-template-columns:88px 1fr;padding:12px}.thumb,.ph{width:88px;height:120px}}
+.ro #btnPhoto{display:flex}
+#btnPhoto{display:none;position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:60;width:60px;height:60px;border-radius:50%;border:0;background:#7b1e3b;color:#fff;font-size:28px;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.35);padding:0;cursor:pointer}
 .ro #btnOpen,.ro #btnExport,.ro #btnPub,.ro [data-copyphoto],.ro [data-savephoto]{display:none!important}
 .ro .acts{margin-top:6px}
 @media(min-width:900px){.mapbox .fmap{width:min(100%,max(380px,calc(100vh - 360px)));margin:0 auto}}
@@ -210,6 +212,7 @@ form textarea{min-height:62px;resize:vertical}
 <div id="saveAlert"></div>
 <nav id="tabs"></nav>
 <main id="view"></main>
+<button id="btnPhoto" data-photoadd title="Ajouter un vin par photo" aria-label="Ajouter un vin par photo">📷</button>
 <dialog id="dlg"></dialog>
 <input type="file" id="fileIn" accept=".json,application/json" hidden>
 
@@ -576,7 +579,7 @@ function viewCave() {
   list.sort(cmp);
   return `<div class="tools"><input type="search" id="q" placeholder="Rechercher (nom, domaine, région, cépage, plat…)" value="${esc(q)}">
    <select id="sort"><option value="nom">Tri : nom</option><option value="domaine">Tri : domaine</option><option value="millesime">Tri : millésime</option><option value="quantite">Tri : quantité</option><option value="garde">Tri : fin de garde</option><option value="categorie">Tri : couleur</option><option value="region">Tri : région</option><option value="note">Tri : note Vivino</option><option value="fiche">Tri : fiche la moins complète</option></select>
-   <span class="vsw"><button data-stock="stock" class="${stockF === 'stock' ? 'on' : ''}">En stock (${pl(nBt, 'bouteille')})</button><button data-stock="epuise" class="${stockF === 'epuise' ? 'on' : ''}">Épuisés (${pl(nEmp, 'vin')})</button><button data-stock="tous" class="${stockF === 'tous' ? 'on' : ''}">Tous</button></span>${vueBtn()}<button class="pri" data-add="vin">+ Ajouter un vin</button>${ART ? '<button class="pri" data-photoadd>📷 Par photo</button>' : ''}</div>
+   <span class="vsw"><button data-stock="stock" class="${stockF === 'stock' ? 'on' : ''}">En stock (${pl(nBt, 'bouteille')})</button><button data-stock="epuise" class="${stockF === 'epuise' ? 'on' : ''}">Épuisés (${pl(nEmp, 'vin')})</button><button data-stock="tous" class="${stockF === 'tous' ? 'on' : ''}">Tous</button></span>${vueBtn()}<button class="pri" data-add="vin">+ Ajouter un vin</button></div>
 
 
    <div class="chips"><button class="chip ${!filterCat ? 'on' : ''}" data-cat="">Toutes (${nb(base)})</button>${all.map(c => `<button class="chip ${filterCat === c ? 'on' : ''}" data-cat="${esc(c)}"><i style="background:${colorOf(c)}"></i>${esc(c)} (${count(c)})</button>`).join('')}</div>
@@ -1315,9 +1318,16 @@ document.addEventListener('submit', e => {
     if (kind === 'vin' && f.dataset.new) { const pending = window.__envieOrigin; if (pending) { data.envies = data.envies.filter(x => x.id !== pending); window.__envieOrigin = null; } }
     closeDlg(); touch();
   } else if (f.id === 'phFrm') {
-    const id = uid('v'), name = id + '.jpg', path = 'photos/' + name, nom = f.elements.nom.value.trim(), mil = num(f.elements.millesime.value), q = Math.max(1, Math.round(num(f.elements.quantite.value) || 1));
+    const id = uid('v'), name = id + '.jpg', path = 'photos/' + name, nom = f.elements.nom.value.trim(), mil = num(f.elements.millesime.value), qs = String(f.elements.quantite.value || '').trim(), q = qs === '' ? 0 : Math.max(0, Math.round(num(qs)));
     LIVE[path] = URL.createObjectURL(window.__phBlob);
-    data.vins.unshift({ id, vinId: null, nom: nom || 'Vin à identifier (photo)', domaine: '', appellation: '', categorie: '', millesime: mil, region: '', pays: '', quantite: q, photo: path, aVerifier: true, aCompleter: true, accords: [], sources: [], notes: 'Ajouté par photo le ' + today() + ' : fiche à compléter automatiquement (lire l\'étiquette, chercher les données).' });
+    const base = { nom: nom || 'Vin à identifier (photo)', domaine: '', appellation: '', categorie: '', millesime: mil, region: '', pays: '', photo: path, aVerifier: true, aCompleter: true, accords: [], sources: [] };
+    if (q > 0) {
+      data.vins.unshift(Object.assign({ id, vinId: null, quantite: q, notes: 'Ajouté par photo le ' + today() + ' : fiche à compléter automatiquement (lire l\'étiquette, chercher les données).' }, base));
+      toast('📷 Ajouté en cave (' + q + ')');
+    } else {
+      data.historique.unshift(snapshot(base, { id: uid('h'), vinId: null, date: today(), lieu: '', quantite: 1, aCompleter: true, note: 'Ajouté par photo le ' + today() + ' (déjà bu) : fiche à compléter automatiquement.' }));
+      toast('📷 Ajouté dans Mes vins bus');
+    }
     phQ.push({ name, blob: window.__phBlob }); phSaveQ(); closeDlg(); touch(); phSync();
   } else if (f.id === 'buFrm') {
     const v = vinById(f.dataset.id); if (!v) return;
@@ -1406,7 +1416,7 @@ async function artRead(uri) {
 }
 const PPROBE = new Set();
 let photoQ = Promise.resolve(), photoBase = '', photoOk = 0, photoErr = '', photoLast = '';
-const BUILD = 'v83-gh';
+const BUILD = 'v84-gh';
 const photoLog = [];
 function photoBanner() {
   let d = document.getElementById('pdbg');
@@ -1474,7 +1484,7 @@ window.addEventListener('online', () => { phSync(); if (ghLS.get('telOps')) artP
 setInterval(() => { if (phQ.length) phSync(); }, 30000);
 function phOpen(blob) {
   window.__phBlob = blob; const url = URL.createObjectURL(blob);
-  openDlg(`<form id="phFrm"><div class="dh"><h2>📷 Nouveau vin</h2><button type="button" data-close>✕</button></div><div class="db"><img src="${url}" alt="" style="max-width:100%;max-height:38vh;border-radius:10px;display:block;margin:0 auto 10px"><p class="s">La fiche complète sera cherchée à partir de l'étiquette. Tu peux préciser ce que tu sais déjà.</p><div class="g">${F('nom', 'Nom du vin (facultatif)', '')}${F('millesime', 'Millésime (facultatif)', '', { type: 'number' })}${F('quantite', 'Nombre de bouteilles', 1, { type: 'number' })}</div></div><div class="df"><button type="button" data-close>Annuler</button><button class="pri" type="submit">Ajouter</button></div></form>`);
+  openDlg(`<form id="phFrm"><div class="dh"><h2>📷 Nouveau vin</h2><button type="button" data-close>✕</button></div><div class="db"><img src="${url}" alt="" style="max-width:100%;max-height:38vh;border-radius:10px;display:block;margin:0 auto 10px"><p class="s">La fiche complète sera cherchée à partir de l'étiquette. Tu peux préciser ce que tu sais déjà.</p><div class="g">${F('nom', 'Nom du vin (facultatif)', '')}${F('millesime', 'Millésime (facultatif)', '', { type: 'number' })}${F('quantite', 'Bouteilles à ranger en cave', '', { type: 'number' })}</div><p class="s" style="margin-top:8px">🍷 <b>Nombre renseigné</b> → le vin va dans <b>Ma cave</b>.<br>🥂 <b>Nombre vide</b> → le vin va dans <b>Mes vins bus</b> (bouteille déjà dégustée).</p></div><div class="df"><button type="button" data-close>Annuler</button><button class="pri" type="submit">Ajouter</button></div></form>`);
 }
 function phPick() {
   let i = document.getElementById('phIn');
