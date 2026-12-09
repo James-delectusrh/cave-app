@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-09T10:56:44Z",
+ "maj": "2026-12-09T06:18:08Z",
  "items": [
   {
    "titre": "Foires aux vins : les ventes reculent en grande distribution",
@@ -14,13 +14,6 @@
    "date": "2026-12-06",
    "resume": "Sur douze mois à fin août 2026, les exportations européennes hors UE baissent de 6,8 % en valeur, avec un net repli de 15,3 % vers les États-Unis.",
    "url": "https://www.vinetur.com/fr/20261206112688/the-european-unions-wine-exports-outside-the-bloc-fell-68-in-value.html"
-  },
-  {
-   "titre": "Récolte française 2026 : recul estimé à 2,8 %",
-   "source": "Vinetur",
-   "date": "2026-12-06",
-   "resume": "La production de vin française de 2026 serait en baisse de 2,8 %, frappée par le gel, la chaleur, la sécheresse et la grêle, même si le Languedoc progresserait d'environ 20 %.",
-   "url": "https://www.vinetur.com/fr/20261206112697/frances-2026-wine-production-is-estimated-to-have-fallen-28.html"
   },
   {
    "titre": "Champagne : replantations pour préserver le style de la région",
@@ -49,6 +42,13 @@
    "date": "2026-11-18",
    "resume": "Selon NielsenIQ, les ventes de vin américaines baissent de 3,4 % en valeur sur quatre semaines à début novembre, moins qu'auparavant, tandis que mousseux et sans alcool progressent.",
    "url": "https://www.vinetur.com/fr/pdf/111400/us-wine-sales-fell-34-in-early-november-marking-a-slower-decline.pdf"
+  },
+  {
+   "titre": "Vendanges 2026 : moins faibles que redouté en France",
+   "source": "La Gazette France",
+   "date": "2026-11-06",
+   "resume": "La récolte française 2026 devrait finalement dépasser celle de 2025, avec un meilleur résultat au Sud qu'au Nord ; le Languedoc-Roussillon gagnerait environ un quart.",
+   "url": "https://www.lagazettefrance.fr/article/les-vendanges-2026-s-annoncent-moins-reduites-que-prevu-meilleures-au-sud-qu-au-nord"
   }
  ]
 }
