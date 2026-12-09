@@ -292,7 +292,7 @@ async function pickArch() {
     await loadArch(true); render();
   } catch (e) { if (e.name !== 'AbortError') setStatus('Archive : ' + e.message, true); }
 }
-let tab = 'carte', filterCat = '', q = '', sort = 'nom', stockF = 'stock';
+let tab = 'carte', filterCat = '', q = '', sort = 'ajout', stockF = 'stock';
 let hSort = 'date-desc', hCat = '', hReg = '';
 let bGrp = '';
 let vue = 'grille';
@@ -1417,7 +1417,7 @@ async function artRead(uri) {
 }
 const PPROBE = new Set();
 let photoQ = Promise.resolve(), photoBase = '', photoOk = 0, photoErr = '', photoLast = '';
-const BUILD = 'v87-gh';
+const BUILD = 'v88-gh';
 const photoLog = [];
 function photoBanner() {
   let d = document.getElementById('pdbg');
