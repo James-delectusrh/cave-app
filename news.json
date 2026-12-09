@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-09T06:18:08Z",
+ "maj": "2026-12-09T12:18:23Z",
  "items": [
   {
    "titre": "Foires aux vins : les ventes reculent en grande distribution",
@@ -7,6 +7,20 @@
    "date": "2026-12-07",
    "resume": "Selon Circana, les ventes de vins tranquilles en grande distribution ont baissé de 6,2 % en volume et de 6,1 % en valeur pendant les foires aux vins d'automne.",
    "url": "https://www.vinetur.com/fr/20261207112735/still-wine-sales-fell-62-by-volume-at-french-supermarkets-and-hypermarkets-during-fall-wine-fair-season.html"
+  },
+  {
+   "titre": "La production viticole française 2026 en baisse de 2,8 %",
+   "source": "Vinetur",
+   "date": "2026-12-06",
+   "resume": "La récolte française 2026 est estimée à 34,9 millions d'hectolitres contre 35,9 en 2025, pénalisée par le gel, la chaleur, la sécheresse et la grêle ; le Languedoc progresserait toutefois d'environ 20 %.",
+   "url": "https://www.vinetur.com/fr/20261206112697/frances-2026-wine-production-is-estimated-to-have-fallen-28.html"
+  },
+  {
+   "titre": "Italie, France et Espagne veulent garder les aides au vin après 2027",
+   "source": "Vinetur",
+   "date": "2026-12-06",
+   "resume": "Les trois premiers pays producteurs pressent l'UE de maintenir au-delà de 2027 les programmes d'aide dédiés à la viticulture, notamment pour la replantation et l'adaptation des cépages au changement climatique.",
+   "url": "https://www.vinetur.com/fr/20261206112698/italy-france-and-spain-press-the-eu-to-keep-dedicated-wine-aid-beyond-2027.html"
   },
   {
    "titre": "Les exportations de vin de l'UE reculent de 6,8 %",
@@ -35,20 +49,6 @@
    "date": "2026-11-18",
    "resume": "La 166e vente rapporte 14,4 millions d'euros contre 18,8 en 2025, après une récolte réduite par la chaleur ; la Pièce des Présidents atteint 770 000 euros.",
    "url": "https://www.vinetur.com/fr/pdf/111383/hospices-de-beaune-wine-auction-raised-euro144-million-after-a-heat-stricken-burgundy-harvest-cut-volumes.pdf"
-  },
-  {
-   "titre": "États-Unis : le recul des ventes de vin ralentit",
-   "source": "Vinetur",
-   "date": "2026-11-18",
-   "resume": "Selon NielsenIQ, les ventes de vin américaines baissent de 3,4 % en valeur sur quatre semaines à début novembre, moins qu'auparavant, tandis que mousseux et sans alcool progressent.",
-   "url": "https://www.vinetur.com/fr/pdf/111400/us-wine-sales-fell-34-in-early-november-marking-a-slower-decline.pdf"
-  },
-  {
-   "titre": "Vendanges 2026 : moins faibles que redouté en France",
-   "source": "La Gazette France",
-   "date": "2026-11-06",
-   "resume": "La récolte française 2026 devrait finalement dépasser celle de 2025, avec un meilleur résultat au Sud qu'au Nord ; le Languedoc-Roussillon gagnerait environ un quart.",
-   "url": "https://www.lagazettefrance.fr/article/les-vendanges-2026-s-annoncent-moins-reduites-que-prevu-meilleures-au-sud-qu-au-nord"
   }
  ]
 }
