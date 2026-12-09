@@ -445,6 +445,7 @@ const sameV = (a, b) => (a.nom || '').trim().toLowerCase() === (b.nom || '').tri
 const hq = h => Math.max(1, Math.round(Number(h && h.quantite) || 1));
 const hsum = L => L.reduce((a, h) => a + hq(h), 0);
 const histosOf = v => data.historique.filter(h => h.vinId === v.id || sameV(h, v));
+function addedTs(v) { if (v.dateAjout) { const t = Date.parse(v.dateAjout); if (t) return t; } const m = /^v-([0-9a-z]{8})[0-9a-z]{4}$/.exec(v.id || ''); if (m) { const t = parseInt(m[1], 36); if (t > 1672531200000 && t < Date.now() + 86400000) return t; } return 0; }
 function lastDrunk(v) { const d = histosOf(v).map(h => h.date || '').filter(Boolean).sort().pop(); return d || ''; }
 function garde(v) {
   if (v.gardeA == null && v.gardeDe == null) return { k: 'none', label: '', cls: '' };
@@ -575,10 +576,10 @@ function viewCave() {
   const nb = a => stockF === 'epuise' ? pl(a.length, 'vin') : a.reduce((t, v) => t + Math.max(0, v.quantite), 0) + ' bt';
   const count = c => nb(base.filter(v => v.categorie === c));
   let list = base.filter(v => (!filterCat || v.categorie === filterCat) && matches(v));
-  const cmp = { nom: (a, b) => (a.nom || '').localeCompare(b.nom || '', 'fr'), millesime: (a, b) => (a.millesime || 0) - (b.millesime || 0), quantite: (a, b) => b.quantite - a.quantite, garde: (a, b) => (a.gardeA ?? 9999) - (b.gardeA ?? 9999), categorie: byStr('categorie'), region: byStr('region'), note: byNum('noteVivino', -1), fiche: (a, b) => ficheScore(a, a.quantite > 0).pct - ficheScore(b, b.quantite > 0).pct, domaine: (a, b) => (a.domaine || '').localeCompare(b.domaine || '', 'fr') }[sort];
+  const cmp = { ajout: (a, b) => addedTs(b) - addedTs(a), 'ajout-old': (a, b) => (addedTs(a) || 9e15) - (addedTs(b) || 9e15), nom: (a, b) => (a.nom || '').localeCompare(b.nom || '', 'fr'), millesime: (a, b) => (a.millesime || 0) - (b.millesime || 0), quantite: (a, b) => b.quantite - a.quantite, garde: (a, b) => (a.gardeA ?? 9999) - (b.gardeA ?? 9999), categorie: byStr('categorie'), region: byStr('region'), note: byNum('noteVivino', -1), fiche: (a, b) => ficheScore(a, a.quantite > 0).pct - ficheScore(b, b.quantite > 0).pct, domaine: (a, b) => (a.domaine || '').localeCompare(b.domaine || '', 'fr') }[sort];
   list.sort(cmp);
   return `<div class="tools"><input type="search" id="q" placeholder="Rechercher (nom, domaine, région, cépage, plat…)" value="${esc(q)}">
-   <select id="sort"><option value="nom">Tri : nom</option><option value="domaine">Tri : domaine</option><option value="millesime">Tri : millésime</option><option value="quantite">Tri : quantité</option><option value="garde">Tri : fin de garde</option><option value="categorie">Tri : couleur</option><option value="region">Tri : région</option><option value="note">Tri : note Vivino</option><option value="fiche">Tri : fiche la moins complète</option></select>
+   <select id="sort"><option value="nom">Tri : nom</option><option value="domaine">Tri : domaine</option><option value="millesime">Tri : millésime</option><option value="ajout">Tri : ajouté récemment</option><option value="ajout-old">Tri : ajouté en premier</option><option value="quantite">Tri : quantité</option><option value="garde">Tri : fin de garde</option><option value="categorie">Tri : couleur</option><option value="region">Tri : région</option><option value="note">Tri : note Vivino</option><option value="fiche">Tri : fiche la moins complète</option></select>
    <span class="vsw"><button data-stock="stock" class="${stockF === 'stock' ? 'on' : ''}">En stock (${pl(nBt, 'bouteille')})</button><button data-stock="epuise" class="${stockF === 'epuise' ? 'on' : ''}">Épuisés (${pl(nEmp, 'vin')})</button><button data-stock="tous" class="${stockF === 'tous' ? 'on' : ''}">Tous</button></span>${vueBtn()}<button class="pri" data-add="vin">+ Ajouter un vin</button></div>
 
 
@@ -1416,7 +1417,7 @@ async function artRead(uri) {
 }
 const PPROBE = new Set();
 let photoQ = Promise.resolve(), photoBase = '', photoOk = 0, photoErr = '', photoLast = '';
-const BUILD = 'v84-gh';
+const BUILD = 'v85-gh';
 const photoLog = [];
 function photoBanner() {
   let d = document.getElementById('pdbg');
