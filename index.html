@@ -576,7 +576,7 @@ function viewCave() {
   list.sort(cmp);
   return `<div class="tools"><input type="search" id="q" placeholder="Rechercher (nom, domaine, région, cépage, plat…)" value="${esc(q)}">
    <select id="sort"><option value="nom">Tri : nom</option><option value="domaine">Tri : domaine</option><option value="millesime">Tri : millésime</option><option value="quantite">Tri : quantité</option><option value="garde">Tri : fin de garde</option><option value="categorie">Tri : couleur</option><option value="region">Tri : région</option><option value="note">Tri : note Vivino</option><option value="fiche">Tri : fiche la moins complète</option></select>
-   <span class="vsw"><button data-stock="stock" class="${stockF === 'stock' ? 'on' : ''}">En stock (${pl(nBt, 'bouteille')})</button><button data-stock="epuise" class="${stockF === 'epuise' ? 'on' : ''}">Épuisés (${pl(nEmp, 'vin')})</button><button data-stock="tous" class="${stockF === 'tous' ? 'on' : ''}">Tous</button></span>${vueBtn()}<button class="pri" data-add="vin">+ Ajouter un vin</button></div>
+   <span class="vsw"><button data-stock="stock" class="${stockF === 'stock' ? 'on' : ''}">En stock (${pl(nBt, 'bouteille')})</button><button data-stock="epuise" class="${stockF === 'epuise' ? 'on' : ''}">Épuisés (${pl(nEmp, 'vin')})</button><button data-stock="tous" class="${stockF === 'tous' ? 'on' : ''}">Tous</button></span>${vueBtn()}<button class="pri" data-add="vin">+ Ajouter un vin</button>${ART ? '<button class="pri" data-photoadd>📷 Par photo</button>' : ''}</div>
 
 
    <div class="chips"><button class="chip ${!filterCat ? 'on' : ''}" data-cat="">Toutes (${nb(base)})</button>${all.map(c => `<button class="chip ${filterCat === c ? 'on' : ''}" data-cat="${esc(c)}"><i style="background:${colorOf(c)}"></i>${esc(c)} (${count(c)})</button>`).join('')}</div>
@@ -1314,6 +1314,11 @@ document.addEventListener('submit', e => {
     else list.unshift(Object.assign({ id: uid(kind === 'vin' ? 'v' : 'h'), vinId: null }, o));
     if (kind === 'vin' && f.dataset.new) { const pending = window.__envieOrigin; if (pending) { data.envies = data.envies.filter(x => x.id !== pending); window.__envieOrigin = null; } }
     closeDlg(); touch();
+  } else if (f.id === 'phFrm') {
+    const id = uid('v'), name = id + '.jpg', path = 'photos/' + name, nom = f.elements.nom.value.trim(), mil = num(f.elements.millesime.value), q = Math.max(1, Math.round(num(f.elements.quantite.value) || 1));
+    LIVE[path] = URL.createObjectURL(window.__phBlob);
+    data.vins.unshift({ id, vinId: null, nom: nom || 'Vin à identifier (photo)', domaine: '', appellation: '', categorie: '', millesime: mil, region: '', pays: '', quantite: q, photo: path, aVerifier: true, aCompleter: true, accords: [], sources: [], notes: 'Ajouté par photo le ' + today() + ' : fiche à compléter automatiquement (lire l\'étiquette, chercher les données).' });
+    phQ.push({ name, blob: window.__phBlob }); phSaveQ(); closeDlg(); touch(); phSync();
   } else if (f.id === 'buFrm') {
     const v = vinById(f.dataset.id); if (!v) return;
     const n = Math.min(Math.max(1, Math.round(num(f.elements.n.value) || 1)), Math.max(1, v.quantite));
@@ -1401,7 +1406,7 @@ async function artRead(uri) {
 }
 const PPROBE = new Set();
 let photoQ = Promise.resolve(), photoBase = '', photoOk = 0, photoErr = '', photoLast = '';
-const BUILD = 'v82-gh';
+const BUILD = 'v83-gh';
 const photoLog = [];
 function photoBanner() {
   let d = document.getElementById('pdbg');
@@ -1447,10 +1452,36 @@ async function artPush() {
   try {
     if (!GHKEY || !GHSALT) throw new Error('clé');
     await ghPut(INBOX, await ghPack(GHKEY, GHSALT, JSON.stringify({ ops: [...myOps.values()] })), 'tel');
-    if (v === telVer) { ghLS.set('telOps', ''); setStatus('Envoyé au PC ✓ ' + telHM()); }
+    if (v === telVer) { ghLS.set('telOps', ''); if (phQ.length) setStatus('📶 Photo enregistrée : envoi et recherche de la fiche dès qu\'il y aura une connexion Internet', true); else setStatus('Envoyé au PC ✓ ' + telHM()); }
   } catch (e) { setStatus('Hors ligne : modification gardée, renvoi automatique', true); clearTimeout(telTimer); telTimer = setTimeout(artPush, 20000); }
   finally { telBusy = false; }
 }
+
+/* ---------- Téléphone : ajout d'un vin par photo (envoi différé si hors ligne) ---------- */
+function phResize(file) { return new Promise((ok, ko) => { const im = new Image(), u = URL.createObjectURL(file); im.onload = () => { const k = Math.min(1, 1400 / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); c.toBlob(b => { URL.revokeObjectURL(u); b ? ok(b) : ko(new Error('image')); }, 'image/jpeg', 0.82); }; im.onerror = () => ko(new Error('image')); im.src = u; }); }
+let phQ = [], phBusy = false;
+async function phLoadQ() { try { phQ = (await idbGet('telPhotos')) || []; } catch (e) { phQ = []; } }
+async function phSaveQ() { try { await idbSet('telPhotos', phQ); } catch (e) { } }
+async function phSync() {
+  if (phBusy || !phQ.length || !GHKEY) return; phBusy = true;
+  try {
+    while (phQ.length) { const it = phQ[0]; await ghPut('photos/' + it.name + '.enc', await ghEnc(GHKEY, new Uint8Array(await it.blob.arrayBuffer())), 'photo'); phQ.shift(); await phSaveQ(); }
+    setStatus('Photo envoyée ✓ ' + telHM() + ' — la fiche sera complétée au prochain passage automatique');
+  } catch (e) { setStatus('📶 Photo enregistrée : envoi et recherche de la fiche dès qu\'il y aura une connexion Internet', true); }
+  finally { phBusy = false; }
+}
+window.addEventListener('online', () => { phSync(); if (ghLS.get('telOps')) artPush(); });
+setInterval(() => { if (phQ.length) phSync(); }, 30000);
+function phOpen(blob) {
+  window.__phBlob = blob; const url = URL.createObjectURL(blob);
+  openDlg(`<form id="phFrm"><div class="dh"><h2>📷 Nouveau vin</h2><button type="button" data-close>✕</button></div><div class="db"><img src="${url}" alt="" style="max-width:100%;max-height:38vh;border-radius:10px;display:block;margin:0 auto 10px"><p class="s">La fiche complète sera cherchée à partir de l'étiquette. Tu peux préciser ce que tu sais déjà.</p><div class="g">${F('nom', 'Nom du vin (facultatif)', '')}${F('millesime', 'Millésime (facultatif)', '', { type: 'number' })}${F('quantite', 'Nombre de bouteilles', 1, { type: 'number' })}</div></div><div class="df"><button type="button" data-close>Annuler</button><button class="pri" type="submit">Ajouter</button></div></form>`);
+}
+function phPick() {
+  let i = document.getElementById('phIn');
+  if (!i) { i = document.createElement('input'); i.type = 'file'; i.accept = 'image/*'; i.id = 'phIn'; i.hidden = true; i.onchange = async () => { const f = i.files && i.files[0]; i.value = ''; if (!f) return; try { phOpen(await phResize(f)); } catch (e) { toast('Photo illisible'); } }; document.body.appendChild(i); }
+  i.click();
+}
+document.addEventListener('click', e => { if (e.target.closest && e.target.closest('[data-photoadd]')) phPick(); });
 async function artInbox() {
   let ops = [];
   try { const b = await ghGetRaw(INBOX); if (b) ops = JSON.parse((await ghUnpack(ghLS.get('ghPw'), b)).text).ops || []; } catch (e) { if (e.code === 'tok') throw e; }
@@ -1479,7 +1510,7 @@ async function artRefresh() {
     const buf = await ghGetRaw('cave.enc');
     if (!buf) throw Object.assign(new Error('rien'), { code: 'vide' });
     const u = await ghUnpack(ghLS.get('ghPw'), buf); GHKEY = u.key; GHSALT = u.salt;
-    data = normalize(parseCaveText(u.text)); loaded = true; artLast = Date.now(); await artInbox();
+    data = normalize(parseCaveText(u.text)); loaded = true; artLast = Date.now(); await artInbox(); await phLoadQ(); phSync();
     setStatus('En direct ✓ ' + new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }));
     photoBase = $('#status').textContent + ' · ' + BUILD;
     render(); photoStatus();
