@@ -126,18 +126,6 @@ main.wide{max-width:1840px}
 .mini:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(60,20,30,.12)}
 .mini .thumb,.mini .ph{width:54px;height:74px;font-size:22px;border-radius:8px}.mini .t{font-weight:700;font-size:15px;line-height:1.25}.mini .dom,.mini .s{font-size:12.5px;color:var(--mute)}
 @media(max-width:860px){.carte{grid-template-columns:1fr}}
-/* cartes bouteille 3D */
-.list.cartes{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px;perspective:1100px}
-.list.cartes .sec{grid-column:1/-1;margin:14px 0 0}
-.list.cartes .row{grid-template-columns:1fr;gap:10px;padding:14px;border-radius:20px;position:relative;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .18s ease-out,box-shadow .25s;box-shadow:0 4px 14px rgba(60,20,30,.10);background:linear-gradient(160deg,#fff,#fbf6f2)}
-.list.cartes .row:hover{box-shadow:0 18px 36px rgba(60,20,30,.22)}
-.list.cartes .thumb,.list.cartes .ph{width:100%;height:auto;aspect-ratio:3/4;border-radius:14px;box-shadow:0 10px 22px rgba(0,0,0,.28);transform:translateZ(12px)}
-.list.cartes .ph{font-size:60px}
-.list.cartes .row .t{font-size:17px}
-.list.cartes .row::after{content:'';position:absolute;inset:0;border-radius:20px;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.55),transparent 55%)}
-.list.cartes .row:hover::after{opacity:1}
-@media(hover:none),(prefers-reduced-motion:reduce){.list.cartes .row{transform:none!important}.list.cartes .row::after{display:none}}
-@media(max-width:640px){.list.cartes{grid-template-columns:1fr 1fr;gap:10px}.list.cartes .row{padding:10px}.list.cartes .row .orig{display:none}}
 dialog[open]{animation:dlgIn .22s ease-out}@keyframes dlgIn{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
 .epuise{margin-top:8px;font-size:13px;color:#8a5a14;background:#fbf0dc;border-radius:8px;padding:5px 9px;display:inline-block}
 .tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
@@ -195,7 +183,32 @@ form textarea{min-height:62px;resize:vertical}
 .ro #btnOpen,.ro #btnExport,.ro #btnPub,.ro [data-copyphoto],.ro [data-savephoto]{display:none!important}
 .ro .acts{margin-top:6px}
 @media(min-width:900px){.mapbox .fmap{width:min(100%,max(380px,calc(100vh - 360px)));margin:0 auto}}
-@media(min-width:900px){header{padding:8px 20px;gap:6px 24px}.stats{gap:0}header button.srow{padding:0}.stat b{font-size:17px}nav{padding-top:2px}nav button{padding:8px 14px}main{padding:10px 20px 16px}}.terr{margin:8px 0 12px;padding:10px 12px;background:#faf6f2;border-left:4px solid var(--acc);border-radius:8px;font-size:13px;line-height:1.45}.terr div{margin:4px 0}.terr b{color:var(--acc)}.terr .tt{font-weight:700;font-size:14px;margin-bottom:4px}.mt{border-collapse:collapse;font-size:12px;margin-top:6px}.mt th{padding:3px 6px;font-weight:600;color:var(--mute)}.mt td{padding:3px 6px;text-align:center;border-radius:4px;min-width:26px;font-weight:600}.m18{background:#2e7d4f;color:#fff}.m17{background:#8cc084}.m16{background:#f1d77a}.m15{background:#f0a868}.m14{background:#e07a6a;color:#fff}.mn{color:var(--mute)}@media(min-width:1000px){.toprow{display:flex;gap:8px;align-items:center;margin-bottom:12px}.toprow .tools{margin:0;flex-wrap:nowrap}.toprow .tools.expl{flex:1 1 auto;min-width:0}.toprow .expl select{max-width:200px;min-width:0;flex:0 1 auto}.toprow .expl input[type=search]{min-width:120px}.toprow .vsw{white-space:nowrap}}.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}.pcard{padding:10px 12px;border-radius:10px;font-size:13px;line-height:1.45}.pcard .tt{font-weight:700;font-size:14px;margin-bottom:4px}.pcard .s{margin-top:4px}.nuan{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.nu{display:flex;flex-direction:column;gap:2px;font-size:12px}.nu i{display:block;height:34px;border-radius:8px;border:1px solid rgba(0,0,0,.12)}.nu span{color:var(--mute)}.cprof{width:100%;max-width:640px;display:block;margin:4px 0}.roue{width:100%;max-width:640px;display:block;margin:8px auto}.afam{display:flex;gap:8px;align-items:flex-start;margin:6px 0}.afam i{flex:0 0 14px;height:14px;border-radius:50%;margin-top:3px}.afams{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:6px 28px}.afams .afam{margin:4px 0;break-inside:avoid}@media(min-width:1000px){.psec{display:grid;grid-template-columns:minmax(360px,560px) 1fr;gap:20px;align-items:start}.psec .pgrid{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}.psec .cprof{max-width:100%}}@media(min-width:900px){header{padding:12px 20px}.stats{gap:12px}header button.srow{padding:6px 0}.stat b{font-size:18px}.stat{line-height:1.25}}@media(min-width:900px){header{column-gap:60px}.stats{margin-left:12px}header button.srow{grid-template-columns:140px repeat(3,max-content);column-gap:48px}}@media(max-width:700px){#meteo{font-size:22px!important}#horloge{font-size:12px!important}}#meteo button{font-size:14px}@media(min-width:900px){header{column-gap:36px}header button.srow{column-gap:40px;grid-template-columns:130px repeat(3,max-content)}}.dg .r{display:grid;grid-template-columns:120px 1fr;gap:10px;padding:9px 0;border-top:1px solid rgba(0,0,0,.08)}.dg .r:first-child{border-top:0}.dg .mine{background:#faf3e0;border-left:3px solid var(--acc);padding:7px 10px;border-radius:6px;margin-bottom:6px}.dg .ind{color:#5a5158;font-size:13.5px;line-height:1.45}.dg .tip{font-size:12px;opacity:.7;font-style:italic;margin-top:3px}@media(max-width:600px){.dg .r{grid-template-columns:1fr;gap:3px}}@media(min-width:1000px){.asec{display:grid;grid-template-columns:minmax(380px,600px) 1fr;gap:20px;align-items:start}.asec>div:first-child{position:sticky;top:8px}.asec .afams{grid-template-columns:1fr}}.glg{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:8px 18px}.gl{border-left:4px solid #999;padding:4px 10px;background:rgba(255,255,255,.55);border-radius:0 6px 6px 0;break-inside:avoid;font-size:14px;line-height:1.4}.gll{grid-column:1/-1;font-weight:700;font-size:18px;color:var(--acc);margin-top:8px;border-bottom:1px solid rgba(0,0,0,.1)}.gtag{color:#fff;font-size:10px;padding:1px 6px;border-radius:8px;margin-left:4px;vertical-align:middle;text-transform:uppercase;letter-spacing:.03em}@media(min-width:1000px){.asec{grid-template-columns:minmax(560px,1.35fr) 1fr}.asec .roue{max-width:none;cursor:zoom-in}}.zbtn{margin:4px 0 0}dialog.big{max-width:min(96vw,1150px)}.zoomroue .roue{width:min(90vh,100%);max-width:none;margin:0 auto;cursor:zoom-out}.zoomroue .roue{width:min(68vh,100%)!important}@media(min-width:900px){.fgrid .fl{grid-column:1;grid-row:1/3}.fgrid .fr{grid-column:2;grid-row:1}.fgrid .fd{grid-column:2;grid-row:2}}@media(min-width:1500px){dialog:has(.fgrid){max-width:min(96vw,1760px)}.fgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:0 20px}.fgrid .fl{grid-row:1}.fgrid .fd{grid-column:3;grid-row:1}.fgrid .fd .dg .r{grid-template-columns:1fr;gap:3px}.fgrid .facts{grid-template-columns:repeat(2,1fr)}}@media(min-height:1000px){dialog:has(.fgrid) .db{max-height:90vh}}dialog[open]:has(>.db):has(>.df){display:flex;flex-direction:column;max-height:calc(100vh - 20px);overflow:hidden}dialog[open]:has(>.df)>.db{flex:1 1 auto;min-height:0;max-height:none!important;overflow:auto}dialog[open]>.dh,dialog[open]>.df{flex:none}</style>
+@media(min-width:900px){header{padding:8px 20px;gap:6px 24px}.stats{gap:0}header button.srow{padding:0}.stat b{font-size:17px}nav{padding-top:2px}nav button{padding:8px 14px}main{padding:10px 20px 16px}}.terr{margin:8px 0 12px;padding:10px 12px;background:#faf6f2;border-left:4px solid var(--acc);border-radius:8px;font-size:13px;line-height:1.45}.terr div{margin:4px 0}.terr b{color:var(--acc)}.terr .tt{font-weight:700;font-size:14px;margin-bottom:4px}.mt{border-collapse:collapse;font-size:12px;margin-top:6px}.mt th{padding:3px 6px;font-weight:600;color:var(--mute)}.mt td{padding:3px 6px;text-align:center;border-radius:4px;min-width:26px;font-weight:600}.m18{background:#2e7d4f;color:#fff}.m17{background:#8cc084}.m16{background:#f1d77a}.m15{background:#f0a868}.m14{background:#e07a6a;color:#fff}.mn{color:var(--mute)}@media(min-width:1000px){.toprow{display:flex;gap:8px;align-items:center;margin-bottom:12px}.toprow .tools{margin:0;flex-wrap:nowrap}.toprow .tools.expl{flex:1 1 auto;min-width:0}.toprow .expl select{max-width:200px;min-width:0;flex:0 1 auto}.toprow .expl input[type=search]{min-width:120px}.toprow .vsw{white-space:nowrap}}.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}.pcard{padding:10px 12px;border-radius:10px;font-size:13px;line-height:1.45}.pcard .tt{font-weight:700;font-size:14px;margin-bottom:4px}.pcard .s{margin-top:4px}.nuan{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.nu{display:flex;flex-direction:column;gap:2px;font-size:12px}.nu i{display:block;height:34px;border-radius:8px;border:1px solid rgba(0,0,0,.12)}.nu span{color:var(--mute)}.cprof{width:100%;max-width:640px;display:block;margin:4px 0}.roue{width:100%;max-width:640px;display:block;margin:8px auto}.afam{display:flex;gap:8px;align-items:flex-start;margin:6px 0}.afam i{flex:0 0 14px;height:14px;border-radius:50%;margin-top:3px}.afams{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:6px 28px}.afams .afam{margin:4px 0;break-inside:avoid}@media(min-width:1000px){.psec{display:grid;grid-template-columns:minmax(360px,560px) 1fr;gap:20px;align-items:start}.psec .pgrid{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}.psec .cprof{max-width:100%}}@media(min-width:900px){header{padding:12px 20px}.stats{gap:12px}header button.srow{padding:6px 0}.stat b{font-size:18px}.stat{line-height:1.25}}@media(min-width:900px){header{column-gap:60px}.stats{margin-left:12px}header button.srow{grid-template-columns:140px repeat(3,max-content);column-gap:48px}}@media(max-width:700px){#meteo{font-size:22px!important}#horloge{font-size:12px!important}}#meteo button{font-size:14px}@media(min-width:900px){header{column-gap:36px}header button.srow{column-gap:40px;grid-template-columns:130px repeat(3,max-content)}}.dg .r{display:grid;grid-template-columns:120px 1fr;gap:10px;padding:9px 0;border-top:1px solid rgba(0,0,0,.08)}.dg .r:first-child{border-top:0}.dg .mine{background:#faf3e0;border-left:3px solid var(--acc);padding:7px 10px;border-radius:6px;margin-bottom:6px}.dg .ind{color:#5a5158;font-size:13.5px;line-height:1.45}.dg .tip{font-size:12px;opacity:.7;font-style:italic;margin-top:3px}@media(max-width:600px){.dg .r{grid-template-columns:1fr;gap:3px}}@media(min-width:1000px){.asec{display:grid;grid-template-columns:minmax(380px,600px) 1fr;gap:20px;align-items:start}.asec>div:first-child{position:sticky;top:8px}.asec .afams{grid-template-columns:1fr}}.glg{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:8px 18px}.gl{border-left:4px solid #999;padding:4px 10px;background:rgba(255,255,255,.55);border-radius:0 6px 6px 0;break-inside:avoid;font-size:14px;line-height:1.4}.gll{grid-column:1/-1;font-weight:700;font-size:18px;color:var(--acc);margin-top:8px;border-bottom:1px solid rgba(0,0,0,.1)}.gtag{color:#fff;font-size:10px;padding:1px 6px;border-radius:8px;margin-left:4px;vertical-align:middle;text-transform:uppercase;letter-spacing:.03em}@media(min-width:1000px){.asec{grid-template-columns:minmax(560px,1.35fr) 1fr}.asec .roue{max-width:none;cursor:zoom-in}}.zbtn{margin:4px 0 0}dialog.big{max-width:min(96vw,1150px)}.zoomroue .roue{width:min(90vh,100%);max-width:none;margin:0 auto;cursor:zoom-out}.zoomroue .roue{width:min(68vh,100%)!important}@media(min-width:900px){.fgrid .fl{grid-column:1;grid-row:1/3}.fgrid .fr{grid-column:2;grid-row:1}.fgrid .fd{grid-column:2;grid-row:2}}@media(min-width:1500px){dialog:has(.fgrid){max-width:min(96vw,1760px)}.fgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:0 20px}.fgrid .fl{grid-row:1}.fgrid .fd{grid-column:3;grid-row:1}.fgrid .fd .dg .r{grid-template-columns:1fr;gap:3px}.fgrid .facts{grid-template-columns:repeat(2,1fr)}}@media(min-height:1000px){dialog:has(.fgrid) .db{max-height:90vh}}dialog[open]:has(>.db):has(>.df){display:flex;flex-direction:column;max-height:calc(100vh - 20px);overflow:hidden}dialog[open]:has(>.df)>.db{flex:1 1 auto;min-height:0;max-height:none!important;overflow:auto}dialog[open]>.dh,dialog[open]>.df{flex:none}.pcard{padding:12px 14px;font-size:14.5px;line-height:1.5;transition:box-shadow .15s}.pcard .tt{display:flex;align-items:center;gap:8px;font-size:16px;margin-bottom:6px}.pn{display:inline-flex;width:26px;height:26px;border-radius:50%;color:#fff;font-weight:700;font-size:14px;align-items:center;justify-content:center;flex:none}.pcard .pr{margin-top:7px}.pcard .pr b{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#7a6b72;margin-bottom:1px}.pcard.hl{box-shadow:0 0 0 2px #1f1216}.pdot.hl circle{stroke:#1f1216;stroke-width:3}.pdot{cursor:pointer}.pcard{cursor:default}.psec .pgrid{grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}.pleg{font-size:13px;color:#6b5f64;margin:2px 0 10px}
+.list.grid{grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:16px}
+.list.grid .row{align-items:stretch;grid-template-columns:96px 1fr;gap:14px;padding:14px 14px 12px 16px;border:1px solid rgba(60,20,30,.07);border-radius:18px;background:linear-gradient(180deg,#fff 0%,#fdfbf9 100%);box-shadow:inset 4px 0 0 var(--cc,#999),0 1px 2px rgba(60,20,30,.05),0 6px 16px rgba(60,20,30,.06);transition:transform .16s ease,box-shadow .16s ease;cursor:pointer}
+.list.grid .row:hover{transform:translateY(-3px);box-shadow:inset 4px 0 0 var(--cc,#999),0 2px 4px rgba(60,20,30,.06),0 14px 28px rgba(60,20,30,.14)}
+.list.grid .row>.thumb,.list.grid .row>.ph{width:96px;height:136px;border-radius:14px;box-shadow:0 4px 14px rgba(0,0,0,.18);align-self:start}
+.list.grid .row>div:last-child{display:flex;flex-direction:column;min-width:0}
+.list.grid .row .dom{font-size:11.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);line-height:1.3}
+.list.grid .row .t{font-size:17px;line-height:1.25;letter-spacing:-.01em;margin:3px 0 5px}
+.list.grid .row .orig{font-size:13px;color:#5d5258;gap:6px}
+.list.grid .pill{align-self:flex-start;background:transparent;border:1px solid var(--line);border-radius:999px;padding:3px 10px;margin-top:8px;font-size:13px;gap:6px}
+.list.grid .pill b{font-size:14px}
+.list.grid .tags{margin-top:7px;display:flex;flex-wrap:wrap;gap:5px}
+.list.grid .tag{border-radius:999px;font-size:11.5px;padding:2px 9px;font-weight:600}
+.list.grid .acts{margin-top:auto;padding-top:10px;border-top:1px solid rgba(60,20,30,.08);justify-content:space-between;flex-wrap:nowrap}
+.list.grid .row>div:last-child>.tags+.acts,.list.grid .row>div:last-child>.pill+.tags+.acts{margin-top:auto}
+.list.grid .qty{display:inline-flex;align-items:center;background:#f4f0ec;border-radius:999px;padding:2px}
+.list.grid .qty button{width:28px;height:28px;padding:0;border:0;background:transparent;font-size:16px;border-radius:50%}
+.list.grid .qty button:hover{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.list.grid .qty b{min-width:26px;text-align:center;font-size:15px}
+.list.grid .acts>.pri{padding:7px 16px;font-size:13.5px;box-shadow:0 2px 6px rgba(122,31,61,.3)}
+.list.grid .row.empty{box-shadow:inset 4px 0 0 #cfc7c2,0 1px 2px rgba(60,20,30,.04)}
+@media(max-width:640px){.list.grid .row{grid-template-columns:1fr;padding:10px 10px 10px 14px}.list.grid .row>.thumb,.list.grid .row>.ph{width:100%;height:150px;max-height:none}}
+.tag.cf-haute{background:#e1f2e8;color:#1f6b3a}.tag.cf-moyenne{background:#fff1d6;color:#8a5a00}.tag.cf-faible{background:#fde3e1;color:#a5281f}.tag.cf-verifiee{background:#eef1f4;color:#4b5a66}
+.cfbox{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0;background:#fcfaf8}.cfbox .cfh{font-weight:700;margin-bottom:4px}.cfbox .cfr{font-size:13.5px;color:#5d5258;margin-bottom:6px}.cfg{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:3px 14px;font-size:13px}.cfg span{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dotted #e3dad4;padding:2px 0}.cfg b{font-weight:600}.cfg .o-ok{color:#1f6b3a}.cfg .o-est{color:#9a5d12}.cfg .o-non{color:#a5281f}
+.chip.cf{background:#fff}.chip.cf.on{background:var(--acc);color:#fff}
+</style>
 </head>
 <body>
 <header>
@@ -292,14 +305,14 @@ async function pickArch() {
     await loadArch(true); render();
   } catch (e) { if (e.name !== 'AbortError') setStatus('Archive : ' + e.message, true); }
 }
-let tab = 'carte', filterCat = '', q = '', sort = 'ajout', stockF = 'stock';
+let tab = 'carte', filterCat = '', q = '', sort = 'ajout', stockF = 'stock', confF = '';
 let hSort = 'date-desc', hCat = '', hReg = '';
 let bGrp = '';
 let vue = 'grille';
 let carteMode = 'none', appAllPins = false, carteSel = '', appSel = '', fCep = '', carteTab = 'app', carteCountry = 'fr', appHi = '';
 let mapZ = { key: null, vb: null }, mapPx = 0;
-const listCls = () => 'list' + (vue === 'grille' ? ' grid' : vue === 'cartes' ? ' cartes' : '');
-const vueBtn = () => `<span class="vsw"><button data-vue="liste" class="${vue === 'liste' ? 'on' : ''}" title="Une carte par ligne">☰ Liste</button><button data-vue="grille" class="${vue === 'grille' ? 'on' : ''}" title="Plusieurs cartes par ligne">▦ Grille</button><button data-vue="cartes" class="${vue === 'cartes' ? 'on' : ''}" title="Grandes cartes bouteille">🍷 Cartes</button></span>`;
+const listCls = () => 'list' + (vue === 'grille' ? ' grid' : '');
+const vueBtn = () => `<span class="vsw"><button data-vue="liste" class="${vue === 'liste' ? 'on' : ''}" title="Une carte par ligne">☰ Liste</button><button data-vue="grille" class="${vue === 'grille' ? 'on' : ''}" title="Plusieurs cartes par ligne">▦ Grille</button></span>`;
 /* Mode « téléphone » : quand la page est publiée comme artefact Claude, elle lit cave.json via Microsoft 365 (lecture seule) */
 const ART = true;
 if (ART) document.documentElement.classList.add('ro');
@@ -477,7 +490,7 @@ const mapLink = (v, html) => (v.id && countryOf(v) && zoneIn(countryOf(v), v)[0]
 const origine = (v, link) => `<div class="orig"><span class="fl">${flag(v)}</span><span>${(t => link ? mapLink(v, t) : t)([v.appellation, v.region].filter((x, i, a) => x && a.indexOf(x) === i).map(esc).join(', ') || esc(v.pays || 'France'))}</span></div>`;
 function adjust(id, d) { const v = vinById(id); if (!v) return; v.quantite = Math.max(0, v.quantite + d); touch(); }
 function snapshot(v, extra) {
-  const k = ['estimes','nom','domaine','appellation','categorie','millesime','region','pays','cepages','alcool','description','degustation','oeil','nez','bouche','accords','sources','aVerifier','notes','prix','prixMin','prixMax','service','photo','noteVivino','avisVivino','gardeDe','gardeA','gardeEstimee'];
+  const k = ['estimes','nom','domaine','appellation','categorie','millesime','region','pays','cepages','alcool','description','degustation','oeil','nez','bouche','accords','sources','aVerifier','notes','prix','prixMin','prixMax','service','photo','noteVivino','avisVivino','gardeDe','gardeA','gardeEstimee','confiance','confianceRaison','confianceChamps'];
   const h = {}; k.forEach(x => h[x] = Array.isArray(v[x]) ? v[x].slice() : (v[x] ?? null));
   return Object.assign(h, { id: uid('h'), date: today(), vinId: null, note: '', lieu: '' }, extra);
 }
@@ -511,10 +524,10 @@ function epuiseHtml(v) {
 }
 function rowHtml(v) {
   const g = garde(v);
-  return `<div class="row ${v.quantite === 0 ? 'empty' : ''}" data-fiche="${esc(v.id)}">${visuel(v)}
+  return `<div class="row ${v.quantite === 0 ? 'empty' : ''}" style="--cc:${colorOf(v.categorie)}" data-fiche="${esc(v.id)}">${visuel(v)}
   <div><div class="dom">${esc(v.domaine || '')}</div><div class="t" data-fiche="${esc(v.id)}">${title(v)}</div>${origine(v)}
   <div class="pill"><i style="background:${colorOf(v.categorie)}"></i>${esc(v.categorie || '')}${pxShort(v) ? ' · <span class="px">' + pxShort(v) + '</span>' : ''}${rate(v)}</div>
-  <div class="tags">${v.emplacement ? `<span class="tag">📍 ${esc(v.emplacement)}</span>` : ''}${g.label ? `<span class="tag ${g.cls}">${g.label}</span>` : ''}${v.aVerifier ? '<span class="tag warn">Fiche à vérifier</span>' : ''}${scoreBadge(v, v.quantite > 0)}</div>
+  <div class="tags">${v.emplacement ? `<span class="tag">📍 ${esc(v.emplacement)}</span>` : ''}${g.label ? `<span class="tag ${g.cls}">${g.label}</span>` : ''}${v.aVerifier ? '<span class="tag warn">Fiche à vérifier</span>' : ''}${confBadge(v)}${scoreBadge(v, v.quantite > 0)}</div>
   ${v.quantite < 1 ? epuiseHtml(v) : `<div class="acts"><div class="qty"><button data-adj="${esc(v.id)}" data-d="-1" title="Retirer une bouteille (sans historique)">−</button><b>${v.quantite}</b><button data-adj="${esc(v.id)}" data-d="1" title="Ajouter une bouteille">+</button></div><button data-bu="${esc(v.id)}" class="pri">🍷 Bu</button></div>`}</div></div>`;
 }
 const hasV = x => x != null && x !== '' && !(Array.isArray(x) && !x.length);
@@ -529,6 +542,26 @@ function ficheScore(v, withGarde) {
   const pct = Math.round(100 * pts / F.length);
   return { pct, miss, estim, ok, lvl: pct >= 90 ? 'Complète' : pct >= 50 ? 'Partielle' : 'Sommaire', col: pct >= 90 ? '#2e7d32' : pct >= 50 ? '#b26a00' : '#b3261e' };
 }
+
+const CF = { haute: ['🟢', 'Confiance élevée', 'haute'], moyenne: ['🟡', 'Confiance moyenne', 'moyenne'], faible: ['🔴', 'Confiance faible', 'faible'], verifiee: ['🟢', 'Confiance élevée', 'haute'] };
+const confAuto = v => {
+  const srcs = (v.sources || []).filter(u => /^https?:\/\//.test(u)).length;
+  const viv = !!((v.noteVivino != null && v.noteVivino !== '' && v.avisVivino) || /vivino\.com/.test((v.sources || []).join(' ')));
+  const est = new Set((v.estimes || []).map(x => (_nrm(x).match(/[a-z]+/) || [''])[0]).filter(Boolean)); if (v.gardeEstimee) est.add('garde');
+  let pts = Math.min(srcs, 2) + (viv ? 1 : 0) + (est.size <= 1 ? 1 : est.size >= 4 ? -1 : 0) - (v.aVerifier ? 1 : 0);
+  const k = pts >= 3 ? 'haute' : pts >= 1 ? 'moyenne' : 'faible';
+  const parts = [srcs ? srcs + ' source' + (srcs > 1 ? 's' : '') : 'aucune source citée', viv ? 'données Vivino' : '', est.size ? est.size + ' champ' + (est.size > 1 ? 's' : '') + ' estimé' + (est.size > 1 ? 's' : '') : '', v.aVerifier ? 'fiche à vérifier' : ''].filter(Boolean);
+  return { k, raison: 'Calculé automatiquement d\'après les informations de la fiche : ' + parts.join(', ') + '.', est: [...est] };
+};
+const confLvl = v => { const c = v && v.confiance; return c === 'verifiee' ? 'haute' : c || confAuto(v || {}).k; };
+const confBadge = v => { const k = confLvl(v), c = CF[k]; if (!c) return ''; return `<span class="tag cf-${c[2]}" title="${v.confiance === 'verifiee' ? 'Vérifiée par toi' : esc(v.confianceRaison || confAuto(v).raison)}">${c[0]} confiance ${c[1].replace('Confiance ', '')}${v.confiance === 'verifiee' ? ' ✓ vérifiée' : ''}</span>`; };
+const CF_ORIG = k => { const x = String(k || '').toLowerCase(); return /introuv|non trouv|absent|inconnu/.test(x) ? ['o-non', 'introuvable'] : /estim/.test(x) ? ['o-est', 'estimé'] : /étiquette|etiquette/.test(x) ? ['o-ok', 'étiquette'] : /saisi|user|manuel/.test(x) ? ['o-ok', 'saisi par toi'] : ['o-ok', 'source web']; };
+const confHtml = v => {
+  const stored = !!(v && v.confiance), A = stored ? null : confAuto(v || {}), k = stored ? v.confiance : A.k, c = CF[k]; if (!c) return '';
+  const ch = stored ? (v.confianceChamps && typeof v.confianceChamps === 'object' ? Object.entries(v.confianceChamps) : []) : A.est.map(e => [e, 'estimé']);
+  const raison = stored ? v.confianceRaison : A.raison;
+  return `<div class="cfbox"><div class="cfh">${c[0]} ${c[1]}${k === 'verifiee' ? ' — vérifiée par toi ✓' : ''}${stored ? '' : ' <span style="font-weight:400;font-size:12px;color:#7b7075">· indice calculé</span>'}</div>${raison ? `<div class="cfr">${esc(raison)}</div>` : ''}${ch.length ? `<div class="cfg">${ch.map(([kk, o]) => { const [cl, lb] = CF_ORIG(o); return `<span><b>${esc(kk)}</b><em class="${cl}" style="font-style:normal">${lb}</em></span>`; }).join('')}</div>` : ''}</div>`;
+};
 function scoreBadge(v, withGarde) {
   const s = ficheScore(v, withGarde);
   if (s.lvl !== 'Sommaire') return '';
@@ -575,7 +608,8 @@ function viewCave() {
   const base = data.vins.filter(v => stockF === 'tous' || (stockF === 'epuise' ? v.quantite < 1 : v.quantite > 0));
   const nb = a => stockF === 'epuise' ? pl(a.length, 'vin') : a.reduce((t, v) => t + Math.max(0, v.quantite), 0) + ' bt';
   const count = c => nb(base.filter(v => v.categorie === c));
-  let list = base.filter(v => (!filterCat || v.categorie === filterCat) && matches(v));
+  let list = base.filter(v => (!filterCat || v.categorie === filterCat) && (!confF || (confF === 'verif' ? v.aVerifier : confLvl(v) === 'faible')) && matches(v));
+  const nVerif = base.filter(v => v.aVerifier).length, nFaible = base.filter(v => confLvl(v) === 'faible').length;
   const cmp = { ajout: (a, b) => addedTs(b) - addedTs(a), 'ajout-old': (a, b) => (addedTs(a) || 9e15) - (addedTs(b) || 9e15), nom: (a, b) => (a.nom || '').localeCompare(b.nom || '', 'fr'), millesime: (a, b) => (a.millesime || 0) - (b.millesime || 0), quantite: (a, b) => b.quantite - a.quantite, garde: (a, b) => (a.gardeA ?? 9999) - (b.gardeA ?? 9999), categorie: byStr('categorie'), region: byStr('region'), note: byNum('noteVivino', -1), fiche: (a, b) => ficheScore(a, a.quantite > 0).pct - ficheScore(b, b.quantite > 0).pct, domaine: (a, b) => (a.domaine || '').localeCompare(b.domaine || '', 'fr') }[sort];
   list.sort(cmp);
   return `<div class="tools"><input type="search" id="q" placeholder="Rechercher (nom, domaine, région, cépage, plat…)" value="${esc(q)}">
@@ -583,7 +617,7 @@ function viewCave() {
    <span class="vsw"><button data-stock="stock" class="${stockF === 'stock' ? 'on' : ''}">En stock (${pl(nBt, 'bouteille')})</button><button data-stock="epuise" class="${stockF === 'epuise' ? 'on' : ''}">Épuisés (${pl(nEmp, 'vin')})</button><button data-stock="tous" class="${stockF === 'tous' ? 'on' : ''}">Tous</button></span>${vueBtn()}<button class="pri" data-add="vin">+ Ajouter un vin</button></div>
 
 
-   <div class="chips"><button class="chip ${!filterCat ? 'on' : ''}" data-cat="">Toutes (${nb(base)})</button>${all.map(c => `<button class="chip ${filterCat === c ? 'on' : ''}" data-cat="${esc(c)}"><i style="background:${colorOf(c)}"></i>${esc(c)} (${count(c)})</button>`).join('')}</div>
+   <div class="chips"><button class="chip ${!filterCat ? 'on' : ''}" data-cat="">Toutes (${nb(base)})</button>${all.map(c => `<button class="chip ${filterCat === c ? 'on' : ''}" data-cat="${esc(c)}"><i style="background:${colorOf(c)}"></i>${esc(c)} (${count(c)})</button>`).join('')}${nVerif || confF ? `<span style="flex:0 0 12px"></span><button class="chip cf ${confF === 'verif' ? 'on' : ''}" data-conf="verif" title="Fiches à contrôler">⚠ À vérifier (${nVerif})</button>` : ''}${nFaible || confF === 'faible' ? `<button class="chip cf ${confF === 'faible' ? 'on' : ''}" data-conf="faible" title="Fiches dont l'identification est incertaine">🔴 Confiance faible (${nFaible})</button>` : ''}</div>
    ${progHtml(data.vins.filter(v => v.quantite > 0), true, 'cave')}
    <div class="s" style="margin:0 0 10px;color:var(--mute)">${pl(list.length, 'vin')} affiché${list.length > 1 ? 's' : ''}${stockF === 'epuise' ? '' : ' · ' + pl(list.reduce((t, v) => t + Math.max(0, v.quantite), 0), 'bouteille')}</div>
    ${list.length ? `<div class="${listCls()}">${list.map(rowHtml).join('')}</div>` : `<div class="empty-msg">${data.vins.length ? 'Aucun vin ne correspond.' : 'Ta cave est vide. Ajoute un vin ou envoie une photo d\'étiquette à Claude avec « cave +6 ».'}</div>`}`;
@@ -1062,7 +1096,7 @@ function viewHisto() {
     if (g !== null && g !== last) { rows += `<div class="sec">${esc(g)}</div>`; last = g; }
     rows += `<div class="row" data-hfiche="${esc(h.id)}">${visuel(h)}<div><div class="dom">${esc(h.domaine || '')}</div><div class="t" data-hfiche="${esc(h.id)}">${title(h)}${hq(h) > 1 ? '<span class="qtyb">× ' + hq(h) + '</span>' : ''}</div>${origine(h)}
       <div class="pill"><i style="background:${colorOf(h.categorie)}"></i>${esc(h.categorie || '')}${pxShort(h) ? ' · <span class="px">' + pxShort(h) + '</span>' : ''}${rate(h)}</div><div class="s">🗓 ${fmtDate(h.date)}</div>${h.lieu ? `<div class="s">📍 ${esc(h.lieu)}</div>` : ''}${h.note ? `<div class="s" style="color:var(--ink)">« ${esc(h.note)} »</div>` : ''}
-      <div class="tags">${h.vinId ? '' : '<span class="tag">Hors cave</span>'}${h.aVerifier ? '<span class="tag warn">Fiche à vérifier</span>' : ''}${scoreBadge(h, false)}</div>
+      <div class="tags">${h.vinId ? '' : '<span class="tag">Hors cave</span>'}${h.aVerifier ? '<span class="tag warn">Fiche à vérifier</span>' : ''}${confBadge(h)}${scoreBadge(h, false)}</div>
       <div class="acts"><button data-h2envie="${esc(h.id)}" title="Ajouter ce vin à mes envies">♡ Envie</button><button class="pri" data-h2qty="${esc(h.id)}" title="Ajouter des bouteilles à ma cave">+ Cave</button></div></div></div>`;
   });
   return html + `<div class="s" style="margin:0 0 8px;color:var(--mute)">${hsum(L)} sur ${hsum(base)} bouteille(s) bue(s)</div><div class="${listCls()}">${rows}</div>`;
@@ -1127,7 +1161,7 @@ function ficheBody(v, isCave) {
   const left = `<div class="hero">${canWrite ? `<div class="hphoto" data-photoid="${esc(v.id)}" title="Cliquer pour changer la photo" style="cursor:pointer;position:relative">${visuel(v)}<span style="position:absolute;right:6px;bottom:6px;background:#000a;color:#fff;border-radius:8px;padding:2px 6px;font-size:13px">📷</span></div>` : visuel(v)}<div><div class="dom">${esc(v.domaine || '')}</div><h2>${title(v)}</h2>${origine(v, true)}${photoSrc(v) ? `<div style="margin:6px 0"><button type="button" data-copyphoto="${esc(v.id)}" title="Copier la photo pour la retravailler">📋 Copier la photo</button> <button type="button" data-savephoto="${esc(v.id)}" title="Choisir le dossier et le nom du fichier">💾 Enregistrer sous…</button></div>` : ''}
     <div class="pill"><i style="background:${colorOf(v.categorie)}"></i>${esc(v.categorie || '')}${isCave ? ' · <b>' + v.quantite + '</b> en cave' : ' · 🗓 ' + fmtDate(v.date)}${rate(v)}</div>
     ${g.label ? `<div class="tags"><span class="tag ${g.cls}">${g.label}</span></div>` : ''}</div></div>` +
-    (v.aVerifier ? `<div class="warnbox"><b>Fiche à vérifier.</b> ${esc(v.notes || '')}</div>` : '') +
+    (v.aVerifier ? `<div class="warnbox"><b>Fiche à vérifier.</b> ${esc(v.notes || '')}</div>` : '') + confHtml(v) +
     (facts ? `<div class="sc"><h4>Caractéristiques</h4><div class="facts">${facts}</div></div>` : '') + qualiteHtml(v, isCave);
   const right = (v.accords && v.accords.length ? `<div class="sc"><h4>Accords mets-vins</h4><div class="acc">${v.accords.map(a => `<span>${accIcon(a)} ${esc(a)}</span>`).join('')}</div></div>` : '') +
     (v.description ? `<div class="sc"><h4>À propos de ce vin</h4><p>${esc(v.description)}</p></div>` : '') +
@@ -1205,15 +1239,6 @@ function openEnvie(e, isNew) {
   <div class="df"><button type="button" data-close>Annuler</button><button class="pri" type="submit">Enregistrer</button></div></form>`);
 }
 
-/* inclinaison 3D des cartes */
-document.addEventListener('pointermove', e => {
-  const r = e.target.closest && e.target.closest('.list.cartes .row'); if (!r || e.pointerType === 'touch') return;
-  const b = r.getBoundingClientRect(), px = (e.clientX - b.left) / b.width, py = (e.clientY - b.top) / b.height;
-  r.style.setProperty('--ry', ((px - .5) * 14).toFixed(1) + 'deg'); r.style.setProperty('--rx', ((.5 - py) * 12).toFixed(1) + 'deg');
-  r.style.setProperty('--mx', (px * 100).toFixed(0) + '%'); r.style.setProperty('--my', (py * 100).toFixed(0) + '%');
-});
-document.addEventListener('pointerout', e => { const r = e.target.closest && e.target.closest('.list.cartes .row'); if (r && !r.contains(e.relatedTarget)) { r.style.setProperty('--rx', '0deg'); r.style.setProperty('--ry', '0deg'); } });
-
 /* ---------- événements ---------- */
 document.addEventListener('click', e => {
   const t = e.target.closest('button, [data-fiche], [data-hfiche], [data-edit-envie], [data-capp], [data-czone], [data-gomap]'); if (!t) return;
@@ -1239,6 +1264,7 @@ document.addEventListener('click', e => {
   else if (d.vue !== undefined) { vue = d.vue; render(); }
   else if (d.bgrp !== undefined) { bGrp = bGrp === d.bgrp ? '-' : d.bgrp; render(); }
   else if (d.cat !== undefined) { filterCat = d.cat; render(); }
+  else if (d.conf !== undefined) { confF = confF === d.conf ? '' : d.conf; render(); }
   else if (d.hcat !== undefined) { hCat = d.hcat; render(); }
   else if (d.adj) adjust(d.adj, Number(d.d));
   else if (d.fiche) openFiche(d.fiche);
@@ -1250,7 +1276,7 @@ document.addEventListener('click', e => {
   else if (d.editEnvie) openEnvie(data.envies.find(x => x.id === d.editEnvie));
   else if (d.envieDel) { data.envies = data.envies.filter(x => x.id !== d.envieDel); touch(); }
   else if (d.envieCave) { const x = data.envies.find(z => z.id === d.envieCave); if (x) { const v = JSON.parse(JSON.stringify(x)); delete v.id; delete v.note; openForm('vin', Object.assign(v, { notes: x.notes || x.note, quantite: 1 }), true); } }
-  else if (d.verif || d.hverif) { const x = d.verif ? vinById(d.verif) : data.historique.find(z => z.id === d.hverif); if (x) { [...data.vins, ...data.historique].filter(z => z === x || sameVin(z, x)).forEach(z => { z.aVerifier = false; }); closeDlg(); touch(); toast('Fiche marquée comme vérifiée (cave et historique)'); } }
+  else if (d.verif || d.hverif) { const x = d.verif ? vinById(d.verif) : data.historique.find(z => z.id === d.hverif); if (x) { [...data.vins, ...data.historique].filter(z => z === x || sameVin(z, x)).forEach(z => { z.aVerifier = false; z.confiance = 'verifiee'; }); closeDlg(); touch(); toast('Fiche marquée comme vérifiée (cave et historique)'); } }
   else if (d.edit) { const v = vinById(d.edit); if (v) openForm('vin', v); }
   else if (d.hedit) { const h = data.historique.find(x => x.id === d.hedit); if (h) openForm('histo', h); }
   else if (d.del) { const v = vinById(d.del); if (v && confirm('Supprimer « ' + v.nom + ' » de la cave ?')) { data.vins = data.vins.filter(x => x.id !== d.del); closeDlg(); touch(); } }
@@ -1417,7 +1443,7 @@ async function artRead(uri) {
 }
 const PPROBE = new Set();
 let photoQ = Promise.resolve(), photoBase = '', photoOk = 0, photoErr = '', photoLast = '';
-const BUILD = 'v96-gh';
+const BUILD = 'v104-gh';
 const photoLog = [];
 function photoBanner() {
   let d = document.getElementById('pdbg');
@@ -1712,15 +1738,21 @@ const CARTES = [
   { x: 'Corps', y: ['Acidité douce', 'Acidité vive'], c: '#d98a7a', S: [['Pâle, sec et léger', 2.6, 7.2], ['Rosé de repas', 7, 4.4]], A: [['Provence', 2.2, 6], ['Rosé de Loire', 3.2, 8.2], ['Tavel', 7.8, 3.6], ['Bandol rosé', 6, 5.4], ['Riceys', 6.4, 6.4]] }
 ];
 function carteProfil(i) {
-  const K = CARTES[i], X = v => 46 + v * 46, Y = v => 366 - v * 33;
-  let s = '<svg viewBox="0 0 540 420" class="cprof" role="img" aria-label="Carte des profils"><rect x="46" y="36" width="460" height="330" rx="10" fill="#fbf8f6" stroke="#d8cdd1"/><line x1="276" y1="36" x2="276" y2="366" stroke="#e3d9dc" stroke-dasharray="4 4"/><line x1="46" y1="201" x2="506" y2="201" stroke="#e3d9dc" stroke-dasharray="4 4"/>';
-  s += '<text x="46" y="410" font-size="12" fill="#6b5f64">◀ Léger</text><text x="276" y="410" font-size="12" fill="#6b5f64" text-anchor="middle">' + K.x + '</text><text x="506" y="410" font-size="12" fill="#6b5f64" text-anchor="end">Plein ▶</text><text x="46" y="26" font-size="12" fill="#6b5f64">▲ ' + K.y[1] + '</text><text x="46" y="388" font-size="12" fill="#6b5f64">▼ ' + K.y[0] + '</text>';
-  K.A.forEach(a => { const x = X(a[1]), y = Y(a[2]), r = x > 430; s += '<circle cx="' + x + '" cy="' + y + '" r="4" fill="#8a7e83"/><text x="' + (r ? x - 7 : x + 7) + '" y="' + (y + 4) + '" font-size="11" fill="#4d4146" text-anchor="' + (r ? 'end' : 'start') + '">' + esc(a[0]) + '</text>'; });
-  K.S.forEach(a => { const x = X(a[1]), y = Y(a[2]), r = x > 340; s += '<circle cx="' + x + '" cy="' + y + '" r="10" fill="' + K.c + '" fill-opacity=".85" stroke="#fff" stroke-width="2"/><text x="' + (r ? x - 14 : x + 14) + '" y="' + (y + 4) + '" font-size="12.5" font-weight="700" fill="#1f1216" paint-order="stroke" stroke="#fbf8f6" stroke-width="3" text-anchor="' + (r ? 'end' : 'start') + '">' + esc(a[0]) + '</text>'; });
-  return s + '</svg><div class="s" style="margin:4px 0 10px">Les gros points sont les styles, les petits points des appellations types. Positions indicatives : un producteur ou un millésime peut s\'en écarter.</div>';
+  const K = CARTES[i], X = v => 46 + v * 46, Y = v => 366 - v * 33, hi = K.y[1].toLowerCase(), lo = K.y[0].toLowerCase();
+  let s = '<svg viewBox="0 0 540 420" class="cprof" role="img" aria-label="Carte des profils"><rect x="46" y="36" width="460" height="330" rx="10" fill="#fbf8f6" stroke="#d8cdd1"/>';
+  s += '<rect x="46" y="36" width="230" height="165" fill="' + K.c + '" fill-opacity=".05"/><rect x="276" y="201" width="230" height="165" fill="' + K.c + '" fill-opacity=".05"/>';
+  s += '<line x1="276" y1="36" x2="276" y2="366" stroke="#d3c7cb" stroke-dasharray="4 4"/><line x1="46" y1="201" x2="506" y2="201" stroke="#d3c7cb" stroke-dasharray="4 4"/>';
+  const q = (x, y, a, t) => '<text x="' + x + '" y="' + y + '" font-size="11" font-style="italic" fill="#a39499" text-anchor="' + a + '">' + t + '</text>';
+  s += q(54, 194, 'start', 'léger · ' + hi) + q(498, 194, 'end', 'plein · ' + hi) + q(54, 358, 'start', 'léger · ' + lo) + q(498, 358, 'end', 'plein · ' + lo);
+  s += '<text x="46" y="386" font-size="13" font-weight="700" fill="#1f1216">▼ ' + K.y[0] + '</text><text x="46" y="410" font-size="12.5" font-weight="600" fill="#4d4146">◀ Léger</text><text x="276" y="410" font-size="12.5" font-weight="600" fill="#4d4146" text-anchor="middle">Corps moyen</text><text x="506" y="410" font-size="12.5" font-weight="600" fill="#4d4146" text-anchor="end">Plein ▶</text>';
+  s += '<text x="46" y="26" font-size="13" font-weight="700" fill="#1f1216">▲ ' + K.y[1] + '</text>';
+  K.A.forEach(a => { const x = X(a[1]), y = Y(a[2]), r = x > 430; s += '<circle cx="' + x + '" cy="' + y + '" r="3.5" fill="#9a8e93"/><text x="' + (r ? x - 7 : x + 7) + '" y="' + (y + 4) + '" font-size="11" font-style="italic" fill="#6b5f64" text-anchor="' + (r ? 'end' : 'start') + '">' + esc(a[0]) + '</text>'; });
+  K.S.forEach((a, n) => { const x = X(a[1]), y = Y(a[2]), r = x > 340; s += '<g class="pdot" data-pi="' + n + '"><circle cx="' + x + '" cy="' + y + '" r="13" fill="' + K.c + '" stroke="#fff" stroke-width="2.5"/><text x="' + x + '" y="' + (y + 5) + '" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">' + (n + 1) + '</text><text x="' + (r ? x - 18 : x + 18) + '" y="' + (y + 5) + '" font-size="13" font-weight="700" fill="#1f1216" paint-order="stroke" stroke="#fbf8f6" stroke-width="3.5" text-anchor="' + (r ? 'end' : 'start') + '">' + esc(a[0]) + '</text></g>'; });
+  return s + '</svg><div class="pleg"><b>Gros points numérotés</b> = les styles (leur fiche porte le même numéro). <b>Petits points gris</b> = quelques appellations pour te repérer. Positions indicatives : un producteur ou un millésime peut s\'en écarter.</div>';
 }
 
 var panSub = 'profils';
+document.addEventListener('mouseover', e => { const t = e.target.closest && e.target.closest('[data-pi]'); document.querySelectorAll('.hl').forEach(x => x.classList.remove('hl')); if (!t) return; const sec = t.closest('.psec'); if (sec) sec.querySelectorAll('[data-pi="' + t.getAttribute('data-pi') + '"]').forEach(x => x.classList.add('hl')); });
 const AROMES = [
   ['Fruits rouges', '#d9435b', 'w', ['fraise', 'framboise', 'cerise', 'groseille'], 'pinot noir, gamay, grenache : Bourgogne, Beaujolais, Provence'],
   ['Fruits noirs', '#5b2a6e', 'w', ['cassis', 'mûre', 'myrtille', 'prune'], 'cabernet sauvignon, syrah, malbec : Pauillac, Cahors, Douro'],
@@ -1890,7 +1922,7 @@ function viewProfils() {
   const cat = re => data.vins.filter(v => v.quantite > 0 && re.test(String(v.categorie || ''))).reduce((a, v) => a + v.quantite, 0);
   const nr = cat(/rouge/i), nb = cat(/blanc/i), nro = cat(/ros[ée]/i);
   const gl = '<div class="terr"><div class="tt">Comment lire un profil</div><div><b>Corps</b> : sensation de poids en bouche, lié à l\'alcool et à la concentration (léger, moyen, plein).</div><div><b>Tanins</b> : l\'astringence des rouges (souples, fins, fermes).</div><div><b>Acidité</b> : la fraîcheur, ce qui fait saliver ; elle donne la vivacité des blancs.</div><div><b>Dans ta cave</b> : ' + nr + ' rouge' + (nr > 1 ? 's' : '') + ', ' + nb + ' blanc' + (nb > 1 ? 's' : '') + ', ' + nro + ' rosé' + (nro > 1 ? 's' : '') + ' (bouteilles).</div></div>';
-  return '<div class="profils">' + gl + PROFILS.map(([t, bg, bd, L], i) => '<h3 style="margin:16px 0 8px">' + t + '</h3><div class="psec"><div>' + carteProfil(i) + '</div><div class="pgrid">' + L.map(x => '<div class="pcard" style="background:' + bg + ';border-left:6px solid ' + bd + '"><div class="tt">' + esc(x[0]) + '</div><div>' + esc(x[1]) + '</div><div class="s"><b>Exemples</b> : ' + esc(x[2]) + '</div><div class="s"><b>Service</b> : ' + esc(x[3]) + '</div></div>').join('') + '</div></div>').join('') + '<div class="s" style="margin-top:10px">Profils indicatifs, selon les connaissances générales ; chaque producteur et chaque millésime reste différent.</div></div>';
+  return '<div class="profils">' + gl + PROFILS.map(([t, bg, bd, L], i) => '<h3 style="margin:16px 0 8px">' + t + '</h3><div class="psec"><div>' + carteProfil(i) + '</div><div class="pgrid">' + L.map((x, n) => '<div class="pcard" data-pi="' + n + '" style="background:' + bg + ';border-left:6px solid ' + bd + '"><div class="tt"><span class="pn" style="background:' + bd + '">' + (n + 1) + '</span>' + esc(x[0]) + '</div><div class="pr"><b>Au goût</b>' + esc(x[1]) + '</div><div class="pr"><b>Exemples</b>' + esc(x[2]) + '</div><div class="pr"><b>Service &amp; accords</b>' + esc(x[3]) + '</div></div>').join('') + '</div></div>').join('') + '<div class="s" style="margin-top:10px">Profils indicatifs, selon les connaissances générales ; chaque producteur et chaque millésime reste différent.</div></div>';
 }
 function viewActus() {
   loadNews();
