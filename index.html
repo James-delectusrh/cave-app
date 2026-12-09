@@ -208,6 +208,10 @@ form textarea{min-height:62px;resize:vertical}
 .tag.cf-haute{background:#e1f2e8;color:#1f6b3a}.tag.cf-moyenne{background:#fff1d6;color:#8a5a00}.tag.cf-faible{background:#fde3e1;color:#a5281f}.tag.cf-verifiee{background:#eef1f4;color:#4b5a66}
 .cfbox{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0;background:#fcfaf8}.cfbox .cfh{font-weight:700;margin-bottom:4px}.cfbox .cfr{font-size:13.5px;color:#5d5258;margin-bottom:6px}.cfg{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:3px 14px;font-size:13px}.cfg span{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dotted #e3dad4;padding:2px 0}.cfg b{font-weight:600}.cfg .o-ok{color:#1f6b3a}.cfg .o-est{color:#9a5d12}.cfg .o-non{color:#a5281f}
 .chip.cf{background:#fff}.chip.cf.on{background:var(--acc);color:#fff}
+.g5{background:#1f7a4a;color:#fff}.g4{background:#4fa56e;color:#fff}.g3{background:#9ad0a0}.g2{background:#d3e8b6}.g1{background:#f6e7a1}.g0{background:#f5c18a}.gx{background:#eb9a8f}.gn{background:#eee;color:#999}
+.vleg{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--mute);margin-left:10px}.vleg i{display:inline-block;width:16px;height:12px;border-radius:3px}
+.vfr{margin:6px 0 12px}.vft{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:5px;font-size:14px}.vfn{border-radius:8px;padding:1px 8px;font-weight:700;font-size:13px}.vfl{color:var(--mute);font-size:13px}.vfs{display:grid;grid-template-columns:repeat(25,1fr);gap:2px}.vfs i{height:18px;border-radius:3px;display:block}.vfs i.me{box-shadow:0 0 0 2px #1f1216;position:relative;z-index:1;height:24px;margin-top:-3px}.vfa{display:flex;justify-content:space-between;font-size:11px;color:var(--mute);margin-top:3px}
+@media(min-width:900px){.toprow{flex-wrap:wrap}.toprow .tools.expl{flex:1 1 100%}.toprow .expl input[type=search]{min-width:300px;flex:2 1 300px}.toprow .expl select{max-width:260px;flex:1 1 auto}}
 </style>
 </head>
 <body>
@@ -974,7 +978,7 @@ const mineRe = name => { const k = norm(String(name).replace(/ \(.*\)/, '').repl
   };
   const cepAll = [...new Set((effSel && INFO[effSel] ? [INFO[effSel]] : Object.values(INFO)).flatMap(i => [...i.r, ...i.b]))].sort((a, b) => a.localeCompare(b, 'fr')); if (fCep && !cepAll.includes(fCep)) cepAll.push(fCep);
   const appAll = ZONES.filter(z => INFO[z[0]] && (!effSel || z[0] === effSel)).map(z => [z, INFO[z[0]].a.filter(x => APPXY[x])]).filter(g => g[1].length);
-  const explorer = `<div class="tools expl"><input type="search" id="q" placeholder="Rechercher : région, cépage, appellation, château…" value="${esc(q)}">
+  const explorer = `<div class="tools expl"><input type="search" id="q" placeholder="Région, cépage, appellation, château…" value="${esc(q)}">
     <select id="fReg"><option value="">Toutes les régions</option>${ZONES.map(z => `<option value="${esc(z[0])}" ${carteSel === z[0] ? 'selected' : ''}>${esc(z[1])}</option>`).join('')}</select>
     <select id="fCep"><option value="">Tous les cépages</option>${cepAll.map(c => `<option ${fCep === c ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select>
     <select id="fApp"><option value="">Aller à une appellation…</option>${appAll.map(([z, L]) => `<optgroup label="${esc(z[1])}">${L.map(x => `<option value="${esc(z[0] + '|' + x)}" ${appSel === x ? 'selected' : ''}>${esc(x)}</option>`).join('')}</optgroup>`).join('')}</select>
@@ -1149,6 +1153,41 @@ function kv(pairs) { const r = pairs.filter(([, v]) => v !== null && v !== undef
 const accIcon = a => { a = a.toLowerCase(); const M = [[/poisson|saumon|thon|bar |sole|crevette|fruits de mer|huître|homard/, '🐟'], [/fromage|comté|abondance|chèvre|brie|roquefort|morbier|reblochon/, '🧀'], [/boeuf|bœuf|veau|agneau|viande|filet|côte|steak|canard|gibier|porc|volaille|poulet|burger/, '🥩'], [/dessert|tarte|chocolat|gâteau|fruit|rhubarbe|noix/, '🍰'], [/melon|jambon|charcut|apéritif|allumette|tapas/, '🥂'], [/légume|salade|champignon|racine/, '🥗'], [/pâtes|risotto|riz/, '🍝']]; for (const [r, i] of M) if (r.test(a)) return i; return '🍽'; };
 const NR = '<span style="color:var(--mute);font-weight:400;font-size:13px">non renseigné</span>';
 const fact = (k, v, always) => v === null || v === undefined || v === '' ? (always ? `<div><small>${k}</small><b>${NR}</b></div>` : '') : `<div><small>${k}</small><b>${v}</b></div>`;
+const VINT = {2024:[12,16,16,16,16,null,16,16,8,12,8],2023:[16,19,16,16,17,17,18,17,16,17,16],2022:[19,17,18,18,18,17,18,17,18,17,17],2021:[16,18,19,16,17,15,17,17,16,15,16],2020:[17,16,15,18,18,17,17,17,17,18,17],2019:[17,18,17,17,16,17,17,18,17,17,16],2018:[17,16,16,16,16,17,17,17,17,17,15],2017:[16,16,17,16,17,17,17,16,17,16,16],2016:[18,16,16,17,15,17,18,18,17,16,15],2015:[18,17,18,18,15,17,18,18,18,17,17],2014:[16,16,16,16,17,15,15,14,17,16,16],2013:[14,14,15,16,15,15,15,15,15,15,16],2012:[15,15,15,16,16,16,15,16,16,16,14],2011:[16,16,16,16,15,16,16,16,16,16,16],2010:[19,18,18,18,18,14,18,18,18,17,17],2009:[18,17,18,17,16,16,17,17,17,16,17],2008:[15,14,13,14,15,17,15,15,16,15,14],2007:[14,16,17,14,15,15,16,17,16,17,13],2006:[15,15,15,16,16,16,17,18,14,14,14],2005:[19,16,16,18,17,17,19,19,18,15,15],2004:[15,15,14,15,16,17,15,18,15,15,16],2003:[15,14,17,15,14,15,15,17,15,14,17],2002:[13,15,15,17,17,17,12,12,17,13,14],2001:[15,16,18,17,16,14,18,14,17,15,13],2000:[18,17,12,15,15,15,16,16,16,17,16]};
+const VINT_COLS = [['BxR', 'Bordeaux rouge'], ['BxB', 'Bordeaux blanc sec'], ['BxL', 'Bordeaux liquoreux'], ['BgR', 'Bourgogne rouge'], ['BgB', 'Bourgogne blanc'], ['Ch', 'Champagne'], ['RN', 'Rhône nord'], ['RS', 'Rhône sud'], ['Lo', 'Loire'], ['Al', 'Alsace'], ['Bj', 'Beaujolais']];
+var vintSel = '', vintMine = false, platQ = '';
+function vintCol(v) {
+  const p = norm(v.pays || 'France'); if (p !== 'france') return '';
+  const t = norm((v.region || '') + ' ' + (v.appellation || '') + ' ' + (v.nom || '')), c = norm(v.categorie || ''), rg = c.includes('rouge'), bl = c.includes('blanc') || c.includes('liquoreux');
+  if (/champagne/.test(t)) return 'Ch';
+  if (/alsace/.test(t)) return 'Al';
+  if (/beaujolais|fleurie|morgon|moulin a vent|brouilly|julienas|chenas|chiroubles|regnie|saint amour/.test(t)) return 'Bj';
+  if (/sauternes|barsac|cadillac|loupiac|sainte croix du mont/.test(t)) return 'BxL';
+  if (/bordeaux|medoc|pauillac|margaux|saint estephe|saint julien|pomerol|saint emilion|graves|pessac|fronsac|listrac|moulis|entre deux mers|cotes de bourg|blaye|castillon|lalande/.test(t)) return rg ? 'BxR' : bl ? 'BxB' : '';
+  if (/cote rotie|hermitage|crozes|cornas|saint joseph|condrieu|chateau grillet|saint peray/.test(t)) return 'RN';
+  if (/chateauneuf|gigondas|vacqueyras|lirac|tavel|cotes du rhone|rasteau|cairanne|ventoux|luberon|vinsobres|beaumes/.test(t)) return 'RS';
+  if (/bourgogne|chablis|volnay|pommard|nuits|gevrey|chambolle|vosne|morey|beaune|aloxe|corton|savigny|meursault|montrachet|puligny|chassagne|santenay|mercurey|rully|givry|montagny|macon|pouilly fuisse|pouilly loche|marsannay|fixin|irancy|auxey|saint aubin|saint romain|pernand|ladoix|echezeaux|clos vougeot|romanee|vezelay|bouzeron/.test(t)) return rg ? 'BgR' : bl ? 'BgB' : '';
+  if (/loire|sancerre|pouilly fume|vouvray|chinon|bourgueil|saumur|muscadet|anjou|touraine|cheverny|menetou|quincy|reuilly|savennieres|layon|montlouis|jasnieres|coteaux du loir/.test(t)) return 'Lo';
+  return '';
+}
+const vintCls = n => n == null ? 'gn' : n >= 19 ? 'g5' : n >= 18 ? 'g4' : n >= 17 ? 'g3' : n >= 16 ? 'g2' : n >= 15 ? 'g1' : n >= 14 ? 'g0' : 'gx';
+const VINT_BX = {2024:[6,6],2023:[8,8],2022:[9,10],2021:[7,6],2020:[9,9],2019:[9,9],2018:[10,9],2017:[7,7],2016:[10,9],2015:[9,10],2014:[8,7],2013:[5,5],2012:[7,8],2011:[7,7],2010:[10,10],2009:[10,10],2008:[8,7],2007:[6,6],2006:[8,7],2005:[10,10],2004:[7,7],2003:[7,6],2002:[6,6],2001:[7,9],2000:[9,9]};
+const bxSide = v => /pomerol|saint.?emilion|lalande|fronsac|castillon|bourg|blaye|libourn/.test(norm((v.region || '') + ' ' + (v.appellation || ''))) ? 1 : 0;
+const vintLbl = n => n >= 19 ? 'année exceptionnelle' : n >= 18 ? 'excellente année' : n >= 17 ? 'très bonne année' : n >= 16 ? 'bonne année' : n >= 15 ? 'année correcte' : n >= 14 ? 'année moyenne' : 'année difficile';
+function vintScale(title, get, y, unit, mult) {
+  const ys = []; for (let k = 2000; k <= 2024; k++) ys.push(k);
+  const n = get(y); if (n == null) return '';
+  const sc = n * mult;
+  return `<div class="vfr"><div class="vft"><b>${esc(title)}</b> <span class="vfn ${vintCls(sc)}">${n}/${unit}</span> <span class="vfl">${vintLbl(sc)}</span></div><div class="vfs">${ys.map(k => { const z = get(k); return `<i class="${vintCls(z == null ? null : z * mult)}${k === y ? ' me' : ''}" title="${k} : ${z == null ? 'non noté' : z + '/' + unit}"></i>`; }).join('')}</div><div class="vfa"><span>2000</span><span>2010</span><span>2020</span></div></div>`;
+}
+function vintFiche(v) {
+  const y = +v.millesime; if (!(y >= 2000 && y <= 2024)) return '';
+  const c = vintCol(v); if (!c) return '';
+  const ci = VINT_COLS.findIndex(x => x[0] === c); if (ci < 0 || VINT[y][ci] == null) return '';
+  let h = vintScale(VINT_COLS[ci][1], k => (VINT[k] || [])[ci], y, 20, 1);
+  if (c === 'BxR') { const p = bxSide(v); h += vintScale(p ? 'Rive droite (Pomerol, Saint-Émilion…)' : 'Rive gauche (Médoc, Graves…)', k => (VINT_BX[k] || [])[p], y, 10, 2); }
+  return `<div class="sc"><h4>Millésime ${y} <small style="font-weight:400;color:var(--mute)">dans sa région</small></h4>${h}<div class="s" style="margin-top:2px;font-size:12px">Moyenne régionale · case cerclée = ce millésime</div></div>`;
+}
 function ficheBody(v, isCave) {
   const g = isCave ? garde(v) : { label: '' };
   const links = (v.sources || []).map(u => /^https?:\/\//.test(u) ? `<div><a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(u.replace(/^https?:\/\/(www\.)?/, '').slice(0, 70))}</a></div>` : '').join('');
@@ -1165,7 +1204,7 @@ function ficheBody(v, isCave) {
     (facts ? `<div class="sc"><h4>Caractéristiques</h4><div class="facts">${facts}</div></div>` : '') + qualiteHtml(v, isCave);
   const right = (v.accords && v.accords.length ? `<div class="sc"><h4>Accords mets-vins</h4><div class="acc">${v.accords.map(a => `<span>${accIcon(a)} ${esc(a)}</span>`).join('')}</div></div>` : '') +
     (v.description ? `<div class="sc"><h4>À propos de ce vin</h4><p>${esc(v.description)}</p></div>` : '') +
-    (v.degustation ? `<div class="sc"><h4>Dégustation</h4><p>${esc(v.degustation)}</p></div>` : '') +
+    (v.degustation ? `<div class="sc"><h4>Dégustation</h4><p>${esc(v.degustation)}</p></div>` : '') + vintFiche(v) +
     (!isCave && v.note ? `<div class="sc"><h4>Ma note</h4><p>${esc(v.note)}</p></div>` : '') +
     (!v.aVerifier && v.notes ? det('Notes', `<p>${esc(v.notes)}</p>`) : '') +
     (links ? det('Sources', links) : '');
@@ -1443,7 +1482,7 @@ async function artRead(uri) {
 }
 const PPROBE = new Set();
 let photoQ = Promise.resolve(), photoBase = '', photoOk = 0, photoErr = '', photoLast = '';
-const BUILD = 'v106-gh';
+const BUILD = 'v109-gh';
 const photoLog = [];
 function photoBanner() {
   let d = document.getElementById('pdbg');
