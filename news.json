@@ -1,40 +1,54 @@
 {
- "maj": "2026-12-08T18:05:56Z",
+ "maj": "2026-12-09T06:18:08Z",
  "items": [
   {
-   "titre": "Ventes de vins tranquilles en baisse de 6,2 % en grande distribution",
+   "titre": "Foires aux vins : les ventes reculent en grande distribution",
    "source": "Vinetur",
-   "date": "2026-12-05",
-   "resume": "Les foires aux vins d'automne 2026 se sont soldées par un recul des volumes et de la valeur dans les supermarchés, selon les données Circana.",
-   "url": "https://www.vinetur.com/fr/20261205112673/still-wine-sales-by-volume-fall-62-at-french-supermarkets-during-autumn-fair-season.html"
+   "date": "2026-12-07",
+   "resume": "Selon Circana, les ventes de vins tranquilles en grande distribution ont baissé de 6,2 % en volume et de 6,1 % en valeur pendant les foires aux vins d'automne.",
+   "url": "https://www.vinetur.com/fr/20261207112735/still-wine-sales-fell-62-by-volume-at-french-supermarkets-and-hypermarkets-during-fall-wine-fair-season.html"
   },
   {
-   "titre": "Production viticole française 2026 : environ -2,8 %",
+   "titre": "Les exportations de vin de l'UE reculent de 6,8 %",
    "source": "Vinetur",
    "date": "2026-12-06",
-   "resume": "Estimée à 34,9 millions d'hectolitres. Gel, chaleur, sécheresse et grêle ont pénalisé le vignoble ; Bourgogne, Beaujolais, Champagne et Jura ont des rendements très bas, le Languedoc progresse.",
-   "url": "https://www.vinetur.com/fr/20261206112697/frances-2026-wine-production-is-estimated-to-have-fallen-28.html"
+   "resume": "Sur douze mois à fin août 2026, les exportations européennes hors UE baissent de 6,8 % en valeur, avec un net repli de 15,3 % vers les États-Unis.",
+   "url": "https://www.vinetur.com/fr/20261206112688/the-european-unions-wine-exports-outside-the-bloc-fell-68-in-value.html"
   },
   {
-   "titre": "Vendanges 2026 dans l'UE : parmi les trois plus faibles du siècle",
+   "titre": "Champagne : replantations pour préserver le style de la région",
+   "source": "Vinetur",
+   "date": "2026-11-23",
+   "resume": "Des plantations expérimentales ont débuté en 2023 en Champagne ; environ 10 hectares étaient plantés en mai 2026, soit à peine 0,03 % de la surface du vignoble.",
+   "url": "https://www.vinetur.com/en/20261123111707/champagne-producers-rework-vineyards-to-protect-the-regions-signature-style.html"
+  },
+  {
+   "titre": "Production mondiale de vin : -1 % attendu en 2026",
    "source": "Vinetur",
    "date": "2026-11-19",
-   "resume": "L'OIV table sur environ 137 millions d'hectolitres pour l'Union européenne, après l'été le plus chaud jamais enregistré en Europe de l'Ouest.",
-   "url": "https://www.vinetur.com/fr/pdf/111506/the-eu-s-2026-wine-harvest-is-set-to-rank-among-the-century-s-three-smallest.pdf"
-  },
-  {
-   "titre": "Production mondiale de vin : environ 225 Mhl en 2026, proche des plus bas",
-   "source": "Vinetur / OIV",
-   "date": "2026-11-19",
-   "resume": "Première estimation de l'OIV : un recul d'environ 1 % pour la quatrième année consécutive près des niveaux historiquement bas.",
+   "resume": "L'OIV estime la production mondiale 2026 à 225 millions d'hectolitres, en léger recul, après une baisse de 4,8 % des surfaces viticoles depuis 2020.",
    "url": "https://www.vinetur.com/fr/pdf/111438/global-wine-production-is-expected-to-fall-1-in-2026.pdf"
   },
   {
-   "titre": "Consommation mondiale de vin : -2,7 % en 2025",
-   "source": "Euronews",
-   "date": "2026-05-13",
-   "resume": "Selon l'OIV, la consommation mondiale tombe à 208 millions d'hectolitres, un niveau inédit depuis plusieurs décennies.",
-   "url": "https://fr.euronews.com/my-europe/2026/05/13/vin-la-consommation-mondiale-en-baisse-la-france-litalie-et-lallemagne-premiers-marches-eu"
+   "titre": "Hospices de Beaune : 14,4 millions d'euros adjugés",
+   "source": "Vinetur",
+   "date": "2026-11-18",
+   "resume": "La 166e vente rapporte 14,4 millions d'euros contre 18,8 en 2025, après une récolte réduite par la chaleur ; la Pièce des Présidents atteint 770 000 euros.",
+   "url": "https://www.vinetur.com/fr/pdf/111383/hospices-de-beaune-wine-auction-raised-euro144-million-after-a-heat-stricken-burgundy-harvest-cut-volumes.pdf"
+  },
+  {
+   "titre": "États-Unis : le recul des ventes de vin ralentit",
+   "source": "Vinetur",
+   "date": "2026-11-18",
+   "resume": "Selon NielsenIQ, les ventes de vin américaines baissent de 3,4 % en valeur sur quatre semaines à début novembre, moins qu'auparavant, tandis que mousseux et sans alcool progressent.",
+   "url": "https://www.vinetur.com/fr/pdf/111400/us-wine-sales-fell-34-in-early-november-marking-a-slower-decline.pdf"
+  },
+  {
+   "titre": "Vendanges 2026 : moins faibles que redouté en France",
+   "source": "La Gazette France",
+   "date": "2026-11-06",
+   "resume": "La récolte française 2026 devrait finalement dépasser celle de 2025, avec un meilleur résultat au Sud qu'au Nord ; le Languedoc-Roussillon gagnerait environ un quart.",
+   "url": "https://www.lagazettefrance.fr/article/les-vendanges-2026-s-annoncent-moins-reduites-que-prevu-meilleures-au-sud-qu-au-nord"
   }
  ]
 }
