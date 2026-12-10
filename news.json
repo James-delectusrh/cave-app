@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-10T05:18:11Z",
+ "maj": "2026-12-10T12:18:37Z",
  "items": [
   {
    "titre": "La Suisse importe 7,9 % de vin en moins sur neuf mois",
@@ -37,18 +37,18 @@
    "url": "https://www.vinetur.com/fr/20261206112688/the-european-unions-wine-exports-outside-the-bloc-fell-68-in-value.html"
   },
   {
+   "titre": "Chili : les recettes d'export de vin en bouteille reculent de 5,7 %",
+   "source": "Vinetur",
+   "date": "2026-12-02",
+   "resume": "De janvier à octobre 2026, le Chili a exporté 37,2 millions de caisses de vin en bouteille (-5,8 %) pour 1,02 milliard de dollars (-5,7 %) ; les ventes vers les États-Unis chutent de 23,4 % tandis que le Brésil progresse de 7,8 %.",
+   "url": "https://www.vinetur.com/en/20261202112479/chiles-bottled-wine-export-revenue-fell-57-through-october.html"
+  },
+  {
    "titre": "Champagne : replantations pour préserver le style de la région",
    "source": "Vinetur",
    "date": "2026-11-23",
    "resume": "Des plantations expérimentales ont débuté en 2023 en Champagne ; environ 10 hectares étaient plantés en mai 2026, soit à peine 0,03 % de la surface du vignoble.",
    "url": "https://www.vinetur.com/en/20261123111707/champagne-producers-rework-vineyards-to-protect-the-regions-signature-style.html"
-  },
-  {
-   "titre": "Production mondiale de vin : -1 % attendu en 2026",
-   "source": "Vinetur",
-   "date": "2026-11-19",
-   "resume": "L'OIV estime la production mondiale 2026 à 225 millions d'hectolitres, en léger recul, après une baisse de 4,8 % des surfaces viticoles depuis 2020.",
-   "url": "https://www.vinetur.com/fr/pdf/111438/global-wine-production-is-expected-to-fall-1-in-2026.pdf"
   }
  ]
 }
