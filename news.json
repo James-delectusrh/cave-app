@@ -1,6 +1,13 @@
 {
- "maj": "2026-12-09T12:18:23Z",
+ "maj": "2026-12-10T05:18:11Z",
  "items": [
+  {
+   "titre": "La Suisse importe 7,9 % de vin en moins sur neuf mois",
+   "source": "Vinetur",
+   "date": "2026-12-07",
+   "resume": "De janvier à septembre 2026, la Suisse a importé 103,1 millions de litres de vin (-7,9 %) pour 772,2 millions d'euros (-7,2 %), le prix moyen montant légèrement à 7,49 euros le litre.",
+   "url": "https://www.vinetur.com/fr/20261207112740/switzerland-imported-79-less-wine-in-the-first-nine-months-of-2026.html"
+  },
   {
    "titre": "Foires aux vins : les ventes reculent en grande distribution",
    "source": "Vinetur",
@@ -42,13 +49,6 @@
    "date": "2026-11-19",
    "resume": "L'OIV estime la production mondiale 2026 à 225 millions d'hectolitres, en léger recul, après une baisse de 4,8 % des surfaces viticoles depuis 2020.",
    "url": "https://www.vinetur.com/fr/pdf/111438/global-wine-production-is-expected-to-fall-1-in-2026.pdf"
-  },
-  {
-   "titre": "Hospices de Beaune : 14,4 millions d'euros adjugés",
-   "source": "Vinetur",
-   "date": "2026-11-18",
-   "resume": "La 166e vente rapporte 14,4 millions d'euros contre 18,8 en 2025, après une récolte réduite par la chaleur ; la Pièce des Présidents atteint 770 000 euros.",
-   "url": "https://www.vinetur.com/fr/pdf/111383/hospices-de-beaune-wine-auction-raised-euro144-million-after-a-heat-stricken-burgundy-harvest-cut-volumes.pdf"
   }
  ]
 }
