@@ -1,6 +1,20 @@
 {
- "maj": "2026-12-11T05:18:49Z",
+ "maj": "2026-12-11T12:18:19Z",
  "items": [
+  {
+   "titre": "Vins sans IG : les rouges repassent devant les rosés en prix",
+   "source": "Vinetur",
+   "date": "2026-12-10",
+   "resume": "D'après le bulletin hebdomadaire de FranceAgriMer, le rouge sans indication géographique est monté à 91,67 €/hl en semaine 49 (+12,6 %), tandis que le rosé a glissé à 87,47 €/hl (-4,3 %), inversant l'écart de la semaine précédente.",
+   "url": "https://www.vinetur.com/fr/20261210113012/red-wine-overtakes-rose-in-french-price-quotes-for-wines-without-geographical-indications.html"
+  },
+  {
+   "titre": "Italie : 47,7 millions d'hectolitres de vin en stock",
+   "source": "Vinetur",
+   "date": "2026-12-10",
+   "resume": "Fin octobre, les caves italiennes détenaient 47,69 millions d'hectolitres de vin selon les registres électroniques, soit 7,2 % de plus qu'un an plus tôt, un chiffre cité par des députés dans une question au gouvernement.",
+   "url": "https://www.vinetur.com/fr/20261210113003/italian-lawmakers-cite-477-million-hectoliters-of-stored-wine-in-question-to-government.html"
+  },
   {
    "titre": "Champagne : exportations vers les États-Unis en baisse de valeur au litre",
    "source": "Vinetur",
@@ -35,20 +49,6 @@
    "date": "2026-12-07",
    "resume": "Selon Circana, les ventes de vins tranquilles en grande distribution ont baissé de 6,2 % en volume et de 6,1 % en valeur pendant les foires aux vins d'automne.",
    "url": "https://www.vinetur.com/fr/20261207112735/still-wine-sales-fell-62-by-volume-at-french-supermarkets-and-hypermarkets-during-fall-wine-fair-season.html"
-  },
-  {
-   "titre": "La production viticole française 2026 en baisse de 2,8 %",
-   "source": "Vinetur",
-   "date": "2026-12-06",
-   "resume": "La récolte française 2026 est estimée à 34,9 millions d'hectolitres contre 35,9 en 2025, pénalisée par le gel, la chaleur, la sécheresse et la grêle ; le Languedoc progresserait toutefois d'environ 20 %.",
-   "url": "https://www.vinetur.com/fr/20261206112697/frances-2026-wine-production-is-estimated-to-have-fallen-28.html"
-  },
-  {
-   "titre": "Italie, France et Espagne veulent garder les aides au vin après 2027",
-   "source": "Vinetur",
-   "date": "2026-12-06",
-   "resume": "Les trois premiers pays producteurs pressent l'UE de maintenir au-delà de 2027 les programmes d'aide dédiés à la viticulture, notamment pour la replantation et l'adaptation des cépages au changement climatique.",
-   "url": "https://www.vinetur.com/fr/20261206112698/italy-france-and-spain-press-the-eu-to-keep-dedicated-wine-aid-beyond-2027.html"
   }
  ]
 }
