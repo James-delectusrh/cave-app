@@ -1,6 +1,27 @@
 {
- "maj": "2026-12-10T12:18:37Z",
+ "maj": "2026-12-11T05:18:49Z",
  "items": [
+  {
+   "titre": "Champagne : exportations vers les États-Unis en baisse de valeur au litre",
+   "source": "Vinetur",
+   "date": "2026-12-10",
+   "resume": "De janvier à octobre, la France a expédié 95,82 millions de litres de champagne (+5,87 %) pour 3,18 milliards d'euros ; vers les États-Unis, la valeur recule de 1,54 % à 532,57 millions d'euros malgré des volumes en hausse de 3,53 %, soit environ 4,9 % de moins par litre.",
+   "url": "https://www.vinetur.com/en/20261210113008/french-champagne-exports-to-the-us-fell-about-49-in-declared-value-per-liter.html"
+  },
+  {
+   "titre": "Argentine : recettes d'export de vin en baisse de 1,1 % malgré plus de volumes",
+   "source": "Vinetur",
+   "date": "2026-12-10",
+   "resume": "De janvier à novembre 2026, l'Argentine a exporté 1,88 million d'hectolitres de vin (+6,5 %) pour 597,3 millions de dollars (-1,1 %), le prix moyen tombant de 3,42 à 3,18 dollars le litre.",
+   "url": "https://www.vinetur.com/en/20261210113001/argentina-earned-11-less-from-wine-exports-through-november-despite-higher-shipments.html"
+  },
+  {
+   "titre": "Christie's New York : 1,09 million de dollars pour une vente de vins et spiritueux",
+   "source": "Vinetur",
+   "date": "2026-12-10",
+   "resume": "La vente en ligne close le 8 décembre a totalisé 1,09 million de dollars ; un Montrachet 2021 de Ramonet en 6 litres a atteint 27 500 dollars et deux lots de six Haut-Brion 1989 sont partis à 23 750 dollars chacun.",
+   "url": "https://www.vinetur.com/en/20261210112999/christies-new-york-wine-and-spirits-auction-brings-in-$109-million.html"
+  },
   {
    "titre": "La Suisse importe 7,9 % de vin en moins sur neuf mois",
    "source": "Vinetur",
@@ -28,27 +49,6 @@
    "date": "2026-12-06",
    "resume": "Les trois premiers pays producteurs pressent l'UE de maintenir au-delà de 2027 les programmes d'aide dédiés à la viticulture, notamment pour la replantation et l'adaptation des cépages au changement climatique.",
    "url": "https://www.vinetur.com/fr/20261206112698/italy-france-and-spain-press-the-eu-to-keep-dedicated-wine-aid-beyond-2027.html"
-  },
-  {
-   "titre": "Les exportations de vin de l'UE reculent de 6,8 %",
-   "source": "Vinetur",
-   "date": "2026-12-06",
-   "resume": "Sur douze mois à fin août 2026, les exportations européennes hors UE baissent de 6,8 % en valeur, avec un net repli de 15,3 % vers les États-Unis.",
-   "url": "https://www.vinetur.com/fr/20261206112688/the-european-unions-wine-exports-outside-the-bloc-fell-68-in-value.html"
-  },
-  {
-   "titre": "Chili : les recettes d'export de vin en bouteille reculent de 5,7 %",
-   "source": "Vinetur",
-   "date": "2026-12-02",
-   "resume": "De janvier à octobre 2026, le Chili a exporté 37,2 millions de caisses de vin en bouteille (-5,8 %) pour 1,02 milliard de dollars (-5,7 %) ; les ventes vers les États-Unis chutent de 23,4 % tandis que le Brésil progresse de 7,8 %.",
-   "url": "https://www.vinetur.com/en/20261202112479/chiles-bottled-wine-export-revenue-fell-57-through-october.html"
-  },
-  {
-   "titre": "Champagne : replantations pour préserver le style de la région",
-   "source": "Vinetur",
-   "date": "2026-11-23",
-   "resume": "Des plantations expérimentales ont débuté en 2023 en Champagne ; environ 10 hectares étaient plantés en mai 2026, soit à peine 0,03 % de la surface du vignoble.",
-   "url": "https://www.vinetur.com/en/20261123111707/champagne-producers-rework-vineyards-to-protect-the-regions-signature-style.html"
   }
  ]
 }
