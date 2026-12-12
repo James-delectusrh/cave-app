@@ -274,13 +274,15 @@ const num = v => { v = String(v ?? '').trim().replace(',', '.'); if (v === '') r
 const lines = v => String(v || '').split('\n').map(x => x.trim()).filter(Boolean);
 const fmtDate = d => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d || ''); return m ? `${m[3]}/${m[2]}/${m[1]}` : (d || ''); };
 const eur = n => n.toLocaleString('fr-FR', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
-const COLORS = { 'Rouge':'#8b1e3f', 'Blanc':'#d6c25a', 'Rosé':'#e58fa6', 'Effervescent':'#c9a227', 'Liquoreux':'#c27c2c', 'Autre':'#8a8286' };
+const COLORS = { 'Rouge':'#8b1e3f', 'Blanc':'#d6c25a', 'Rosé':'#e58fa6', 'Effervescent':'#c9a227', 'Liquoreux':'#c27c2c', 'Spiritueux':'#6b4a2b', 'Autre':'#8a8286' };
+const isSpi = v => /^spiritueux?$/.test(String((v && v.categorie) || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim());
+const capSpi = (v, k) => isSpi(v) && k === 'haute' ? 'moyenne' : k;
 const colorOf = c => COLORS[c] || '#8a8286';
 const byStr = k => (a, b) => { const x = a[k] || '', y = b[k] || ''; if (!x && y) return 1; if (x && !y) return -1; return x.localeCompare(y, 'fr') || (a.nom || '').localeCompare(b.nom || '', 'fr'); };
 const byNum = (k, dir) => (a, b) => { const x = a[k], y = b[k]; if (x == null && y != null) return 1; if (x != null && y == null) return -1; return ((x ?? 0) - (y ?? 0)) * dir; };
 
 /* ---------- état ---------- */
-const EMPTY = () => ({ version: 1, maj: new Date().toISOString(), categories: ['Rouge','Blanc','Rosé','Effervescent','Liquoreux','Autre'], vins: [], historique: [], envies: [] });
+const EMPTY = () => ({ version: 1, maj: new Date().toISOString(), categories: ['Rouge','Blanc','Rosé','Effervescent','Liquoreux','Spiritueux','Autre'], vins: [], historique: [], envies: [] });
 let data = EMPTY();
 let handle = null, lastMod = 0, lastText = '', dirty = false, loaded = false;
 
@@ -503,7 +505,7 @@ const mapLink = (v, html) => (v.id && countryOf(v) && zoneIn(countryOf(v), v)[0]
 const origine = (v, link) => `<div class="orig"><span class="fl">${flag(v)}</span><span>${(t => link ? mapLink(v, t) : t)([v.appellation, v.region].filter((x, i, a) => x && a.indexOf(x) === i).map(esc).join(', ') || esc(v.pays || 'France'))}</span></div>`;
 function adjust(id, d) { const v = vinById(id); if (!v) return; v.quantite = Math.max(0, v.quantite + d); touch(); }
 function snapshot(v, extra) {
-  const k = ['estimes','nom','domaine','appellation','categorie','millesime','region','pays','cepages','alcool','description','degustation','oeil','nez','bouche','accords','sources','aVerifier','notes','prix','prixMin','prixMax','service','photo','noteVivino','avisVivino','gardeDe','gardeA','gardeEstimee','confiance','confianceRaison','confianceChamps'];
+  const k = ['estimes','nom','domaine','appellation','categorie','millesime','region','pays','cepages','alcool','description','degustation','oeil','nez','bouche','accords','sources','aVerifier','notes','prix','prixMin','prixMax','typeSpi','age','volume','numero','service','photo','noteVivino','avisVivino','gardeDe','gardeA','gardeEstimee','confiance','confianceRaison','confianceChamps'];
   const h = {}; k.forEach(x => h[x] = Array.isArray(v[x]) ? v[x].slice() : (v[x] ?? null));
   return Object.assign(h, { id: uid('h'), date: today(), vinId: null, note: '', lieu: '' }, extra);
 }
@@ -548,8 +550,9 @@ const hasV = x => x != null && x !== '' && !(Array.isArray(x) && !x.length);
 const _nrm = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 function ficheScore(v, withGarde) {
   const est = new Set((v.estimes || []).map(_nrm));
-  const F = [['Prix', 'prix', x => hasV(x.prix) || hasV(x.prixMin) || hasV(x.prixMax)], ['Cépages', 'cepages', x => hasV(x.cepages)], ['Alcool', 'alcool', x => hasV(x.alcool)], ['Service', 'service', x => hasV(x.service)], ['Dégustation', 'degustation', x => hasV(x.degustation)], ['Accords', 'accords', x => hasV(x.accords)], ['Description', 'description', x => hasV(x.description)]];
-  if (withGarde) F.splice(4, 0, ['Garde', 'garde', x => !x.millesime || hasV(x.gardeDe) || hasV(x.gardeA)]);
+  let F = [['Prix', 'prix', x => hasV(x.prix) || hasV(x.prixMin) || hasV(x.prixMax)], ['Cépages', 'cepages', x => hasV(x.cepages)], ['Alcool', 'alcool', x => hasV(x.alcool)], ['Service', 'service', x => hasV(x.service)], ['Dégustation', 'degustation', x => hasV(x.degustation)], ['Accords', 'accords', x => hasV(x.accords)], ['Description', 'description', x => hasV(x.description)]];
+  if (isSpi(v)) F = [['Prix', 'prix', x => hasV(x.prix) || hasV(x.prixMin) || hasV(x.prixMax)], ['Degré', 'alcool', x => hasV(x.alcool)], ['Type', 'type', x => hasV(x.typeSpi)], ['Âge', 'age', x => hasV(x.age)], ['Description', 'description', x => hasV(x.description)]];
+  else if (withGarde) F.splice(4, 0, ['Garde', 'garde', x => !x.millesime || hasV(x.gardeDe) || hasV(x.gardeA)]);
   let pts = 0; const miss = [], estim = [], ok = [];
   F.forEach(([l, k, f]) => { if (!f(v)) miss.push(l); else if (est.has(k) || (k === 'garde' && v.gardeEstimee === true && v.millesime) || (k === 'prix' && !hasV(v.prix) && est.has('prix'))) { pts += 0.5; estim.push(l); } else { pts += 1; ok.push(l); } });
   const pct = Math.round(100 * pts / F.length);
@@ -562,15 +565,15 @@ const confAuto = v => {
   const viv = !!((v.noteVivino != null && v.noteVivino !== '' && v.avisVivino) || /vivino\.com/.test((v.sources || []).join(' ')));
   const est = new Set((v.estimes || []).map(x => (_nrm(x).match(/[a-z]+/) || [''])[0]).filter(Boolean)); if (v.gardeEstimee) est.add('garde');
   let pts = Math.min(srcs, 2) + (viv ? 1 : 0) + (est.size >= 4 ? -1 : 0) - (v.aVerifier ? 1 : 0);
-  const k = pts >= 3 ? 'haute' : pts >= 1 ? 'moyenne' : 'faible';
+  const k = capSpi(v, pts >= 3 ? 'haute' : pts >= 1 ? 'moyenne' : 'faible');
   const parts = [srcs ? srcs + ' source' + (srcs > 1 ? 's' : '') : 'aucune source citée', viv ? 'données Vivino' : '', est.size ? est.size + ' champ' + (est.size > 1 ? 's' : '') + ' estimé' + (est.size > 1 ? 's' : '') : '', v.aVerifier ? 'fiche à vérifier' : ''].filter(Boolean);
   return { k, raison: 'Calculé automatiquement d\'après les informations de la fiche : ' + parts.join(', ') + '.', est: [...est] };
 };
-const confLvl = v => { const c = v && v.confiance; return c === 'verifiee' ? 'haute' : c || confAuto(v || {}).k; };
+const confLvl = v => { const c = v && v.confiance; return c === 'verifiee' ? 'haute' : capSpi(v, c || confAuto(v || {}).k); };
 const confBadge = v => { const k = confLvl(v), c = CF[k]; if (!c) return ''; return `<span class="tag cf-${c[2]}" title="${v.confiance === 'verifiee' ? 'Vérifiée par toi' : esc(v.confianceRaison || confAuto(v).raison)}">${c[0]} confiance ${c[1].replace('Confiance ', '')}${v.confiance === 'verifiee' ? ' ✓ vérifiée' : ''}</span>`; };
 const CF_ORIG = k => { const x = String(k || '').toLowerCase(); return /introuv|non trouv|absent|inconnu/.test(x) ? ['o-non', 'introuvable'] : /estim/.test(x) ? ['o-est', 'estimé'] : /étiquette|etiquette/.test(x) ? ['o-ok', 'étiquette'] : /saisi|user|manuel/.test(x) ? ['o-ok', 'saisi par toi'] : ['o-ok', 'source web']; };
 const confHtml = v => {
-  const stored = !!(v && v.confiance), A = stored ? null : confAuto(v || {}), k = stored ? v.confiance : A.k, c = CF[k]; if (!c) return '';
+  const stored = !!(v && v.confiance), A = stored ? null : confAuto(v || {}), k = stored ? (v.confiance === 'verifiee' ? 'verifiee' : capSpi(v, v.confiance)) : A.k, c = CF[k]; if (!c) return '';
   const ch = stored ? (v.confianceChamps && typeof v.confianceChamps === 'object' ? Object.entries(v.confianceChamps) : []) : A.est.map(e => [e, 'estimé']);
   const raison = stored ? v.confianceRaison : A.raison;
   return `<div class="cfbox"><div class="cfh">${c[0]} ${c[1]}${k === 'verifiee' ? ' — vérifiée par toi ✓' : ''}${stored ? '' : ' <span style="font-weight:400;font-size:12px;color:#7b7075">· indice calculé</span>'}</div>${raison ? `<div class="cfr">${esc(raison)}</div>` : ''}${(() => { const sc = ficheScore(v || {}, (v || {}).quantite != null), miss = sc.miss || []; return ch.length || miss.length ? `<details class="cfd"><summary>Détail par champ</summary>${ch.length ? `<div class="cfg">${ch.map(([kk, o]) => { const [cl, lb] = CF_ORIG(o); return `<span><b>${esc(kk)}</b><em class="${cl}" style="font-style:normal">${lb}</em></span>`; }).join('')}</div>` : ''}${miss.length ? `<div class="cfm">Manquant : ${miss.map(esc).join(', ')}</div>` : ''}</details>` : ''; })()}</div>`;
@@ -913,6 +916,7 @@ const DEG = {
   'Rosé': { o: 'Rose pâle (pêche, saumon) à framboise, limpide et brillant.', n: 'Petits fruits rouges, agrumes, fleurs, bonbon anglais selon le style.', b: 'Fraîcheur, fruit croquant, finale nette ; vin de soif et de table.' },
   'Effervescent': { o: 'Robe pâle à dorée. Observe la finesse des bulles et leur persistance (le cordon).', n: 'Pomme, agrumes, brioche, amande ; notes toastées avec l\'âge.', b: 'Finesse de la bulle, fraîcheur, vivacité, puis longueur et dosage.' },
   'Liquoreux': { o: 'Or à ambré, brillante ; les larmes épaisses trahissent le sucre.', n: 'Miel, fruits confits, abricot, safran, notes de botrytis.', b: 'Sucre équilibré par l\'acidité ; onctueux, très longue finale.' },
+  'Spiritueux': { o: 'Robe ambrée à acajou selon l\'âge ; les larmes sur le verre disent la richesse et le degré.', n: 'Nez d\'abord sans agiter, à distance (l\'alcool écrase tout) ; ensuite épices, bois, vanille, fruits confits, canne, selon le type.', b: 'Une petite gorgée, laisse l\'alcool se faire ; observe la chaleur, la rondeur, la longueur. Quelques gouttes d\'eau ouvrent les arômes.' },
   'Autre': { o: 'Observe la couleur, l\'intensité et la brillance.', n: 'Passe du nez au repos au nez après aération.', b: 'Cherche l\'équilibre entre sucre, acidité, alcool et structure.' }
 };
 const DEG_TIP = { o: 'Incline le verre sur un fond blanc : couleur, intensité, brillance, larmes.', n: 'Sens au repos, fais tourner le verre, puis sens à nouveau.', b: 'Une petite gorgée que tu fais rouler : attaque, milieu de bouche, finale.' };
@@ -1334,6 +1338,7 @@ function vintSudFiche(v) {
   return `<div class="sc"><h4>Millésime ${y} <small style="font-weight:400;color:var(--mute)">dans sa région</small></h4><p style="margin:0">${VINT_SN[k]}, ${i ? 'blancs' : 'rouges'} : <b>${d[i]}/20</b> <small style="color:var(--mute)">(iDealwine)</small></p></div>`;
 }
 function vintFiche(v) {
+  if (isSpi(v)) return '';
   const y = +v.millesime; if (!(y >= 2000 && y <= 2024)) return '';
   const c = vintCol(v); if (!c) return vintSudFiche(v);
   const ci = VINT_COLS.findIndex(x => x[0] === c); if (ci < 0 || VINT[y][ci] == null) return '';
@@ -1346,7 +1351,8 @@ function ficheBody(v, isCave) {
   const links = (v.sources || []).map(u => /^https?:\/\//.test(u) ? `<div><a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(u.replace(/^https?:\/\/(www\.)?/, '').slice(0, 70))}</a></div>` : '').join('');
   const gtxt = (v.gardeDe || v.gardeA) ? esc((v.gardeDe || '?') + ' → ' + (v.gardeA || '?')) + (v.gardeEstimee ? ' <small style="font-weight:400;color:var(--mute)">(estimée)</small>' : '') : '';
   const est = (k, h) => h && (v.estimes || []).includes(k) ? h + ' <small style="font-weight:400;color:var(--mute)">(estimé)</small>' : h;
-  const facts = [fact('Cépages', est('cepages', esc(v.cepages))), fact('Alcool', est('alcool', v.alcool != null ? esc(v.alcool) + ' %' : ''), true), fact('Service', est('service', esc(v.service)), true), fact('Région', mapLink(v, esc([v.region, v.pays].filter(Boolean).join(', ')))),
+  const factsSpi = [fact('Type', esc(v.typeSpi)), fact('Âge', v.age != null && v.age !== '' ? esc(v.age) + ' ans' : ''), fact('Degré', v.alcool != null ? esc(v.alcool) + ' %' : '', true), fact('Volume', esc(v.volume)), fact('N° de bouteille', esc(v.numero)), fact('Origine', mapLink(v, esc([v.region, v.pays].filter(Boolean).join(', ')))), ...(isCave ? [fact('Emplacement', esc(v.emplacement))] : [fact('Lieu', esc(v.lieu))]), fact(isCave ? 'Prix payé' : 'Prix indicatif', v.prix != null ? eur(v.prix) : '', true), fact('Estimation', pxRange(v), true)].join('');
+  const facts = isSpi(v) ? factsSpi : [fact('Cépages', est('cepages', esc(v.cepages))), fact('Alcool', est('alcool', v.alcool != null ? esc(v.alcool) + ' %' : ''), true), fact('Service', est('service', esc(v.service)), true), fact('Région', mapLink(v, esc([v.region, v.pays].filter(Boolean).join(', ')))),
     fact('Garde', gtxt, true), ...(isCave ? [fact('Emplacement', esc(v.emplacement))] : [fact('Lieu', esc(v.lieu))]),
     fact(isCave ? 'Prix payé' : 'Prix indicatif', v.prix != null ? eur(v.prix) : '', true), fact('Estimation', pxRange(v), true)].join('');
   const det = (t, body) => `<details class="sc"><summary>${t}</summary>${body}</details>`;
@@ -1382,8 +1388,8 @@ function openForm(kind, v, isNew) {
     : F('date', 'Date', v.date || today(), { type: 'date' }) + F('quantite', 'Nombre de bouteilles bues', v.quantite ?? 1, { type: 'number' }) + F('lieu', 'Lieu', v.lieu) + F('prix', 'Prix indicatif (€)', v.prix, { step: 'any' }) + F('prixMin', 'Estimation min (€)', v.prixMin, { step: 'any' }) + F('prixMax', 'Estimation max (€)', v.prixMax, { step: 'any' }) + F('note', 'Ma note', v.note, { full: true, area: true });
   openDlg(`<form id="frm" data-kind="${kind}" data-id="${esc(v.id || '')}" data-new="${isNew ? 1 : ''}"><div class="dh"><h2>${isNew ? 'Ajouter' : 'Modifier'} — ${isCave ? 'vin en cave' : 'vin bu'}</h2><button type="button" data-close>✕</button></div><div class="db"><div class="g">
   ${F('nom', 'Nom de la cuvée *', v.nom, { req: true })}${F('domaine', 'Domaine / producteur', v.domaine)}${F('appellation', 'Appellation', v.appellation)}
-  <label>Catégorie<input name="categorie" value="${esc(v.categorie)}" list="catl"><datalist id="catl">${cats().map(c => `<option value="${esc(c)}">`).join('')}</datalist></label>
-  ${F('millesime', 'Millésime (vide = sans)', v.millesime, { type: 'number' })}${F('region', 'Région', v.region)}${F('pays', 'Pays', v.pays ?? 'France')}${F('cepages', 'Cépages', v.cepages)}${F('alcool', 'Alcool (%)', v.alcool, { step: 'any' })}${F('noteVivino', 'Note Vivino (sur 5)', v.noteVivino, { step: 'any' })}${F('avisVivino', 'Nombre d\'avis Vivino', v.avisVivino, { type: 'number' })}${F('service', 'Service (température, carafage, verre — ex. 16 à 18 °C · carafer 1 h)', v.service, { full: true })}${F('photo', 'Photo (chemin, ex. photos/mon-vin.jpg)', v.photo)}${canWrite ? '<div class="full"><button type="button" data-pickphoto>📷 Choisir une photo sur le PC…</button> <span id="pickmsg" style="font-size:12px;opacity:.7"></span></div>' : ''}
+  <label>Catégorie<input name="categorie" value="${esc(v.categorie)}" list="catl"><datalist id="catl">${[...new Set([...cats(), 'Spiritueux'])].map(c => `<option value="${esc(c)}">`).join('')}</datalist></label>
+  ${F('millesime', 'Millésime (vide = sans)', v.millesime, { type: 'number' })}${F('region', 'Région', v.region)}${F('pays', 'Pays', v.pays ?? 'France')}${F('cepages', 'Cépages', v.cepages)}${F('typeSpi', 'Spiritueux : type (rhum, whisky, cognac…)', v.typeSpi)}${F('age', 'Spiritueux : âge (ans)', v.age, { type: 'number' })}${F('volume', 'Spiritueux : volume (ex. 70 cl)', v.volume)}${F('numero', 'Spiritueux : n° de bouteille / série', v.numero)}${F('alcool', 'Alcool (%)', v.alcool, { step: 'any' })}${F('noteVivino', 'Note Vivino (sur 5)', v.noteVivino, { step: 'any' })}${F('avisVivino', 'Nombre d\'avis Vivino', v.avisVivino, { type: 'number' })}${F('service', 'Service (température, carafage, verre — ex. 16 à 18 °C · carafer 1 h)', v.service, { full: true })}${F('photo', 'Photo (chemin, ex. photos/mon-vin.jpg)', v.photo)}${canWrite ? '<div class="full"><button type="button" data-pickphoto>📷 Choisir une photo sur le PC…</button> <span id="pickmsg" style="font-size:12px;opacity:.7"></span></div>' : ''}
   ${extra}
   ${F('description', 'Description', v.description, { full: true, area: true })}${F('degustation', 'Dégustation', v.degustation, { full: true, area: true })}${F('oeil', '👁 Regarder (robe, couleur, brillance)', v.oeil, { full: true, area: true })}${F('nez', '👃 Sentir (nez, arômes)', v.nez, { full: true, area: true })}${F('bouche', '👄 Goûter (attaque, tanins, finale)', v.bouche, { full: true, area: true })}
   ${F('accords', 'Accords mets-vins (un par ligne)', (v.accords || []).join('\n'), { full: true, area: true })}${F('sources', 'Sources (un lien par ligne)', (v.sources || []).join('\n'), { full: true, area: true })}
@@ -1394,7 +1400,7 @@ function openForm(kind, v, isNew) {
 }
 function readForm(f) {
   const g = n => f.elements[n] ? f.elements[n].value.trim() : '';
-  const o = { nom: g('nom'), domaine: g('domaine'), appellation: g('appellation'), categorie: g('categorie'), millesime: num(g('millesime')), region: g('region'), pays: g('pays'), cepages: g('cepages'), alcool: num(g('alcool')), service: g('service'), photo: g('photo'),
+  const o = { nom: g('nom'), domaine: g('domaine'), appellation: g('appellation'), categorie: g('categorie'), millesime: num(g('millesime')), region: g('region'), pays: g('pays'), cepages: g('cepages'), typeSpi: g('typeSpi'), age: num(g('age')), volume: g('volume'), numero: g('numero'), alcool: num(g('alcool')), service: g('service'), photo: g('photo'),
     description: g('description'), degustation: g('degustation'), oeil: g('oeil'), nez: g('nez'), bouche: g('bouche'), accords: lines(g('accords')), sources: lines(g('sources')), notes: g('notes'), aVerifier: f.elements.aVerifier.checked, gardeEstimee: f.elements.gardeEstimee.checked, prix: num(g('prix')), prixMin: num(g('prixMin')), prixMax: num(g('prixMax')), noteVivino: num(g('noteVivino')), avisVivino: num(g('avisVivino')) };
   if (f.dataset.kind === 'vin') Object.assign(o, { quantite: Math.max(0, num(g('quantite')) ?? 0), emplacement: g('emplacement'), gardeDe: num(g('gardeDe')), gardeA: num(g('gardeA')) });
   else Object.assign(o, { date: g('date') || today(), lieu: g('lieu'), note: g('note'), quantite: Math.max(1, Math.round(num(g('quantite')) || 1)) });
@@ -1642,7 +1648,7 @@ async function artRead(uri) {
 }
 const PPROBE = new Set();
 let photoQ = Promise.resolve(), photoBase = '', photoOk = 0, photoErr = '', photoLast = '';
-const BUILD = 'v112-gh';
+const BUILD = 'v113-gh';
 const photoLog = [];
 function photoBanner() {
   let d = document.getElementById('pdbg');
@@ -2116,7 +2122,7 @@ const PAN = [['profils', 'Profils'], ['millesimes', 'Millésimes'], ['deguster',
 
 function degusterHtml() {
   const row = (ic, lab, txt) => `<div class="r"><b>${ic} ${lab}</b><div><div class="ind">${esc(txt)}</div></div></div>`;
-  const cats = ['Rouge', 'Blanc', 'Rosé', 'Effervescent', 'Liquoreux'];
+  const cats = ['Rouge', 'Blanc', 'Rosé', 'Effervescent', 'Liquoreux', 'Spiritueux'];
   const hint = { Rouge: 'Après 10 ans : robe grenat tuilé, bord orangé ; nez de cuir, sous-bois, tabac, truffe.', Blanc: 'Après 10 ans : or soutenu, voire ambré ; nez de miel, noix, fruits secs.' };
   return `<div class="terr"><div class="tt">Déguster en trois temps</div><div><b>👁 Regarder</b> : ${esc(DEG_TIP.o)}<br><b>👃 Sentir</b> : ${esc(DEG_TIP.n)}<br><b>👄 Goûter</b> : ${esc(DEG_TIP.b)}</div></div>
   <div class="dgs">${cats.map(c => { const B = DEG[c]; return `<div class="sc"><h4><i style="display:inline-block;width:11px;height:11px;border-radius:50%;background:${colorOf(c)};margin-right:7px"></i>${c}</h4><div class="dg">${row('👁', 'Regarder', B.o)}${row('👃', 'Sentir', B.n)}${row('👄', 'Goûter', B.b)}</div>${hint[c] ? `<div class="s" style="margin-top:6px">${esc(hint[c])}</div>` : ''}</div>`; }).join('')}</div>
