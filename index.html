@@ -1312,9 +1312,30 @@ function vintScale(title, get, y, unit, mult) {
   const sc = n * mult;
   return `<div class="vfr"><div class="vft"><b>${esc(title)}</b> <span class="vfn ${vintCls(sc)}">${n}/${unit}</span> <span class="vfl">${vintLbl(sc)}</span></div><div class="vfs">${ys.map(k => { const z = get(k); return `<i class="${vintCls(z == null ? null : z * mult)}${k === y ? ' me' : ''}" title="${k} : ${z == null ? 'non noté' : z + '/' + unit}"></i>`; }).join('')}</div><div class="vfa"><span>2000</span><span>2010</span><span>2020</span></div></div>`;
 }
+
+const VINT_S = { 2015: { L: ['16', '14'], R: ['16', '17'], P: ['16', '15'] }, 2016: { L: ['16', '14'], R: ['15', '16'], P: ['16', '15'], J: ['16', '17'] }, 2018: { R: ['16', '15'], S: ['17', '17'] },
+  2019: { L: ['16', '15'], R: ['17', '16'], P: ['16', '15'], J: ['17', '17'], S: ['17', '17'] }, 2020: { L: ['16', '16'], R: ['16', '16'], P: ['16', '16'], J: ['17', '17'], S: ['17', '16'] },
+  2021: { L: ['15', '16'], R: ['16', '16'], P: ['15-16', '16'], J: ['15', '15'], S: ['15', '15,5'] }, 2022: { L: ['18', '17'], R: ['16', '15'], P: ['16-17', '16'], J: ['18', '17'], S: ['15-16', '16'] },
+  2023: { L: ['16,5-17', '15,5-16'], R: ['16', '16'], P: ['14,5-15', '15,5'], J: ['17', '17-18'], S: ['16', '16'] } };
+const VINT_SN = { L: 'Languedoc', R: 'Roussillon', P: 'Provence et Corse', J: 'Jura et Savoie', S: 'Sud-Ouest' };
+function vintSud(v) {
+  if (norm(v.pays || 'France') !== 'france') return '';
+  const t = norm((v.region || '') + ' ' + (v.appellation || '') + ' ' + (v.nom || ''));
+  if (/roussillon|collioure|banyuls|maury|rivesaltes|cotes catalanes|tautavel|cotes du roussillon/.test(t)) return 'R';
+  if (/languedoc|herault|minervois|corbieres|faugeres|saint chinian|pic saint loup|larzac|limoux|fitou|pays d oc|enserune|malepere|cabardes|picpoul|clairette du languedoc/.test(t)) return 'L';
+  if (/provence|bandol|cassis|palette|baux|corse|patrimonio|ajaccio|sartene|ile de beaute|coteaux varois|var/.test(t)) return 'P';
+  if (/jura|arbois|chateau chalon|etoile|savoie|bugey|apremont|chignin|roussette|crepy|seyssel/.test(t)) return 'J';
+  if (/sud ouest|cahors|madiran|jurancon|gaillac|bergerac|monbazillac|buzet|fronton|marcillac|irouleguy|pacherenc|gascogne|marmandais|duras|saussignac|tursan|bearn|pecharmant|rosette|cotes de millau|lavilledieu|entraygues|estaing|st mont|saint mont/.test(t)) return 'S';
+  return '';
+}
+function vintSudFiche(v) {
+  const y = +v.millesime, k = vintSud(v), d = k && VINT_S[y] && VINT_S[y][k]; if (!d) return '';
+  const c = norm(v.categorie || ''), i = c.includes('rouge') ? 0 : (c.includes('blanc') || c.includes('liquoreux')) ? 1 : -1; if (i < 0 || !d[i]) return '';
+  return `<div class="sc"><h4>Millésime ${y} <small style="font-weight:400;color:var(--mute)">dans sa région</small></h4><p style="margin:0">${VINT_SN[k]}, ${i ? 'blancs' : 'rouges'} : <b>${d[i]}/20</b> <small style="color:var(--mute)">(iDealwine)</small></p></div>`;
+}
 function vintFiche(v) {
   const y = +v.millesime; if (!(y >= 2000 && y <= 2024)) return '';
-  const c = vintCol(v); if (!c) return '';
+  const c = vintCol(v); if (!c) return vintSudFiche(v);
   const ci = VINT_COLS.findIndex(x => x[0] === c); if (ci < 0 || VINT[y][ci] == null) return '';
   let h = vintScale(VINT_COLS[ci][1], k => (VINT[k] || [])[ci], y, 20, 1);
   if (c === 'BxR') { const p = bxSide(v); h += vintScale(p ? 'Rive droite (Pomerol, Saint-Émilion…)' : 'Rive gauche (Médoc, Graves…)', k => (VINT_BX[k] || [])[p], y, 10, 2); }
@@ -1621,7 +1642,7 @@ async function artRead(uri) {
 }
 const PPROBE = new Set();
 let photoQ = Promise.resolve(), photoBase = '', photoOk = 0, photoErr = '', photoLast = '';
-const BUILD = 'v111-gh';
+const BUILD = 'v112-gh';
 const photoLog = [];
 function photoBanner() {
   let d = document.getElementById('pdbg');
