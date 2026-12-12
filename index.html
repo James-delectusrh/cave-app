@@ -1358,7 +1358,7 @@ function ficheBody(v, isCave) {
   const det = (t, body) => `<details class="sc"><summary>${t}</summary>${body}</details>`;
   const left = `<div class="hero">${canWrite ? `<div class="hphoto" data-photoid="${esc(v.id)}" title="Cliquer pour changer la photo" style="cursor:pointer;position:relative">${visuel(v)}<span style="position:absolute;right:6px;bottom:6px;background:#000a;color:#fff;border-radius:8px;padding:2px 6px;font-size:13px">📷</span></div>` : visuel(v)}<div><div class="dom">${esc(v.domaine || '')}</div><h2>${title(v)}</h2>${origine(v, true)}${photoSrc(v) ? `<div style="margin:6px 0"><button type="button" data-copyphoto="${esc(v.id)}" title="Copier la photo pour la retravailler">📋 Copier la photo</button> <button type="button" data-savephoto="${esc(v.id)}" title="Choisir le dossier et le nom du fichier">💾 Enregistrer sous…</button></div>` : ''}
     <div class="pill"><i style="background:${colorOf(v.categorie)}"></i>${esc(v.categorie || '')}${isCave ? ' · <b>' + v.quantite + '</b> en cave' : ' · 🗓 ' + fmtDate(v.date)}${rate(v)}</div>
-    <div class="tags">${g.label ? `<span class="tag ${g.cls}">${g.label}</span>` : ''}<span class="tag" data-goverre="1" style="cursor:pointer" title="Voir le guide des verres">🥂 ${esc(verreFor(v))}</span></div></div></div>` +
+    <div class="tags">${g.label ? `<span class="tag ${g.cls}">${g.label}</span>` : ''}<span class="tag" data-goverre="1" style="cursor:pointer" title="Voir le guide des verres">🥂 ${esc(verreFor(v))}</span>${classTag(v)}</div></div></div>` +
     (v.aVerifier ? `<div class="warnbox"><b>Fiche à vérifier.</b> ${esc(v.notes || '')}</div>` : '') + confHtml(v) +
     (facts ? `<div class="sc"><h4>Caractéristiques</h4><div class="facts">${facts}</div></div>` : '');
   const right = (v.accords && v.accords.length ? `<div class="sc"><h4>Accords mets-vins</h4><div class="acc">${v.accords.map(a => `<span>${accIcon(a)} ${esc(a)}</span>`).join('')}</div></div>` : '') +
@@ -1440,9 +1440,10 @@ function openEnvie(e, isNew) {
 
 /* ---------- événements ---------- */
 document.addEventListener('click', e => {
-  const t = e.target.closest('button, [data-fiche], [data-hfiche], [data-edit-envie], [data-capp], [data-czone], [data-gomap], [data-goverre], [data-wc], [data-wzoom], [data-vopen], [data-vcell], [data-vmine], [data-plat]'); if (!t) return;
+  const t = e.target.closest('button, [data-fiche], [data-hfiche], [data-edit-envie], [data-capp], [data-czone], [data-gomap], [data-goverre], [data-goclass], [data-wc], [data-wzoom], [data-vopen], [data-vcell], [data-vmine], [data-plat]'); if (!t) return;
   const d = t.dataset;
   if (d.gomap) { const v = vinById(d.gomap) || data.historique.find(z => z.id === d.gomap); if (v) { carteCountry = countryOf(v) || carteCountry; setCountry(carteCountry); const z = zoneOf(v)[0]; const ta = norm((v.appellation || '') + ' ' + (v.nom || '')); const ap = Object.keys(APPXY).filter(k => ta.includes(norm(k))).sort((a, b) => b.length - a.length)[0] || ''; closeDlg(); tab = 'carte'; q = ''; fCep = ''; carteSel = z; appSel = ''; appHi = ap; carteTab = 'app'; mapZ = { key: null, vb: null }; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); } }
+  else if (d.goclass) { closeDlg(); tab = 'profils'; panSub = 'classif'; render(); }
   else if (d.goverre) { closeDlg(); tab = 'profils'; panSub = 'verres'; render(); }
   else if (d.incomp) { incList(d.incomp, ''); }
   else if (d.psub) { panSub = d.psub; render(); }
@@ -1649,7 +1650,7 @@ async function artRead(uri) {
 }
 const PPROBE = new Set();
 let photoQ = Promise.resolve(), photoBase = '', photoOk = 0, photoErr = '', photoLast = '';
-const BUILD = 'v115-gh';
+const BUILD = 'v116-gh';
 const photoLog = [];
 function photoBanner() {
   let d = document.getElementById('pdbg');
@@ -2119,7 +2120,7 @@ const glossaireHtml = () => '<div class="terr"><div class="tt">Glossaire de la d
 document.addEventListener('click', e => { const z = e.target.closest && e.target.closest('[data-zroue]'); if (z) { openDlg('<div class="dh plain"><button class="xbtn" data-close>✕</button></div><div class="db zoomroue" data-close>' + roueAromes() + '</div>'); dlg.classList.add('big'); } });
 document.addEventListener('input', e => { if (e.target && e.target.id === 'glq') { glq = e.target.value; const el = document.getElementById('gllist'); if (el) el.innerHTML = glList(); } });
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-glt]'); if (b) { glt = b.dataset.glt; render(); } });
-const PAN = [['profils', 'Profils'], ['millesimes', 'Millésimes'], ['deguster', 'Déguster'], ['verres', 'Verres'], ['couleurs', 'Couleurs'], ['aromes', 'Arômes'], ['glossaire', 'Glossaire']];
+const PAN = [['profils', 'Profils'], ['millesimes', 'Millésimes'], ['deguster', 'Déguster'], ['verres', 'Verres'], ['classif', 'Classements'], ['couleurs', 'Couleurs'], ['aromes', 'Arômes'], ['glossaire', 'Glossaire']];
 
 
 
@@ -2135,6 +2136,104 @@ function verreFor(v) {
     if (/bordeaux|medoc|pauillac|margaux|saint julien|saint estephe|pomerol|saint emilion|graves|pessac|cahors|madiran|malbec|tannat|cabernet|syrah|cote rotie|hermitage|cornas|saint joseph|crozes|chateauneuf|gigondas|bandol|corbieres|minervois|douro|priorat|rioja|ribera/.test(t)) return 'Bordeaux';
   }
   return 'Universel (type ISO)';
+}
+
+const nzc = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+const C55 = [
+  ['1er cru classé 1855', ['lafite rothschild', 'lafite', 'latour', 'margaux', 'mouton rothschild', 'haut brion']],
+  ['2e cru classé 1855', ['rauzan segla', 'rauzan gassies', 'leoville las cases', 'leoville poyferre', 'leoville barton', 'durfort vivens', 'lascombes', 'gruaud larose', 'brane cantenac', 'pichon longueville baron', 'pichon baron', 'pichon longueville comtesse de lalande', 'pichon lalande', 'pichon comtesse', 'ducru beaucaillou', 'cos d estournel', 'montrose']],
+  ['3e cru classé 1855', ['giscours', 'kirwan', 'd issan', 'issan', 'lagrange', 'langoa barton', 'malescot saint exupery', 'cantenac brown', 'palmer', 'la lagune', 'desmirail', 'calon segur', 'ferriere', 'marquis d alesme', 'marquis d alesme becker', 'boyd cantenac']],
+  ['4e cru classé 1855', ['saint pierre', 'branaire ducru', 'talbot', 'duhart milon', 'pouget', 'la tour carnet', 'lafon rochet', 'beychevelle', 'prieure lichine', 'marquis de terme']],
+  ['5e cru classé 1855', ['pontet canet', 'batailley', 'haut batailley', 'grand puy lacoste', 'grand puy ducasse', 'lynch bages', 'lynch moussas', 'dauzac', 'd armailhac', 'armailhac', 'du tertre', 'haut bages liberal', 'pedesclaux', 'belgrave', 'de camensac', 'camensac', 'cos labory', 'clerc milon', 'croizet bages', 'cantemerle']],
+  ['Premier cru supérieur 1855 (Sauternes)', ['yquem']],
+  ['1er cru classé 1855 (Sauternes)', ['la tour blanche', 'lafaurie peyraguey', 'clos haut peyraguey', 'rayne vigneau', 'suduiraut', 'coutet', 'climens', 'guiraud', 'rieussec', 'rabaud promis', 'sigalas rabaud']],
+  ['2e cru classé 1855 (Sauternes / Barsac)', ['de myrat', 'myrat', 'doisy daene', 'doisy dubroca', 'doisy vedrines', 'd arche', 'filhot', 'broustet', 'nairac', 'caillou', 'suau', 'de malle', 'romer du hayot', 'romer', 'lamothe despujols', 'lamothe guignard']]
+];
+const CGRAVES = ['bouscaut', 'carbonnieux', 'domaine de chevalier', 'couhins', 'couhins lurton', 'fieuzal', 'haut bailly', 'la mission haut brion', 'laville haut brion', 'latour martillac', 'malartic lagraviere', 'olivier', 'pape clement', 'smith haut lafitte', 'latour haut brion'];
+const BX_APP = ['', 'grand vin', 'bordeaux', 'medoc', 'haut medoc', 'margaux', 'pauillac', 'saint julien', 'saint estephe', 'listrac medoc', 'moulis en medoc', 'sauternes', 'barsac', 'pessac leognan', 'graves', 'grand cru classe', 'cru classe'];
+const BG_VILLAGES = /\b(gevrey chambertin|morey saint denis|chambolle musigny|vougeot|vosne romanee|nuits saint georges|nuits st georges|fixin|marsannay|aloxe corton|pernand vergelesses|ladoix|savigny les beaune|chorey les beaune|beaune|pommard|volnay|monthelie|auxey duresses|saint romain|meursault|blagny|puligny montrachet|chassagne montrachet|saint aubin|santenay|maranges|chablis|irancy|saint bris|mercurey|givry|rully|montagny|bouzeron|pouilly fuisse|pouilly loche|pouilly vinzelles|saint veran|vire clesse)\b/;
+const BG_GC = /\b(romanee conti|la tache|la romanee|romanee saint vivant|la grande rue|richebourg|grands echezeaux|echezeaux|clos de vougeot|musigny|bonnes mares|clos de tart|clos des lambrays|clos de la roche|clos saint denis|clos st denis|chambertin clos de beze|chambertin|charmes chambertin|griotte chambertin|latricieres chambertin|mazis chambertin|ruchottes chambertin|chapelle chambertin|mazoyeres chambertin|batard montrachet|chevalier montrachet|bienvenues batard montrachet|criots batard montrachet|montrachet|corton charlemagne|charlemagne|corton)\b/;
+const BJ_CRUS = /\b(brouilly|chenas|chiroubles|fleurie|julienas|morgon|moulin a vent|regnie|saint amour)\b/;
+const RH_CRUS = /\b(cote rotie|condrieu|chateau grillet|saint joseph|crozes hermitage|hermitage|cornas|saint peray|chateauneuf du pape|gigondas|vacqueyras|vinsobres|rasteau|cairanne|beaumes de venise|tavel|lirac|laudun)\b/;
+function classFor(v) {
+  if (isSpi(v) || nzc(v.pays || 'France') !== 'france') return null;
+  const dom = nzc(v.domaine).replace(/^(chateau|ch|clos) /, ''), nom = nzc(String(v.nom || '').replace(/\([^)]*\)/g, '')).replace(/^(chateau|ch) /, ''), app = nzc(v.appellation), reg = nzc(v.region), all = app + ' ' + reg + ' ' + nom;
+  const nomOk = k => BX_APP.includes(nom) || nom === k || nom === dom || nom === nzc(v.appellation);
+  if (/bordeaux|medoc|margaux|pauillac|saint julien|saint estephe|sauternes|barsac|pessac|graves|moulis|listrac/.test(all)) {
+    for (const [lab, keys] of C55) for (const k of keys) if ((dom === k || dom === 'de ' + k || dom === 'du ' + k) && nomOk(k)) return lab;
+    for (const k of CGRAVES) if (dom === k && nomOk(k)) return 'Cru classé de Graves';
+  }
+  if (/premier grand cru classe/.test(all) && /saint emilion/.test(all)) return 'Saint-Émilion : premier grand cru classé';
+  if (/grand cru classe/.test(app + ' ' + nom) && /saint emilion/.test(all)) return 'Saint-Émilion : grand cru classé';
+  if (/saint emilion grand cru/.test(app)) return 'Saint-Émilion grand cru (appellation)';
+  if (/alsace grand cru/.test(app + ' ' + nom)) return 'Alsace grand cru';
+  if (/champagne/.test(all)) { if (/grand cru/.test(all)) return 'Champagne grand cru'; if (/(1er|premier) cru/.test(all)) return 'Champagne 1er cru'; return null; }
+  if (/bourgogne|chablis|beaune|nuits|macon|pouilly fuisse|mercurey|givry|rully|montagny/.test(all) || BG_GC.test(app)) {
+    const a = app.replace(/\b(aloxe|gevrey|morey|chambolle|vosne|flagey|puligny|chassagne|pernand)\s+(corton|chambertin|saint denis|musigny|romanee|echezeaux|montrachet|vergelesses)\b/g, ' ');
+    if (/chablis grand cru/.test(app + ' ' + nom)) return 'Bourgogne : grand cru';
+    if (/(1er|premier) cru/.test(app + ' ' + nom)) return 'Bourgogne : premier cru';
+    if (/grand cru/.test(app + ' ' + nom) || BG_GC.test(a)) return 'Bourgogne : grand cru';
+    if (BG_VILLAGES.test(a)) return 'Bourgogne : village';
+    if (/^bourgogne/.test(app)) return 'Bourgogne : régional';
+    return null;
+  }
+  if (/beaujolais|brouilly|morgon|fleurie|julienas|chenas|regnie|chiroubles|moulin a vent|saint amour/.test(all) && BJ_CRUS.test(app)) return 'Cru du Beaujolais';
+  if (RH_CRUS.test(app) && !/cotes du rhone villages|cotes du rhone$/.test(app)) return 'Cru des Côtes du Rhône';
+  return null;
+}
+const classTag = v => { const c = classFor(v); return c ? `<span class="tag" data-goclass="1" style="cursor:pointer" title="${/^Saint-Émilion :/.test(c) ? 'Mention reprise de la fiche ; le classement de Saint-Émilion est révisé (dernière version : 2022). ' : ''}Voir la hiérarchie des classements">🏅 ${esc(c)}</span>` : ''; };
+const CLASSIF = [
+  ['Bourgogne', 'Quatre niveaux, du plus large au plus précis : régional, village, premier cru, grand cru. Plus on monte, plus la zone est petite.', [
+    ['Régional', 'Appellations qui portent « Bourgogne » ou « Mâcon » (Bourgogne, Bourgogne aligoté, Bourgogne passe-tout-grains…). Plus de la moitié de la production.'],
+    ['Village (communal)', 'Le nom du village figure sur l\'étiquette : Gevrey-Chambertin, Meursault, Pommard… Environ un tiers de la production.'],
+    ['Premier cru', 'Parcelles (« climats ») classées au sein d\'un village : l\'étiquette indique le village, « 1er cru », souvent le nom du climat. Environ 10 % de la production. Ce ne sont pas des appellations à part entière.'],
+    ['Grand cru', 'Le sommet : 33 appellations qui ont leur nom propre (Chambertin, Montrachet, Romanée-Conti, Corton-Charlemagne…). L\'étiquette porte seulement le nom du climat, pas celui du village. À Chablis, il y a une seule appellation « Chablis Grand Cru » avec sept climats.']
+  ], 'Piège fréquent : Gevrey-Chambertin, Aloxe-Corton ou Puligny-Montrachet sont des vins de village, pas des grands crus.'],
+  ['Bordeaux : Médoc et Sauternes (1855)', 'Classement établi en 1855 par les courtiers, sur les prix de vente. Il ne concerne que les rouges du Médoc (plus Haut-Brion) et les liquoreux de Sauternes et Barsac.', [
+    ['Rouges : 61 crus classés', '5 premiers crus (Lafite, Latour, Margaux, Haut-Brion, Mouton Rothschild), 14 deuxièmes, 14 troisièmes, 10 quatrièmes et 18 cinquièmes. La seule modification : Mouton Rothschild est passé de deuxième à premier cru en 1973.'],
+    ['Liquoreux : 27 crus classés', 'Château d\'Yquem seul « premier cru supérieur », 11 premiers crus et 15 deuxièmes crus, en Sauternes et Barsac.']
+  ], 'Le classement est celui d\'un château, pas d\'une bouteille : les seconds vins (Pavillon Rouge, Carruades de Lafite…) ne portent pas le titre. Il date de 1855 et n\'est pas révisé.'],
+  ['Bordeaux : Saint-Émilion', 'Classement officiel (INAO), révisé environ tous les dix ans. Dernière version : 2022.', [
+    ['Premiers grands crus classés A', '2 châteaux : Figeac et Pavie.'],
+    ['Premiers grands crus classés B', '12 châteaux.'],
+    ['Grands crus classés', '71 châteaux, soit 85 propriétés classées au total. Ausone, Cheval Blanc et Angélus ne figurent plus dans le classement depuis 2022 (ils s\'en sont retirés).'],
+    ['Saint-Émilion grand cru', 'Appellation distincte de « grand cru classé » : elle n\'est pas un classement.']
+  ], 'Attention aux mots : « Saint-Émilion grand cru » (appellation) n\'est pas « Saint-Émilion grand cru classé » (classement).'],
+  ['Bordeaux : Graves, Pomerol, crus bourgeois', 'Autres repères bordelais.', [
+    ['Graves (1953, 1959)', '16 crus classés, tous en Pessac-Léognan, sans hiérarchie, par couleur (7 rouges, 3 blancs, 6 rouges et blancs). Haut-Brion est le seul domaine classé deux fois (1855 et Graves). Pas de révision.'],
+    ['Pomerol', 'Pas de classement officiel : la réputation fait la hiérarchie.'],
+    ['Crus bourgeois du Médoc (2020)', '249 châteaux sur trois niveaux : 14 exceptionnels, 56 supérieurs, 179 crus bourgeois. Reclassé tous les cinq ans.']
+  ], ''],
+  ['Champagne', 'Un classement par village, hérité de l\'« échelle des crus » de 1911 (à l\'origine un barème de prix du raisin, abandonné après 2003).', [
+    ['Grand cru', '17 villages : Ambonnay, Beaumont-sur-Vesle, Bouzy, Louvois, Mailly-Champagne, Puisieulx, Sillery, Verzenay, Verzy (Montagne de Reims) ; Avize, Chouilly, Cramant, Le Mesnil-sur-Oger, Oger, Oiry (Côte des Blancs) ; Aÿ, Tours-sur-Marne (vallée de la Marne).'],
+    ['Premier cru', '42 villages.'],
+    ['Autres', 'Les autres villages de l\'appellation (plus de 300 au total) n\'ont pas de mention.']
+  ], 'La mention « grand cru » ou « premier cru » ne figure sur l\'étiquette que si tout le raisin vient de villages classés.'],
+  ['Alsace', 'Un seul grand classement : les grands crus, des lieux-dits précis.', [
+    ['Alsace grand cru', '51 lieux-dits, reconnus par étapes : 1975 pour l\'appellation, première liste de 25 en 1983, puis des ajouts jusqu\'au Kaefferkopf en 2007. Environ 4 à 5 % de la production.'],
+    ['Cépages', 'Riesling, gewurztraminer, pinot gris et muscat, avec une exception (le Zotzenberg autorise le sylvaner).'],
+    ['Alsace village / lieu-dit', 'Mentions complémentaires de l\'AOC Alsace, hors grands crus.']
+  ], ''],
+  ['Beaujolais', 'Douze appellations : Beaujolais, Beaujolais-Villages et dix crus.', [
+    ['Les 10 crus (du nord au sud)', 'Saint-Amour, Juliénas, Chénas, Moulin-à-Vent, Fleurie, Chiroubles, Morgon, Régnié, Brouilly, Côte de Brouilly. Tous rouges, au gamay. Régnié est le plus récent (1988).']
+  ], 'Les crus s\'écrivent sans le mot « Beaujolais » sur l\'étiquette.'],
+  ['Vallée du Rhône', 'Pyramide à quatre niveaux, avec 18 crus au sommet.', [
+    ['Côtes du Rhône', 'L\'appellation de base.'],
+    ['Côtes du Rhône Villages', 'Villages, puis villages avec nom géographique (21 environ).'],
+    ['Crus du nord', 'Côte-Rôtie, Condrieu, Château-Grillet, Saint-Joseph, Crozes-Hermitage, Hermitage, Cornas, Saint-Péray.'],
+    ['Crus du sud', 'Châteauneuf-du-Pape, Gigondas, Vacqueyras, Vinsobres, Rasteau, Cairanne, Beaumes-de-Venise, Tavel, Lirac et Laudun (promu cru en 2024).']
+  ], 'Les crus ne sont pas classés entre eux : chacun a sa propre appellation.'],
+  ['Italie, Allemagne, Espagne, Portugal', 'Repères rapides pour lire une étiquette étrangère.', [
+    ['Italie', 'DOCG (le niveau le plus strict : Barolo, Barbaresco, Chianti Classico, Brunello…), DOC, IGT (indication géographique, ex. de nombreux « Super Toscans »), puis vin de table.'],
+    ['Allemagne', 'Prädikatswein par maturité du raisin : Kabinett, Spätlese, Auslese, Beerenauslese, Trockenbeerenauslese, Eiswein. Les domaines VDP classent aussi leurs parcelles : Gutswein, Ortswein, Erste Lage (premier cru), Grosse Lage (grand cru). « GG » (Grosses Gewächs) désigne un sec issu d\'une Grosse Lage.'],
+    ['Espagne', 'Vino de Pago (domaine d\'exception), DOCa (Rioja, Priorat), DO, puis indications régionales.'],
+    ['Portugal', 'DOC (par ex. Douro, Dão, Vinho Verde), puis vins régionaux (Indicação Geográfica).']
+  ], '']
+];
+function classifHtml() {
+  return `<div class="terr"><div class="tt">Comprendre les classements</div><div>Il y a deux idées différentes : l'appellation (une zone) et le classement (un niveau de qualité reconnu). Selon les régions, le classement porte sur une parcelle (Bourgogne), un château (Bordeaux) ou un village (Champagne). Tu peux cliquer sur le badge 🏅 d'une fiche pour arriver ici.</div></div>
+  ${CLASSIF.map(([t, lead, rows, note], i) => `<details class="sc" ${i === 0 ? 'open' : ''}><summary><b>${esc(t)}</b></summary><p style="margin:6px 0">${esc(lead)}</p><div class="dg">${rows.map(([a, b]) => `<div class="r"><b>${esc(a)}</b><div><div class="ind">${esc(b)}</div></div></div>`).join('')}</div>${note ? `<div class="s" style="margin-top:6px">${esc(note)}</div>` : ''}</details>`).join('')}
+  <div class="s" style="margin-top:8px">Sources : INAO (Saint-Émilion 2022), Inter-Rhône, CIVB (Graves), BIVB et Hachette (Bourgogne), Union des Maisons de Champagne, CIVA, Alliance des Crus Bourgeois. Les classements évoluent : vérifie les chiffres récents avant de les citer.</div>`;
 }
 const VERRES = [
   ['Bordeaux', 'bx', 'Rouges tanniques et structurés : Bordeaux, Cahors, Madiran, Rhône nord, Cabernet, Syrah.', 'Grand bol haut et ouvert : l\'air adoucit les tanins et dirige le vin vers le fond de la bouche.'],
@@ -2170,7 +2269,7 @@ function degusterHtml() {
 }
 function viewPanorama() {
   const nav = '<div class="chips" style="margin-bottom:12px">' + PAN.map(x => '<button class="chip ' + (panSub === x[0] ? 'on' : '') + '" data-psub="' + x[0] + '">' + x[1] + '</button>').join('') + '</div>';
-  return '<div class="panorama">' + nav + (panSub === 'millesimes' ? viewVint() : panSub === 'deguster' ? degusterHtml() : panSub === 'verres' ? verresHtml() : panSub === 'couleurs' ? nuancierHtml() : panSub === 'aromes' ? aromesHtml() : panSub === 'glossaire' ? glossaireHtml() : viewProfils()) + '</div>';
+  return '<div class="panorama">' + nav + (panSub === 'millesimes' ? viewVint() : panSub === 'deguster' ? degusterHtml() : panSub === 'verres' ? verresHtml() : panSub === 'classif' ? classifHtml() : panSub === 'couleurs' ? nuancierHtml() : panSub === 'aromes' ? aromesHtml() : panSub === 'glossaire' ? glossaireHtml() : viewProfils()) + '</div>';
 }
 function viewProfils() {
   const cat = re => data.vins.filter(v => v.quantite > 0 && re.test(String(v.categorie || ''))).reduce((a, v) => a + v.quantite, 0);
