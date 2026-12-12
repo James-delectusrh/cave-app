@@ -1,6 +1,34 @@
 {
- "maj": "2026-12-11T12:18:19Z",
+ "maj": "2026-12-12T05:18:48Z",
  "items": [
+  {
+   "titre": "Exportations françaises de vin : +0,7 % jusqu'en septembre grâce aux bulles",
+   "source": "Vinetur",
+   "date": "2026-12-11",
+   "resume": "De janvier à septembre, la France a exporté 947,5 millions de litres de vin (+0,8 %) pour 8,249 milliards d'euros (+0,7 %) ; les effervescents pèsent 3,107 milliards d'euros, soit 37,7 % de la valeur, tandis que l'Allemagne recule de 7,9 %.",
+   "url": "https://www.vinetur.com/fr/20261211113101/sparkling-wine-drives-a-07-rise-in-french-wine-export-revenue-through-september.html"
+  },
+  {
+   "titre": "Arrachage subventionné : la date limite repoussée au 31 mars 2027",
+   "source": "Vinetur",
+   "date": "2026-12-11",
+   "resume": "Au 9 décembre, seuls 13 017 hectares sur les 27 072 validés avaient été arrachés (48 %) ; la prime reste de 4 000 € par hectare et les travaux peuvent désormais être achevés jusqu'au 31 mars 2027 au lieu du 31 décembre.",
+   "url": "https://www.vinetur.com/fr/20261211113061/france-extends-deadline-for-subsidized-vineyard-uprooting-to-march-31-2027.html"
+  },
+  {
+   "titre": "UE : la consommation de vin reculerait de 1,2 % par an jusqu'en 2035",
+   "source": "Vinetur",
+   "date": "2026-12-11",
+   "resume": "Un scénario de la Commission européenne, relayé par Gambero Rosso, prévoit une baisse annuelle de 1,2 % de la consommation, à 19,6 litres par habitant en 2035, et un repli des exportations de 1,5 % par an.",
+   "url": "https://www.vinetur.com/fr/20261211113043/eu-wine-consumption-is-projected-to-fall-12-a-year-through-2035.html"
+  },
+  {
+   "titre": "États-Unis : exportations de vin au plus bas depuis 1996",
+   "source": "Vinetur",
+   "date": "2026-12-11",
+   "resume": "Selon une analyse de Terrain, les États-Unis n'ont exporté que 21,5 millions de caisses de 9 litres en 2025 (-18 % sur un an, -54 % par rapport à 2015) ; le Royaume-Uni est devenu le premier débouché.",
+   "url": "https://www.vinetur.com/fr/20261211113087/us-wine-exports-fell-to-their-lowest-volume-since-1996.html"
+  },
   {
    "titre": "Vins sans IG : les rouges repassent devant les rosés en prix",
    "source": "Vinetur",
@@ -21,34 +49,6 @@
    "date": "2026-12-10",
    "resume": "De janvier à octobre, la France a expédié 95,82 millions de litres de champagne (+5,87 %) pour 3,18 milliards d'euros ; vers les États-Unis, la valeur recule de 1,54 % à 532,57 millions d'euros malgré des volumes en hausse de 3,53 %, soit environ 4,9 % de moins par litre.",
    "url": "https://www.vinetur.com/en/20261210113008/french-champagne-exports-to-the-us-fell-about-49-in-declared-value-per-liter.html"
-  },
-  {
-   "titre": "Argentine : recettes d'export de vin en baisse de 1,1 % malgré plus de volumes",
-   "source": "Vinetur",
-   "date": "2026-12-10",
-   "resume": "De janvier à novembre 2026, l'Argentine a exporté 1,88 million d'hectolitres de vin (+6,5 %) pour 597,3 millions de dollars (-1,1 %), le prix moyen tombant de 3,42 à 3,18 dollars le litre.",
-   "url": "https://www.vinetur.com/en/20261210113001/argentina-earned-11-less-from-wine-exports-through-november-despite-higher-shipments.html"
-  },
-  {
-   "titre": "Christie's New York : 1,09 million de dollars pour une vente de vins et spiritueux",
-   "source": "Vinetur",
-   "date": "2026-12-10",
-   "resume": "La vente en ligne close le 8 décembre a totalisé 1,09 million de dollars ; un Montrachet 2021 de Ramonet en 6 litres a atteint 27 500 dollars et deux lots de six Haut-Brion 1989 sont partis à 23 750 dollars chacun.",
-   "url": "https://www.vinetur.com/en/20261210112999/christies-new-york-wine-and-spirits-auction-brings-in-$109-million.html"
-  },
-  {
-   "titre": "La Suisse importe 7,9 % de vin en moins sur neuf mois",
-   "source": "Vinetur",
-   "date": "2026-12-07",
-   "resume": "De janvier à septembre 2026, la Suisse a importé 103,1 millions de litres de vin (-7,9 %) pour 772,2 millions d'euros (-7,2 %), le prix moyen montant légèrement à 7,49 euros le litre.",
-   "url": "https://www.vinetur.com/fr/20261207112740/switzerland-imported-79-less-wine-in-the-first-nine-months-of-2026.html"
-  },
-  {
-   "titre": "Foires aux vins : les ventes reculent en grande distribution",
-   "source": "Vinetur",
-   "date": "2026-12-07",
-   "resume": "Selon Circana, les ventes de vins tranquilles en grande distribution ont baissé de 6,2 % en volume et de 6,1 % en valeur pendant les foires aux vins d'automne.",
-   "url": "https://www.vinetur.com/fr/20261207112735/still-wine-sales-fell-62-by-volume-at-french-supermarkets-and-hypermarkets-during-fall-wine-fair-season.html"
   }
  ]
 }
