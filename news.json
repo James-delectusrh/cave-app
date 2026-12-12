@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-12T05:18:48Z",
+ "maj": "2026-12-12T12:18:49Z",
  "items": [
   {
    "titre": "Exportations françaises de vin : +0,7 % jusqu'en septembre grâce aux bulles",
@@ -30,25 +30,25 @@
    "url": "https://www.vinetur.com/fr/20261211113087/us-wine-exports-fell-to-their-lowest-volume-since-1996.html"
   },
   {
+   "titre": "Espagne : les recettes d'exportation de vin reculent de 127,2 millions d'euros",
+   "source": "Vinetur",
+   "date": "2026-12-11",
+   "resume": "Selon l'interprofession espagnole (OIVE), les exportations de janvier à septembre ont rapporté 2,008 milliards d'euros (-6 %) pour 12,68 millions d'hectolitres (-12,8 %), alors que les stocks atteignent 52,93 millions d'hectolitres fin octobre (+8,9 %).",
+   "url": "https://www.vinetur.com/fr/20261211113102/spains-wine-export-revenue-fell-by-euro1272-million-in-the-first-nine-months-of-2026.html"
+  },
+  {
+   "titre": "Royaume-Uni : le crémant mène la croissance des effervescents",
+   "source": "Vinetur",
+   "date": "2026-12-11",
+   "resume": "D'après l'IWSR, les volumes de crémant ont progressé de 14 % en 2025 au Royaume-Uni (+19 % par an depuis 2021), quand l'ensemble des effervescents reculait de 1 % et le champagne gagnait 2 %.",
+   "url": "https://www.vinetur.com/fr/20261211113074/cremant-leads-britains-sparkling-wine-market-in-growth-with-a-14-volume-gain-in-2025.html"
+  },
+  {
    "titre": "Vins sans IG : les rouges repassent devant les rosés en prix",
    "source": "Vinetur",
    "date": "2026-12-10",
    "resume": "D'après le bulletin hebdomadaire de FranceAgriMer, le rouge sans indication géographique est monté à 91,67 €/hl en semaine 49 (+12,6 %), tandis que le rosé a glissé à 87,47 €/hl (-4,3 %), inversant l'écart de la semaine précédente.",
    "url": "https://www.vinetur.com/fr/20261210113012/red-wine-overtakes-rose-in-french-price-quotes-for-wines-without-geographical-indications.html"
-  },
-  {
-   "titre": "Italie : 47,7 millions d'hectolitres de vin en stock",
-   "source": "Vinetur",
-   "date": "2026-12-10",
-   "resume": "Fin octobre, les caves italiennes détenaient 47,69 millions d'hectolitres de vin selon les registres électroniques, soit 7,2 % de plus qu'un an plus tôt, un chiffre cité par des députés dans une question au gouvernement.",
-   "url": "https://www.vinetur.com/fr/20261210113003/italian-lawmakers-cite-477-million-hectoliters-of-stored-wine-in-question-to-government.html"
-  },
-  {
-   "titre": "Champagne : exportations vers les États-Unis en baisse de valeur au litre",
-   "source": "Vinetur",
-   "date": "2026-12-10",
-   "resume": "De janvier à octobre, la France a expédié 95,82 millions de litres de champagne (+5,87 %) pour 3,18 milliards d'euros ; vers les États-Unis, la valeur recule de 1,54 % à 532,57 millions d'euros malgré des volumes en hausse de 3,53 %, soit environ 4,9 % de moins par litre.",
-   "url": "https://www.vinetur.com/en/20261210113008/french-champagne-exports-to-the-us-fell-about-49-in-declared-value-per-liter.html"
   }
  ]
 }
