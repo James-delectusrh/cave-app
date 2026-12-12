@@ -1358,7 +1358,7 @@ function ficheBody(v, isCave) {
   const det = (t, body) => `<details class="sc"><summary>${t}</summary>${body}</details>`;
   const left = `<div class="hero">${canWrite ? `<div class="hphoto" data-photoid="${esc(v.id)}" title="Cliquer pour changer la photo" style="cursor:pointer;position:relative">${visuel(v)}<span style="position:absolute;right:6px;bottom:6px;background:#000a;color:#fff;border-radius:8px;padding:2px 6px;font-size:13px">📷</span></div>` : visuel(v)}<div><div class="dom">${esc(v.domaine || '')}</div><h2>${title(v)}</h2>${origine(v, true)}${photoSrc(v) ? `<div style="margin:6px 0"><button type="button" data-copyphoto="${esc(v.id)}" title="Copier la photo pour la retravailler">📋 Copier la photo</button> <button type="button" data-savephoto="${esc(v.id)}" title="Choisir le dossier et le nom du fichier">💾 Enregistrer sous…</button></div>` : ''}
     <div class="pill"><i style="background:${colorOf(v.categorie)}"></i>${esc(v.categorie || '')}${isCave ? ' · <b>' + v.quantite + '</b> en cave' : ' · 🗓 ' + fmtDate(v.date)}${rate(v)}</div>
-    ${g.label ? `<div class="tags"><span class="tag ${g.cls}">${g.label}</span></div>` : ''}</div></div>` +
+    <div class="tags">${g.label ? `<span class="tag ${g.cls}">${g.label}</span>` : ''}<span class="tag" data-goverre="1" style="cursor:pointer" title="Voir le guide des verres">🥂 ${esc(verreFor(v))}</span></div></div></div>` +
     (v.aVerifier ? `<div class="warnbox"><b>Fiche à vérifier.</b> ${esc(v.notes || '')}</div>` : '') + confHtml(v) +
     (facts ? `<div class="sc"><h4>Caractéristiques</h4><div class="facts">${facts}</div></div>` : '');
   const right = (v.accords && v.accords.length ? `<div class="sc"><h4>Accords mets-vins</h4><div class="acc">${v.accords.map(a => `<span>${accIcon(a)} ${esc(a)}</span>`).join('')}</div></div>` : '') +
@@ -1440,9 +1440,10 @@ function openEnvie(e, isNew) {
 
 /* ---------- événements ---------- */
 document.addEventListener('click', e => {
-  const t = e.target.closest('button, [data-fiche], [data-hfiche], [data-edit-envie], [data-capp], [data-czone], [data-gomap], [data-wc], [data-wzoom], [data-vopen], [data-vcell], [data-vmine], [data-plat]'); if (!t) return;
+  const t = e.target.closest('button, [data-fiche], [data-hfiche], [data-edit-envie], [data-capp], [data-czone], [data-gomap], [data-goverre], [data-wc], [data-wzoom], [data-vopen], [data-vcell], [data-vmine], [data-plat]'); if (!t) return;
   const d = t.dataset;
   if (d.gomap) { const v = vinById(d.gomap) || data.historique.find(z => z.id === d.gomap); if (v) { carteCountry = countryOf(v) || carteCountry; setCountry(carteCountry); const z = zoneOf(v)[0]; const ta = norm((v.appellation || '') + ' ' + (v.nom || '')); const ap = Object.keys(APPXY).filter(k => ta.includes(norm(k))).sort((a, b) => b.length - a.length)[0] || ''; closeDlg(); tab = 'carte'; q = ''; fCep = ''; carteSel = z; appSel = ''; appHi = ap; carteTab = 'app'; mapZ = { key: null, vb: null }; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); } }
+  else if (d.goverre) { closeDlg(); tab = 'profils'; panSub = 'verres'; render(); }
   else if (d.incomp) { incList(d.incomp, ''); }
   else if (d.psub) { panSub = d.psub; render(); }
   else if (d.tab) { tab = d.tab; q = ''; render(); }
@@ -1648,7 +1649,7 @@ async function artRead(uri) {
 }
 const PPROBE = new Set();
 let photoQ = Promise.resolve(), photoBase = '', photoOk = 0, photoErr = '', photoLast = '';
-const BUILD = 'v113-gh';
+const BUILD = 'v115-gh';
 const photoLog = [];
 function photoBanner() {
   let d = document.getElementById('pdbg');
@@ -2118,8 +2119,47 @@ const glossaireHtml = () => '<div class="terr"><div class="tt">Glossaire de la d
 document.addEventListener('click', e => { const z = e.target.closest && e.target.closest('[data-zroue]'); if (z) { openDlg('<div class="dh plain"><button class="xbtn" data-close>✕</button></div><div class="db zoomroue" data-close>' + roueAromes() + '</div>'); dlg.classList.add('big'); } });
 document.addEventListener('input', e => { if (e.target && e.target.id === 'glq') { glq = e.target.value; const el = document.getElementById('gllist'); if (el) el.innerHTML = glList(); } });
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-glt]'); if (b) { glt = b.dataset.glt; render(); } });
-const PAN = [['profils', 'Profils'], ['millesimes', 'Millésimes'], ['deguster', 'Déguster'], ['couleurs', 'Couleurs'], ['aromes', 'Arômes'], ['glossaire', 'Glossaire']];
+const PAN = [['profils', 'Profils'], ['millesimes', 'Millésimes'], ['deguster', 'Déguster'], ['verres', 'Verres'], ['couleurs', 'Couleurs'], ['aromes', 'Arômes'], ['glossaire', 'Glossaire']];
 
+
+
+function verreFor(v) {
+  if (isSpi(v)) return 'Tulipe à spiritueux';
+  const c = norm(v.categorie || ''), t = norm((v.region || '') + ' ' + (v.appellation || '') + ' ' + (v.nom || '') + ' ' + (v.cepages || ''));
+  if (c.includes('effervescent') || /champagne|cremant|prosecco|cava|mousseux|petillant|blanquette/.test(t)) return 'Flûte / tulipe';
+  if (c.includes('liquoreux') || /sauternes|barsac|jurancon moelleux|vendanges tardives|porto|banyuls|maury|rivesaltes|monbazillac|loupiac/.test(t)) return 'Liquoreux';
+  if (c.includes('rose')) return 'Blanc sec';
+  if (c.includes('blanc')) return /meursault|montrachet|puligny|chassagne|corton|condrieu|hermitage|chateauneuf|savagnin|vin jaune|chateau chalon|pessac|graves|pouilly fuisse|saint aubin|viognier|marsanne|roussanne/.test(t) ? 'Blanc ample' : 'Blanc sec';
+  if (c.includes('rouge')) {
+    if (/bourgogne|beaujolais|pinot noir|gamay|jura|poulsard|trousseau|nebbiolo|barolo|barbaresco|volnay|pommard|chambolle|gevrey|nuits|vosne|savigny|beaune|fleurie|morgon|brouilly|sancerre|chinon|bourgueil/.test(t)) return 'Bourgogne (ballon)';
+    if (/bordeaux|medoc|pauillac|margaux|saint julien|saint estephe|pomerol|saint emilion|graves|pessac|cahors|madiran|malbec|tannat|cabernet|syrah|cote rotie|hermitage|cornas|saint joseph|crozes|chateauneuf|gigondas|bandol|corbieres|minervois|douro|priorat|rioja|ribera/.test(t)) return 'Bordeaux';
+  }
+  return 'Universel (type ISO)';
+}
+const VERRES = [
+  ['Bordeaux', 'bx', 'Rouges tanniques et structurés : Bordeaux, Cahors, Madiran, Rhône nord, Cabernet, Syrah.', 'Grand bol haut et ouvert : l\'air adoucit les tanins et dirige le vin vers le fond de la bouche.'],
+  ['Bourgogne (ballon)', 'bg', 'Rouges fins et aromatiques : Bourgogne, Beaujolais, Pinot noir, Jura, Nebbiolo.', 'Bol large et ventru : il concentre les arômes délicats au-dessus du vin et laisse le vin respirer.'],
+  ['Universel (type ISO)', 'un', 'Un seul verre pour tout, si tu n\'en veux qu\'un : rouges légers, blancs, rosés.', 'Taille moyenne, bord légèrement resserré : un bon compromis, utile pour les dégustations comparatives.'],
+  ['Blanc sec', 'bl', 'Blancs vifs et rosés : Sancerre, Muscadet, Chablis, Riesling, Provence.', 'Bol plus petit et plus étroit : garde la fraîcheur et le fruit, le vin se réchauffe moins vite.'],
+  ['Blanc ample', 'bg', 'Blancs riches ou boisés : Meursault, Condrieu, Chardonnay élevé en fût, vieux blancs.', 'Bol plus large, proche d\'un verre à rouge : il laisse s\'exprimer la matière et le boisé.'],
+  ['Flûte / tulipe', 'fl', 'Champagne, crémant, effervescents.', 'Étroit et haut : il entretient la bulle. La coupe est jolie mais laisse filer arômes et bulles ; une tulipe un peu large est un bon compromis pour les grands champagnes.'],
+  ['Liquoreux', 'lq', 'Sauternes, Jurançon, Vendanges tardives, vins doux naturels, Porto.', 'Petit verre : service en petite quantité, sucre et alcool bien présents, arômes concentrés à portée de nez.'],
+  ['Tulipe à spiritueux', 'sp', 'Rhum, cognac, armagnac, whisky.', 'Verre bas à bord resserré (type tulipe ou Glencairn) : il capte les arômes sans que l\'alcool ne les écrase. Évite le gros ballon à cognac, trop ouvert.']
+];
+const VERRE_PATH = {
+  bx: ['M15 6C10 30 11 50 30 55C49 50 50 30 45 6Z', 62, 14], bg: ['M18 8C3 32 6 56 30 58C54 56 57 32 42 8Z', 64, 14], un: ['M18 8C14 30 16 48 30 52C44 48 46 30 42 8Z', 58, 14],
+  bl: ['M21 16C18 32 20 46 30 49C40 46 42 32 39 16Z', 56, 14], fl: ['M24 6L22 44C22 50 38 50 38 44L36 6Z', 54, 12], lq: ['M22 28C20 40 22 50 30 52C38 50 40 40 38 28Z', 62, 12], sp: ['M20 22C13 42 15 60 24 66H36C45 60 47 42 40 22Z', 0, 0]
+};
+function verreSvg(k) {
+  const [d, stem, base] = VERRE_PATH[k];
+  const foot = stem ? `<path d="M30 ${stem - 8}V${stem + 28}M20 ${stem + 30}H40" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>` : `<path d="M18 66H42" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+  return `<svg viewBox="0 0 60 100" width="52" height="86" style="color:#7d5a4a;flex:none"><path d="${d}" fill="#f3e6df" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>${foot}</svg>`;
+}
+function verresHtml() {
+  return `<div class="terr"><div class="tt">Choisir son verre</div><div>Le verre agit sur ce que tu sens et sur la température du vin. L'idéal est de remplir au tiers, de tenir le verre par le pied et de le rincer à l'eau claire, sans produit parfumé.</div></div>
+  <div class="dgs">${VERRES.map(([n, k, p, w]) => `<div class="sc" style="display:flex;gap:14px;align-items:flex-start">${verreSvg(k)}<div><h4 style="margin:0 0 4px">${esc(n)}</h4><div class="ind"><b>Pour :</b> ${esc(p)}</div><div class="s" style="margin-top:4px">${esc(w)}</div></div></div>`).join('')}</div>
+  <div class="s" style="margin-top:8px">Repères généraux. Les fabricants (Riedel, Zalto, Spiegelau, Schott Zwiesel) proposent des formes plus spécialisées ; la qualité du verre compte souvent plus que sa forme exacte.</div>`;
+}
 function degusterHtml() {
   const row = (ic, lab, txt) => `<div class="r"><b>${ic} ${lab}</b><div><div class="ind">${esc(txt)}</div></div></div>`;
   const cats = ['Rouge', 'Blanc', 'Rosé', 'Effervescent', 'Liquoreux', 'Spiritueux'];
@@ -2130,7 +2170,7 @@ function degusterHtml() {
 }
 function viewPanorama() {
   const nav = '<div class="chips" style="margin-bottom:12px">' + PAN.map(x => '<button class="chip ' + (panSub === x[0] ? 'on' : '') + '" data-psub="' + x[0] + '">' + x[1] + '</button>').join('') + '</div>';
-  return '<div class="panorama">' + nav + (panSub === 'millesimes' ? viewVint() : panSub === 'deguster' ? degusterHtml() : panSub === 'couleurs' ? nuancierHtml() : panSub === 'aromes' ? aromesHtml() : panSub === 'glossaire' ? glossaireHtml() : viewProfils()) + '</div>';
+  return '<div class="panorama">' + nav + (panSub === 'millesimes' ? viewVint() : panSub === 'deguster' ? degusterHtml() : panSub === 'verres' ? verresHtml() : panSub === 'couleurs' ? nuancierHtml() : panSub === 'aromes' ? aromesHtml() : panSub === 'glossaire' ? glossaireHtml() : viewProfils()) + '</div>';
 }
 function viewProfils() {
   const cat = re => data.vins.filter(v => v.quantite > 0 && re.test(String(v.categorie || ''))).reduce((a, v) => a + v.quantite, 0);
