@@ -243,6 +243,16 @@ form textarea{min-height:62px;resize:vertical}
 .list.grid .acts .pri{padding:10px 20px;font-size:15px;font-weight:700;box-shadow:0 4px 12px rgba(123,30,60,.28)}
 @media(max-width:520px){.list.grid{grid-template-columns:1fr}.list.grid .row{grid-template-columns:96px 1fr;padding:14px 14px 12px 18px}.list.grid .row>.thumb,.list.grid .row>.ph{width:96px;height:134px}.list.grid .row .t{font-size:18px}}
 .facts .tag{display:inline-block;margin:0}
+
+/* v126 : totaux déplacés dans « En chiffres » */
+.stats:empty{display:none!important}
+.sbox{background:var(--acc);color:#fff;border-radius:14px;padding:10px 16px;margin-bottom:14px;display:flex;flex-direction:column;gap:4px}
+.sbox button.srow{display:grid;grid-template-columns:120px repeat(3,max-content);gap:4px 28px;align-items:center;background:none;border:0;color:inherit;font:inherit;text-align:left;width:100%;padding:6px 0;cursor:pointer}
+.sbox .stat b{font-size:20px}
+@media(max-width:520px){.sbox button.srow{grid-template-columns:64px repeat(3,minmax(0,1fr));gap:6px}.sbox .stat{text-align:center}.sbox .stat b{font-size:16px}.sbox .stat span{font-size:10px;display:block;line-height:1.15}.sbox .srow i{font-size:10px}}
+
+.sboxd{margin-bottom:14px}.sboxd>summary{cursor:pointer;display:inline-block;list-style:none;padding:8px 16px;border:1px solid var(--line,#e3d9d3);border-radius:999px;background:#fff;font-weight:600;font-size:14px;color:var(--acc)}
+.sboxd>summary::-webkit-details-marker{display:none}.sboxd[open]>summary{margin-bottom:10px}.sboxd .sbox{max-width:600px;margin-bottom:0}
 </style>
 </head>
 <body>
@@ -534,7 +544,8 @@ function snapshot(v, extra) {
 }
 
 /* ---------- rendu ---------- */
-function renderStats() {
+function renderStats() { $('#stats').innerHTML = ''; }
+function statsBoxHtml() {
   const bt = data.vins.reduce((s, v) => s + v.quantite, 0);
   const refs = data.vins.filter(v => v.quantite > 0).length;
   const val = data.vins.reduce((s, v) => s + (pxEff(v) != null ? pxEff(v) * v.quantite : 0), 0);
@@ -543,11 +554,11 @@ function renderStats() {
   const hrefs = H.filter((h, i) => H.findIndex(z => sameV(z, h)) === i).length;
   const st = (n, l) => `<div class="stat"><b>${n}</b><span>${l}</span></div>`;
   const row = (tb, lab, a1, a2, a3, a4) => `<button class="srow" data-tab="${tb}"><i>${lab}</i>${st(a1, 'bouteilles')}${st(a2, 'références')}${st(a3, a4)}</button>`;
-  $('#stats').innerHTML = row('cave', 'Ma cave', bt, refs, eur(val), 'valeur' + (noPrice ? ' (' + noPrice + ' sans prix)' : '')) +
+  return row('cave', 'Ma cave', bt, refs, eur(val), 'valeur' + (noPrice ? ' (' + noPrice + ' sans prix)' : '')) +
     row('histo', 'Mes vins bus', hsum(H), hrefs, eur(hval), 'dépensés' + (hsum(H) - hsum(hv) ? ' (' + (hsum(H) - hsum(hv)) + ' sans prix)' : '')) + hbars();
 }
 function renderTabs() {
-  const T = [['histo', '📖 Mon journal (' + hsum(data.historique) + ')'], ['carte', '🗺️ Carte'], ['cave', '🍷 Ma cave (' + data.vins.reduce((a, v) => a + (v.quantite > 0 ? v.quantite : 0), 0) + ')'], ['boire', '🥂 À déboucher (' + data.vins.reduce((a, v) => a + (v.quantite > 0 && ['past', 'soon', 'now'].includes(garde(v).k) ? v.quantite : 0), 0) + ')'], ['profils', '🎓 Apprendre'], ['actus', '📰 Nouveautés' + (NEWS && Array.isArray(NEWS.items) ? ' (' + NEWS.items.length + ')' : '')], ['stats', '📊 En chiffres']];
+  const T = [['histo', '📖 Mon journal (' + hsum(data.historique) + ')'], ['carte', '🗺️ Carte'], ['cave', '🍷 Ma cave (' + data.vins.reduce((a, v) => a + (v.quantite > 0 ? v.quantite : 0), 0) + ')'], ['boire', '🥂 À déboucher (' + data.vins.reduce((a, v) => a + (v.quantite > 0 && ['past', 'soon', 'now'].includes(garde(v).k) ? v.quantite : 0), 0) + ')'], ['profils', '🎓 Panorama du vin'], ['actus', '📰 Nouveautés' + (NEWS && Array.isArray(NEWS.items) ? ' (' + NEWS.items.length + ')' : '')], ['stats', '📊 En chiffres']];
   $('#tabs').innerHTML = T.map(([k, l]) => `<button data-tab="${k}" class="${tab === k ? 'on' : ''}">${l}</button>`).join('');
 }
 function matches(v) {
@@ -1191,7 +1202,7 @@ function viewStats() {
   const top = priced.slice().sort((a, b) => pxEff(b) - pxEff(a)).slice(0, 6).map(v => [(v.domaine ? v.domaine + ' — ' : '') + (v.nom || '') + (v.millesime ? ' ' + v.millesime : ''), Math.round(pxEff(v)), '', v.id]);
   const byY = {}, byYe = {}; data.historique.forEach(h => { const y = (/^\d{4}/.exec(h.date || '') || [''])[0]; if (!y) return; byY[y] = (byY[y] || 0) + hq(h); if (pxEff(h) != null) byYe[y] = (byYe[y] || 0) + Math.round(pxEff(h) * hq(h)); });
   const ys = Object.keys(byY).sort();
-  return `<div class="kpis">${kpi(age != null ? age.toFixed(1).replace('.', ',') + ' ans' : '–', 'âge moyen des millésimés')}</div>
+  return `<details class="sboxd"><summary>💶 Voir les totaux (bouteilles et valeur)</summary><div class="sbox">${statsBoxHtml()}</div></details><div class="kpis">${kpi(age != null ? age.toFixed(1).replace('.', ',') + ' ans' : '–', 'âge moyen des millésimés')}</div>
   <div class="stg">
   ${statBars('Par couleur', grp(v => v.categorie, 0, colorOf), 'bt')}
   ${statBars('Par pays', grp(v => v.pays || 'France', 8), 'bt')}
@@ -1669,7 +1680,7 @@ async function artRead(uri) {
 }
 const PPROBE = new Set();
 let photoQ = Promise.resolve(), photoBase = '', photoOk = 0, photoErr = '', photoLast = '';
-const BUILD = 'v125-gh';
+const BUILD = 'v127-gh';
 const photoLog = [];
 function photoBanner() {
   let d = document.getElementById('pdbg');
