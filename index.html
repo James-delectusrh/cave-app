@@ -1175,11 +1175,8 @@ function viewStats() {
   ${statBars('Par région', grp(v => v.region && v.region.split('(')[0].trim(), 10), 'bt', 'top 10')}
   ${statBars('Par millésime', bucket(MILL_B, v => v.millesime >= 1900 ? v.millesime : null), 'bt')}
   ${statBars('Garde', gr, 'bt')}
-  ${statBars('Principaux domaines', grp(v => v.domaine, 8), 'bt', 'top 8')}
-  ${ys.length ? statBars('Vins bus par année', ys.map(y => [y, byY[y]]), 'bt') : ''}
-  ${ys.length ? statBars('Dépenses par année (vins bus)', ys.map(y => [y, byYe[y] || 0]), '€') : ''}
   </div>
-  <div class="s" style="margin-top:10px">Statistiques sur tes bouteilles en stock (sauf les deux dernières, sur ton historique).</div>`;
+  <div class="s" style="margin-top:10px">Statistiques sur tes bouteilles en stock.</div>`;
 }
 const PLATS = [['Viande rouge', ['viande rouge', 'boeuf', 'steak', 'entrecote', 'agneau', 'grillade', 'rôti', 'roti']], ['Volaille', ['volaille', 'poulet', 'pintade', 'chapon', 'dinde']], ['Canard', ['canard', 'magret', 'confit']], ['Porc & charcuterie', ['porc', 'charcuterie', 'jambon', 'saucisse', 'cochon']], ['Gibier', ['gibier', 'sanglier', 'chevreuil', 'lievre', 'faisan', 'perdrix', 'cerf']], ['Poisson', ['poisson', 'saumon', 'sole', 'bar', 'daurade', 'cabillaud', 'thon', 'turbot']], ['Fruits de mer', ['fruits de mer', 'huitre', 'coquillage', 'crustace', 'homard', 'crevette', 'langoustine', 'saint-jacques', 'coquilles']], ['Fromage', ['fromage', 'comte', 'roquefort', 'chevre', 'camembert', 'brie', 'munster', 'cantal', 'reblochon']], ['Pâtes & pizza', ['pates', 'pizza', 'risotto', 'lasagne', 'tomate']], ['Cuisine épicée', ['epice', 'curry', 'asiatique', 'thai', 'indien', 'sushi', 'oriental']], ['Légumes & salades', ['legume', 'salade', 'asperge', 'champignon', 'truffe']], ['Dessert', ['dessert', 'chocolat', 'tarte', 'gateau', 'foie gras']], ['Apéritif', ['aperitif', 'tapas', 'toast', 'gougere', 'amuse']]];
 function platTerms(qs) { const toks = norm(qs).split(/[^a-z0-9]+/).filter(x => x.length > 1), set = new Set(toks); PLATS.forEach(([n, syn]) => { const ns = syn.map(norm); if (norm(n) === norm(qs).trim() || toks.some(t => t.length > 2 && ns.some(s => s === t || (t.length > 3 && s.includes(t))))) ns.forEach(x => set.add(x)); }); return [...set]; }
@@ -1648,7 +1645,7 @@ async function artRead(uri) {
 }
 const PPROBE = new Set();
 let photoQ = Promise.resolve(), photoBase = '', photoOk = 0, photoErr = '', photoLast = '';
-const BUILD = 'v119-gh';
+const BUILD = 'v121-gh';
 const photoLog = [];
 function photoBanner() {
   let d = document.getElementById('pdbg');
