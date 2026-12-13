@@ -547,7 +547,7 @@ function renderStats() {
     row('histo', 'Mes vins bus', hsum(H), hrefs, eur(hval), 'dépensés' + (hsum(H) - hsum(hv) ? ' (' + (hsum(H) - hsum(hv)) + ' sans prix)' : '')) + hbars();
 }
 function renderTabs() {
-  const T = [['cave', 'Ma cave (' + data.vins.reduce((a, v) => a + (v.quantite > 0 ? v.quantite : 0), 0) + ')'], ['boire', 'À boire (' + data.vins.reduce((a, v) => a + (v.quantite > 0 && ['past', 'soon', 'now'].includes(garde(v).k) ? v.quantite : 0), 0) + ')'], ['carte', 'Carte'], ['histo', 'Mes vins bus (' + hsum(data.historique) + ')'], ['profils', 'Panorama du vin'], ['actus', 'Actualités' + (NEWS && Array.isArray(NEWS.items) ? ' (' + NEWS.items.length + ')' : '')], ['stats', 'Statistiques']];
+  const T = [['histo', 'Mes vins bus (' + hsum(data.historique) + ')'], ['carte', 'Carte des vins'], ['cave', 'Mes vins (' + data.vins.reduce((a, v) => a + (v.quantite > 0 ? v.quantite : 0), 0) + ')'], ['boire', 'Vins à déguster (' + data.vins.reduce((a, v) => a + (v.quantite > 0 && ['past', 'soon', 'now'].includes(garde(v).k) ? v.quantite : 0), 0) + ')'], ['profils', 'Panorama du vin'], ['actus', 'Actualités' + (NEWS && Array.isArray(NEWS.items) ? ' (' + NEWS.items.length + ')' : '')], ['stats', 'Statistiques']];
   $('#tabs').innerHTML = T.map(([k, l]) => `<button data-tab="${k}" class="${tab === k ? 'on' : ''}">${l}</button>`).join('');
 }
 function matches(v) {
@@ -1669,7 +1669,7 @@ async function artRead(uri) {
 }
 const PPROBE = new Set();
 let photoQ = Promise.resolve(), photoBase = '', photoOk = 0, photoErr = '', photoLast = '';
-const BUILD = 'v123-gh';
+const BUILD = 'v124-gh';
 const photoLog = [];
 function photoBanner() {
   let d = document.getElementById('pdbg');
