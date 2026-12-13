@@ -221,6 +221,28 @@ form textarea{min-height:62px;resize:vertical}
 .vt .vc{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:5px;width:100%;height:32px;cursor:pointer;box-shadow:inset 0 0 0 2px #1f1216}.vt .vc b{background:#1f1216;color:#fff;border-radius:999px;font-size:11px;padding:0 6px;line-height:16px}.vt .vc.on{outline:3px solid var(--acc);outline-offset:-3px}
 .vt .vh{all:unset;cursor:pointer;font-weight:700;line-height:1.25;display:block;color:var(--acc)}
 .dgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(360px,100%),1fr));gap:14px}.dgs .sc{margin:0}.cfd{margin-top:6px}.cfd summary{cursor:pointer;font-size:12.5px;color:#7b7075}.cfd .cfm{font-size:13px;margin-top:6px;color:#b3261e}.fgrid.f2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+
+/* v122 : cartes plus lisibles */
+.list.grid{grid-template-columns:repeat(auto-fill,minmax(400px,1fr));gap:18px}
+.list.grid .row{grid-template-columns:116px 1fr;gap:16px;padding:16px 16px 14px 20px;border-radius:20px;background:#fff;box-shadow:inset 7px 0 0 var(--cc,#999),0 1px 3px rgba(60,20,30,.08),0 10px 24px rgba(60,20,30,.09)}
+.list.grid .row:hover{box-shadow:inset 7px 0 0 var(--cc,#999),0 3px 6px rgba(60,20,30,.08),0 18px 34px rgba(60,20,30,.18)}
+.list.grid .row>.thumb,.list.grid .row>.ph{width:116px;height:160px;border-radius:14px}
+.list.grid .row .dom{font-size:12px;font-weight:700;letter-spacing:.08em;color:#8a7c82}
+.list.grid .row .t{font-size:20px;font-weight:800;line-height:1.2;color:#5c1230;margin:4px 0 6px}
+.list.grid .row .orig{font-size:14px;color:#4a3f44}
+.list.grid .pill{font-size:14px;font-weight:600;padding:4px 12px;background:#faf6f2}
+.list.grid .pill i{width:11px;height:11px}
+.list.grid .tags{margin-top:9px;gap:6px}
+.list.grid .tag{font-size:12.5px;padding:3px 11px}
+.list.grid .tag.ok,.list.grid .tag.bad,.list.grid .tag.info,.list.grid .tag.warn{font-weight:700}
+.list.grid .tag.ok::before,.list.grid .tag.bad::before,.list.grid .tag.info::before,.list.grid .tag.warn::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;margin-right:6px;vertical-align:1px}
+.list.grid .acts{padding-top:12px}
+.list.grid .qty{padding:3px;background:#f1ebe6}
+.list.grid .qty button{width:32px;height:32px;font-size:18px}
+.list.grid .qty b{font-size:17px;min-width:30px}
+.list.grid .acts .pri{padding:10px 20px;font-size:15px;font-weight:700;box-shadow:0 4px 12px rgba(123,30,60,.28)}
+@media(max-width:520px){.list.grid{grid-template-columns:1fr}.list.grid .row{grid-template-columns:96px 1fr;padding:14px 14px 12px 18px}.list.grid .row>.thumb,.list.grid .row>.ph{width:96px;height:134px}.list.grid .row .t{font-size:18px}}
+.facts .tag{display:inline-block;margin:0}
 </style>
 </head>
 <body>
@@ -327,7 +349,8 @@ let vue = 'grille';
 let carteMode = 'none', appAllPins = false, carteSel = '', appSel = '', fCep = '', carteTab = 'app', carteCountry = 'fr', appHi = '';
 let mapZ = { key: null, vb: null }, mapPx = 0;
 const listCls = () => 'list' + (vue === 'grille' ? ' grid' : '');
-const vueBtn = () => `<span class="vsw"><button data-vue="liste" class="${vue === 'liste' ? 'on' : ''}" title="Une carte par ligne">☰ Liste</button><button data-vue="grille" class="${vue === 'grille' ? 'on' : ''}" title="Plusieurs cartes par ligne">▦ Grille</button></span>`;
+let envBack = 'cave';
+const vueBtn = (noEnv) => (noEnv ? '' : `<button data-tab="envies" title="Voir ma liste d'envies d'achat" style="border-radius:999px">♡ Mes envies (${data.envies.length})</button> `) + `<span class="vsw"><button data-vue="liste" class="${vue === 'liste' ? 'on' : ''}" title="Une carte par ligne">☰ Liste</button><button data-vue="grille" class="${vue === 'grille' ? 'on' : ''}" title="Plusieurs cartes par ligne">▦ Grille</button></span>`;
 /* Mode « téléphone » : quand la page est publiée comme artefact Claude, elle lit cave.json via Microsoft 365 (lecture seule) */
 const ART = true;
 if (ART) document.documentElement.classList.add('ro');
@@ -524,7 +547,7 @@ function renderStats() {
     row('histo', 'Mes vins bus', hsum(H), hrefs, eur(hval), 'dépensés' + (hsum(H) - hsum(hv) ? ' (' + (hsum(H) - hsum(hv)) + ' sans prix)' : '')) + hbars();
 }
 function renderTabs() {
-  const T = [['cave', 'Ma cave (' + data.vins.reduce((a, v) => a + (v.quantite > 0 ? v.quantite : 0), 0) + ')'], ['boire', 'À boire (' + data.vins.reduce((a, v) => a + (v.quantite > 0 && ['past', 'soon', 'now'].includes(garde(v).k) ? v.quantite : 0), 0) + ')'], ['carte', 'Carte'], ['histo', 'Mes vins bus (' + hsum(data.historique) + ')'], ['profils', 'Panorama du vin'], ['actus', 'Actualités' + (NEWS && Array.isArray(NEWS.items) ? ' (' + NEWS.items.length + ')' : '')], ['envies', 'Envies (' + data.envies.length + ')'], ['stats', 'Statistiques']];
+  const T = [['cave', 'Ma cave (' + data.vins.reduce((a, v) => a + (v.quantite > 0 ? v.quantite : 0), 0) + ')'], ['boire', 'À boire (' + data.vins.reduce((a, v) => a + (v.quantite > 0 && ['past', 'soon', 'now'].includes(garde(v).k) ? v.quantite : 0), 0) + ')'], ['carte', 'Carte'], ['histo', 'Mes vins bus (' + hsum(data.historique) + ')'], ['profils', 'Panorama du vin'], ['actus', 'Actualités' + (NEWS && Array.isArray(NEWS.items) ? ' (' + NEWS.items.length + ')' : '')], ['stats', 'Statistiques']];
   $('#tabs').innerHTML = T.map(([k, l]) => `<button data-tab="${k}" class="${tab === k ? 'on' : ''}">${l}</button>`).join('');
 }
 function matches(v) {
@@ -542,7 +565,7 @@ function rowHtml(v) {
   return `<div class="row ${v.quantite === 0 ? 'empty' : ''}" style="--cc:${colorOf(v.categorie)}" data-fiche="${esc(v.id)}">${visuel(v)}
   <div><div class="dom">${esc(v.domaine || '')}</div><div class="t" data-fiche="${esc(v.id)}">${title(v)}</div>${origine(v)}
   <div class="pill"><i style="background:${colorOf(v.categorie)}"></i>${esc(v.categorie || '')}${pxShort(v) ? ' · <span class="px">' + pxShort(v) + '</span>' : ''}${rate(v)}</div>
-  <div class="tags">${v.emplacement ? `<span class="tag">📍 ${esc(v.emplacement)}</span>` : ''}${g.label ? `<span class="tag ${g.cls}">${g.label}</span>` : ''}${v.aVerifier ? '<span class="tag warn">Fiche à vérifier</span>' : ''}${confBadge(v)}${scoreBadge(v, v.quantite > 0)}</div>
+  <div class="tags">${v.emplacement ? `<span class="tag">📍 ${esc(v.emplacement)}</span>` : ''}${g.label ? `<span class="tag ${g.cls}">${g.label}</span>` : ''}${v.aVerifier ? '<span class="tag warn">Fiche à vérifier</span>' : ''}${scoreBadge(v, v.quantite > 0)}</div>
   ${v.quantite < 1 ? epuiseHtml(v) : `<div class="acts"><div class="qty"><button data-adj="${esc(v.id)}" data-d="-1" title="Retirer une bouteille (sans historique)">−</button><b>${v.quantite}</b><button data-adj="${esc(v.id)}" data-d="1" title="Ajouter une bouteille">+</button></div><button data-bu="${esc(v.id)}" class="pri">🍷 Bu</button></div>`}</div></div>`;
 }
 const hasV = x => x != null && x !== '' && !(Array.isArray(x) && !x.length);
@@ -1236,7 +1259,7 @@ function viewHisto() {
   return html + `<div class="s" style="margin:0 0 8px;color:var(--mute)">${hsum(L)} sur ${hsum(base)} bouteille(s) bue(s)</div><div class="${listCls()}">${rows}</div>`;
 }
 function viewEnvies() {
-  return `<div class="tools">${vueBtn()}<button class="pri" data-add="envie">+ Ajouter une envie</button></div>` +
+  return `<div class="tools"><button data-tab="${envBack}" style="border-radius:999px">← Retour</button>${vueBtn(true)}<button class="pri" data-add="envie">+ Ajouter une envie</button></div>` +
     (data.envies.length ? `<div class="${listCls()}">${data.envies.map(e => `<div class="row">${visuel(e)}<div><div class="dom">${esc(e.domaine || '')}</div><div class="t" data-edit-envie="${esc(e.id)}">${title(e)}</div>${e.appellation || e.region ? origine(e) : ''}
       ${e.categorie || e.noteVivino != null ? `<div class="pill"><i style="background:${colorOf(e.categorie)}"></i>${esc(e.categorie || '')}${rate(e)}</div>` : ''}${e.note ? `<div class="s" style="color:var(--ink)">${esc(e.note)}</div>` : ''}
       <div class="acts"><button class="pri" data-envie-cave="${esc(e.id)}">→ En cave</button><button class="danger" data-envie-del="${esc(e.id)}">Supprimer</button></div></div></div>`).join('')}</div>` : '<div class="empty-msg">Aucune envie pour le moment.</div>');
@@ -1345,14 +1368,15 @@ function ficheBody(v, isCave) {
   const links = (v.sources || []).map(u => /^https?:\/\//.test(u) ? `<div><a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(u.replace(/^https?:\/\/(www\.)?/, '').slice(0, 70))}</a></div>` : '').join('');
   const gtxt = (v.gardeDe || v.gardeA) ? esc((v.gardeDe || '?') + ' → ' + (v.gardeA || '?')) + (v.gardeEstimee ? ' <small style="font-weight:400;color:var(--mute)">(estimée)</small>' : '') : '';
   const est = (k, h) => h && (v.estimes || []).includes(k) ? h + ' <small style="font-weight:400;color:var(--mute)">(estimé)</small>' : h;
-  const factsSpi = [fact('Type', esc(v.typeSpi)), fact('Âge', v.age != null && v.age !== '' ? esc(v.age) + ' ans' : ''), fact('Degré', v.alcool != null ? esc(v.alcool) + ' %' : '', true), fact('Volume', esc(v.volume)), fact('N° de bouteille', esc(v.numero)), fact('Origine', mapLink(v, esc([v.region, v.pays].filter(Boolean).join(', ')))), ...(isCave ? [fact('Emplacement', esc(v.emplacement))] : [fact('Lieu', esc(v.lieu))]), fact(isCave ? 'Prix payé' : 'Prix indicatif', v.prix != null ? eur(v.prix) : '', true), fact('Estimation', pxRange(v), true)].join('');
+  const clsN = classFor(v), xF = [fact('Verre', `<span data-goverre="1" style="cursor:pointer;border-bottom:1px dotted currentColor" title="Voir le guide des verres">🥂 ${esc(verreFor(v))}</span>`), fact('Classement', clsN ? `<span data-goclass="1" style="cursor:pointer;border-bottom:1px dotted currentColor" title="Voir la hiérarchie des classements">🏅 ${esc(clsN)}</span>` : '')].join('');
+  const factsSpi = [fact('Type', esc(v.typeSpi)), fact('Âge', v.age != null && v.age !== '' ? esc(v.age) + ' ans' : ''), fact('Degré', v.alcool != null ? esc(v.alcool) + ' %' : '', true), fact('Volume', esc(v.volume)), fact('N° de bouteille', esc(v.numero)), fact('Origine', mapLink(v, esc([v.region, v.pays].filter(Boolean).join(', ')))), ...(isCave ? [fact('Emplacement', esc(v.emplacement))] : [fact('Lieu', esc(v.lieu))]), fact(isCave ? 'Prix payé' : 'Prix indicatif', v.prix != null ? eur(v.prix) : '', true), fact('Estimation', pxRange(v), true)].join('') + xF;
   const facts = isSpi(v) ? factsSpi : [fact('Cépages', est('cepages', cepLinks(v.cepages))), fact('Alcool', est('alcool', v.alcool != null ? esc(v.alcool) + ' %' : ''), true), fact('Service', est('service', esc(v.service)), true), fact('Région', mapLink(v, esc([v.region, v.pays].filter(Boolean).join(', ')))),
-    fact('Garde', gtxt, true), ...(isCave ? [fact('Emplacement', esc(v.emplacement))] : [fact('Lieu', esc(v.lieu))]),
-    fact(isCave ? 'Prix payé' : 'Prix indicatif', v.prix != null ? eur(v.prix) : '', true), fact('Estimation', pxRange(v), true)].join('');
+    fact('Garde', (gtxt ? gtxt + ' ' : '') + (g.label ? `<span class="tag ${g.cls}">${g.label}</span>` : ''), true), ...(isCave ? [fact('Emplacement', esc(v.emplacement))] : [fact('Lieu', esc(v.lieu))]),
+    fact(isCave ? 'Prix payé' : 'Prix indicatif', v.prix != null ? eur(v.prix) : '', true), fact('Estimation', pxRange(v), true)].join('') + xF;
   const det = (t, body) => `<details class="sc"><summary>${t}</summary>${body}</details>`;
   const left = `<div class="hero">${canWrite ? `<div class="hphoto" data-photoid="${esc(v.id)}" title="Cliquer pour changer la photo" style="cursor:pointer;position:relative">${visuel(v)}<span style="position:absolute;right:6px;bottom:6px;background:#000a;color:#fff;border-radius:8px;padding:2px 6px;font-size:13px">📷</span></div>` : visuel(v)}<div><div class="dom">${esc(v.domaine || '')}</div><h2>${title(v)}</h2>${origine(v, true)}${photoSrc(v) ? `<div style="margin:6px 0"><button type="button" data-copyphoto="${esc(v.id)}" title="Copier la photo pour la retravailler">📋 Copier la photo</button> <button type="button" data-savephoto="${esc(v.id)}" title="Choisir le dossier et le nom du fichier">💾 Enregistrer sous…</button></div>` : ''}
     <div class="pill"><i style="background:${colorOf(v.categorie)}"></i>${esc(v.categorie || '')}${isCave ? ' · <b>' + v.quantite + '</b> en cave' : ' · 🗓 ' + fmtDate(v.date)}${rate(v)}</div>
-    <div class="tags">${g.label ? `<span class="tag ${g.cls}">${g.label}</span>` : ''}<span class="tag" data-goverre="1" style="cursor:pointer" title="Voir le guide des verres">🥂 ${esc(verreFor(v))}</span>${classTag(v)}</div></div></div>` +
+    </div></div>` +
     (v.aVerifier ? `<div class="warnbox"><b>Fiche à vérifier.</b> ${esc(v.notes || '')}</div>` : '') + confHtml(v) +
     (facts ? `<div class="sc"><h4>Caractéristiques</h4><div class="facts">${facts}</div></div>` : '');
   const right = (v.accords && v.accords.length ? `<div class="sc"><h4>Accords mets-vins</h4><div class="acc">${v.accords.map(a => `<span>${accIcon(a)} ${esc(a)}</span>`).join('')}</div></div>` : '') +
@@ -1442,7 +1466,7 @@ document.addEventListener('click', e => {
   else if (d.goverre) { closeDlg(); tab = 'profils'; panSub = 'verres'; render(); }
   else if (d.incomp) { incList(d.incomp, ''); }
   else if (d.psub) { panSub = d.psub; render(); }
-  else if (d.tab) { tab = d.tab; q = ''; render(); }
+  else if (d.tab) { if (d.tab === 'envies') envBack = (tab === 'envies' ? envBack : tab); tab = d.tab; q = ''; render(); }
   else if (d.stock !== undefined) { stockF = d.stock; render(); }
   else if (d.vopen !== undefined) { vintOpen = d.vopen; vintSel = ''; render(); }
   else if (d.vcell) { vintSel = vintSel === d.vcell ? '' : d.vcell; render(); }
@@ -1645,7 +1669,7 @@ async function artRead(uri) {
 }
 const PPROBE = new Set();
 let photoQ = Promise.resolve(), photoBase = '', photoOk = 0, photoErr = '', photoLast = '';
-const BUILD = 'v121-gh';
+const BUILD = 'v123-gh';
 const photoLog = [];
 function photoBanner() {
   let d = document.getElementById('pdbg');
