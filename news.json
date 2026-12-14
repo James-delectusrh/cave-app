@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-13T12:18:07Z",
+ "maj": "2026-12-14T05:18:09Z",
  "items": [
   {
    "titre": "Espagne : une autre taille de la vigne donne des vins moins alcoolisés",
@@ -7,6 +7,13 @@
    "date": "2026-12-12",
    "resume": "Un essai sur deux campagnes (2022-2024) à Alange, en Ribera del Guadiana, a comparé trois tailles sur le Trincadeira : la taille en cannes et les coursons à trois yeux avec éclaircissage ont augmenté le rendement et donné des vins plus acides et moins riches en éthanol que les coursons à deux yeux ; 54 composés aromatiques ont été identifiés.",
    "url": "https://www.vinetur.com/fr/20261212113110/a-change-in-vine-pruning-yields-lower-alcohol-wine-in-a-spanish-trial.html"
+  },
+  {
+   "titre": "Le Conseil d'État valide les restrictions sur quatre fongicides cupriques en vigne",
+   "source": "Vinetur",
+   "date": "2026-12-12",
+   "resume": "Le 10 décembre, le Conseil d'État a donné raison à l'Anses, qui avait retiré en juillet 2025 l'usage sur vigne des Funguran OH et Funguran OH 300 SC et restreint les Kocide Opti et Kocide 2000 (Cosaco) ; la Cnaoc, France Vin Bio et la Fnab réclament un délai de grâce de 18 mois.",
+   "url": "https://www.vinetur.com/fr/20261212113122/frances-top-administrative-court-upholds-limits-on-four-vineyard-fungicides.html"
   },
   {
    "titre": "Exportations françaises de vin : +0,7 % jusqu'en septembre grâce aux bulles",
@@ -42,13 +49,6 @@
    "date": "2026-12-11",
    "resume": "Selon l'interprofession espagnole (OIVE), les exportations de janvier à septembre ont rapporté 2,008 milliards d'euros (-6 %) pour 12,68 millions d'hectolitres (-12,8 %), alors que les stocks atteignent 52,93 millions d'hectolitres fin octobre (+8,9 %).",
    "url": "https://www.vinetur.com/fr/20261211113102/spains-wine-export-revenue-fell-by-euro1272-million-in-the-first-nine-months-of-2026.html"
-  },
-  {
-   "titre": "Royaume-Uni : le crémant mène la croissance des effervescents",
-   "source": "Vinetur",
-   "date": "2026-12-11",
-   "resume": "D'après l'IWSR, les volumes de crémant ont progressé de 14 % en 2025 au Royaume-Uni (+19 % par an depuis 2021), quand l'ensemble des effervescents reculait de 1 % et le champagne gagnait 2 %.",
-   "url": "https://www.vinetur.com/fr/20261211113074/cremant-leads-britains-sparkling-wine-market-in-growth-with-a-14-volume-gain-in-2025.html"
   }
  ]
 }
