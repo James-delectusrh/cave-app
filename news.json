@@ -1,6 +1,20 @@
 {
- "maj": "2026-12-14T05:18:09Z",
+ "maj": "2026-12-14T12:18:49Z",
  "items": [
+  {
+   "titre": "Les vignerons français réclament une année de répit pour rembourser leurs prêts",
+   "source": "Vinetur",
+   "date": "2026-12-13",
+   "resume": "Au Salon des Vignerons Indépendants à Paris, Jean-Marie Fabre demande à l'État de prendre en charge les intérêts d'un report d'un an des échéances bancaires, pour un coût estimé à 90 à 100 millions d'euros ; sans cela, jusqu'à 50 000 emplois seraient menacés.",
+   "url": "https://www.vinetur.com/fr/20261213113135/french-winegrowers-seek-a-one-year-pause-on-loan-repayments.html"
+  },
+  {
+   "titre": "L'Inde exclut les vins canadiens des baisses de droits de douane",
+   "source": "Vinetur",
+   "date": "2026-12-13",
+   "resume": "L'accord de partenariat Inde-Canada annoncé le 12 décembre exclut vin, rhum et gin des concessions indiennes, seul le whisky de seigle canadien en bénéficiant ; l'Inde baissera ses droits sur environ 84 % de ses lignes tarifaires, avec une entrée en vigueur prévue en 2027.",
+   "url": "https://www.vinetur.com/fr/20261213113141/india-excludes-canadian-wine-from-tariff-cuts-in-trade-deal.html"
+  },
   {
    "titre": "Espagne : une autre taille de la vigne donne des vins moins alcoolisés",
    "source": "Vinetur",
@@ -35,20 +49,6 @@
    "date": "2026-12-11",
    "resume": "Un scénario de la Commission européenne, relayé par Gambero Rosso, prévoit une baisse annuelle de 1,2 % de la consommation, à 19,6 litres par habitant en 2035, et un repli des exportations de 1,5 % par an.",
    "url": "https://www.vinetur.com/fr/20261211113043/eu-wine-consumption-is-projected-to-fall-12-a-year-through-2035.html"
-  },
-  {
-   "titre": "États-Unis : exportations de vin au plus bas depuis 1996",
-   "source": "Vinetur",
-   "date": "2026-12-11",
-   "resume": "Selon une analyse de Terrain, les États-Unis n'ont exporté que 21,5 millions de caisses de 9 litres en 2025 (-18 % sur un an, -54 % par rapport à 2015) ; le Royaume-Uni est devenu le premier débouché.",
-   "url": "https://www.vinetur.com/fr/20261211113087/us-wine-exports-fell-to-their-lowest-volume-since-1996.html"
-  },
-  {
-   "titre": "Espagne : les recettes d'exportation de vin reculent de 127,2 millions d'euros",
-   "source": "Vinetur",
-   "date": "2026-12-11",
-   "resume": "Selon l'interprofession espagnole (OIVE), les exportations de janvier à septembre ont rapporté 2,008 milliards d'euros (-6 %) pour 12,68 millions d'hectolitres (-12,8 %), alors que les stocks atteignent 52,93 millions d'hectolitres fin octobre (+8,9 %).",
-   "url": "https://www.vinetur.com/fr/20261211113102/spains-wine-export-revenue-fell-by-euro1272-million-in-the-first-nine-months-of-2026.html"
   }
  ]
 }
