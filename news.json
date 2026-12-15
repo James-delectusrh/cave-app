@@ -1,6 +1,20 @@
 {
- "maj": "2026-12-15T05:18:42Z",
+ "maj": "2026-12-15T12:18:46Z",
  "items": [
+  {
+   "titre": "Les exportations françaises de vin progressent de 0,7 % en valeur à fin septembre",
+   "source": "Vinetur",
+   "date": "2026-12-14",
+   "resume": "Sur janvier-septembre, la France a exporté pour 8,2 milliards d'euros de vin (+0,7 %) et 947,5 millions de litres (+0,8 %) ; les effervescents (+7,2 %, 3,1 milliards) compensent le recul des vins tranquilles en bouteille (-2,8 %), les États-Unis restant le premier marché avec 1,5 milliard d'euros (+2,1 %).",
+   "url": "https://www.vinetur.com/fr/20261214113200/french-wine-exports-rose-07-in-value-through-september.html"
+  },
+  {
+   "titre": "Une surabondance mondiale de vin touche tous les grands pays exportateurs, selon un économiste",
+   "source": "Vinetur",
+   "date": "2026-12-14",
+   "resume": "Pour l'économiste Kym Anderson (université d'Adélaïde), le recul de la consommation dans les pays riches est structurel : la part du vin dans l'alcool consommé dans le monde est passée d'un tiers au début des années 1960 à environ un huitième, et les importations chinoises ont été divisées par plus de deux depuis 2017.",
+   "url": "https://www.vinetur.com/fr/20261214113212/a-global-wine-glut-has-hit-every-major-wine-exporter-an-economist-says.html"
+  },
   {
    "titre": "La France abaisse à 3 300 pieds par hectare la densité minimale de plantation des vins d'appellation",
    "source": "Vinetur",
@@ -35,20 +49,6 @@
    "date": "2026-12-13",
    "resume": "L'accord de partenariat Inde-Canada annoncé le 12 décembre exclut vin, rhum et gin des concessions indiennes, seul le whisky de seigle canadien en bénéficiant ; l'Inde baissera ses droits sur environ 84 % de ses lignes tarifaires, avec une entrée en vigueur prévue en 2027.",
    "url": "https://www.vinetur.com/fr/20261213113141/india-excludes-canadian-wine-from-tariff-cuts-in-trade-deal.html"
-  },
-  {
-   "titre": "Espagne : une autre taille de la vigne donne des vins moins alcoolisés",
-   "source": "Vinetur",
-   "date": "2026-12-12",
-   "resume": "Un essai sur deux campagnes (2022-2024) à Alange, en Ribera del Guadiana, a comparé trois tailles sur le Trincadeira : la taille en cannes et les coursons à trois yeux avec éclaircissage ont augmenté le rendement et donné des vins plus acides et moins riches en éthanol que les coursons à deux yeux ; 54 composés aromatiques ont été identifiés.",
-   "url": "https://www.vinetur.com/fr/20261212113110/a-change-in-vine-pruning-yields-lower-alcohol-wine-in-a-spanish-trial.html"
-  },
-  {
-   "titre": "Le Conseil d'État valide les restrictions sur quatre fongicides cupriques en vigne",
-   "source": "Vinetur",
-   "date": "2026-12-12",
-   "resume": "Le 10 décembre, le Conseil d'État a donné raison à l'Anses, qui avait retiré en juillet 2025 l'usage sur vigne des Funguran OH et Funguran OH 300 SC et restreint les Kocide Opti et Kocide 2000 (Cosaco) ; la Cnaoc, France Vin Bio et la Fnab réclament un délai de grâce de 18 mois.",
-   "url": "https://www.vinetur.com/fr/20261212113122/frances-top-administrative-court-upholds-limits-on-four-vineyard-fungicides.html"
   }
  ]
 }
