@@ -1,6 +1,27 @@
 {
- "maj": "2026-12-14T12:18:49Z",
+ "maj": "2026-12-15T05:18:42Z",
  "items": [
+  {
+   "titre": "La France abaisse à 3 300 pieds par hectare la densité minimale de plantation des vins d'appellation",
+   "source": "Vinetur",
+   "date": "2026-12-14",
+   "resume": "Le comité national de l'INAO a approuvé le 25 novembre le passage de 4 000 à 3 300 pieds par hectare pour les AOP, avec effet immédiat ; il a aussi voté pour une irrigation encadrée (formation et suivi des volumes d'eau), dont les règles sont attendues d'ici mai 2027.",
+   "url": "https://www.vinetur.com/fr/20261214113207/france-lowers-minimum-planting-density-for-protected-origin-wines-to-3300-vines-per-hectare.html"
+  },
+  {
+   "titre": "Le commerce mondial du vin en vrac recule de 11,6 % en volume sur un an",
+   "source": "Vinetur",
+   "date": "2026-12-14",
+   "resume": "Selon l'analyste Rafael del Rey au World Bulk Wine Exhibition d'Amsterdam, le vrac a représenté 28,7 millions d'hectolitres (32,1 % des volumes mondiaux) et 2,3 milliards d'euros sur les 12 mois à fin août, en baisse de 11,6 % en volume et de 10,5 % en valeur.",
+   "url": "https://www.vinetur.com/fr/20261214113202/global-bulk-wine-trade-fell-116-by-volume-in-the-year-through-august.html"
+  },
+  {
+   "titre": "Les repas informels pourraient faire gagner près de 300 millions de bouteilles au vin en France",
+   "source": "Vinetur",
+   "date": "2026-12-14",
+   "resume": "Une étude du CIVL (vins du Languedoc) menée par l'agence Big Happy estime à environ 2,2 millions d'hectolitres le potentiel des pizzas, burgers, sushis et brunchs, alors que la consommation française a chuté de 19 % entre 2010 et 2025.",
+   "url": "https://www.vinetur.com/fr/20261214113204/casual-meals-could-lift-wine-consumption-in-france-by-nearly-300-million-bottles-study-finds.html"
+  },
   {
    "titre": "Les vignerons français réclament une année de répit pour rembourser leurs prêts",
    "source": "Vinetur",
@@ -28,27 +49,6 @@
    "date": "2026-12-12",
    "resume": "Le 10 décembre, le Conseil d'État a donné raison à l'Anses, qui avait retiré en juillet 2025 l'usage sur vigne des Funguran OH et Funguran OH 300 SC et restreint les Kocide Opti et Kocide 2000 (Cosaco) ; la Cnaoc, France Vin Bio et la Fnab réclament un délai de grâce de 18 mois.",
    "url": "https://www.vinetur.com/fr/20261212113122/frances-top-administrative-court-upholds-limits-on-four-vineyard-fungicides.html"
-  },
-  {
-   "titre": "Exportations françaises de vin : +0,7 % jusqu'en septembre grâce aux bulles",
-   "source": "Vinetur",
-   "date": "2026-12-11",
-   "resume": "De janvier à septembre, la France a exporté 947,5 millions de litres de vin (+0,8 %) pour 8,249 milliards d'euros (+0,7 %) ; les effervescents pèsent 3,107 milliards d'euros, soit 37,7 % de la valeur, tandis que l'Allemagne recule de 7,9 %.",
-   "url": "https://www.vinetur.com/fr/20261211113101/sparkling-wine-drives-a-07-rise-in-french-wine-export-revenue-through-september.html"
-  },
-  {
-   "titre": "Arrachage subventionné : la date limite repoussée au 31 mars 2027",
-   "source": "Vinetur",
-   "date": "2026-12-11",
-   "resume": "Au 9 décembre, seuls 13 017 hectares sur les 27 072 validés avaient été arrachés (48 %) ; la prime reste de 4 000 € par hectare et les travaux peuvent désormais être achevés jusqu'au 31 mars 2027 au lieu du 31 décembre.",
-   "url": "https://www.vinetur.com/fr/20261211113061/france-extends-deadline-for-subsidized-vineyard-uprooting-to-march-31-2027.html"
-  },
-  {
-   "titre": "UE : la consommation de vin reculerait de 1,2 % par an jusqu'en 2035",
-   "source": "Vinetur",
-   "date": "2026-12-11",
-   "resume": "Un scénario de la Commission européenne, relayé par Gambero Rosso, prévoit une baisse annuelle de 1,2 % de la consommation, à 19,6 litres par habitant en 2035, et un repli des exportations de 1,5 % par an.",
-   "url": "https://www.vinetur.com/fr/20261211113043/eu-wine-consumption-is-projected-to-fall-12-a-year-through-2035.html"
   }
  ]
 }
