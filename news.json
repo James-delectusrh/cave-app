@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-16T05:18:36Z",
+ "maj": "2026-12-16T12:22:04Z",
  "items": [
   {
    "titre": "La France propose 33 euros par hectolitre pour distiller les excédents de vins rouges et rosés",
@@ -23,11 +23,18 @@
    "url": "https://www.vinetur.com/fr/20261215113343/italy-overtakes-france-as-japans-second-largest-wine-supplier-by-volume.html"
   },
   {
-   "titre": "Le changement climatique a durablement modifié les règles de production du Chablis et du Cognac, selon un rapport",
+   "titre": "Les producteurs de Champagne testent des moyens de préserver la fraîcheur de leurs vins lors des années plus chaudes",
    "source": "Vinetur",
-   "date": "2026-12-14",
-   "resume": "Selon l'ECIU, les cahiers des charges des produits protégés européens ont été suspendus 349 fois depuis 2014 à cause d'événements extrêmes, dont 131 fois pour le vin ; 2026 bat le record avec 94 dérogations, contre environ 23 par an entre 2015 et 2025.",
-   "url": "https://www.vinetur.com/fr/20261214113198/climate-change-has-permanently-altered-production-rules-for-chablis-and-cognac-a-report-finds.html"
+   "date": "2026-12-15",
+   "resume": "Après un millésime 2026 très chaud, vendangé dès août, le degré potentiel moyen a atteint 11,8 % (jusqu'à 14 % pour certains chardonnays) ; la filière teste acidification, levures acidifiantes et désalcoolisation partielle, faute de solution unique.",
+   "url": "https://www.vinetur.com/fr/20261215113333/champagne-producers-test-ways-to-keep-their-wines-fresh-in-hotter-years.html"
+  },
+  {
+   "titre": "Les ventes mondiales de cava reculent de 6,89 % à fin septembre",
+   "source": "Vinetur",
+   "date": "2026-12-15",
+   "resume": "La baisse des volumes de cava ralentit (-8,22 % au premier semestre) ; en valeur, le Royaume-Uni progresse de 6,64 % et la Belgique de 2,25 %, tandis que les États-Unis (-1,63 %) et l'Espagne (-2,1 %) reculent.",
+   "url": "https://www.vinetur.com/fr/20261215113340/cavas-global-sales-decline-eases-to-689-through-september.html"
   },
   {
    "titre": "Les exportations françaises de vin progressent de 0,7 % en valeur à fin septembre",
@@ -35,13 +42,6 @@
    "date": "2026-12-14",
    "resume": "Sur janvier-septembre, la France a exporté pour 8,2 milliards d'euros de vin (+0,7 %) et 947,5 millions de litres (+0,8 %) ; les effervescents (+7,2 %, 3,1 milliards) compensent le recul des vins tranquilles en bouteille (-2,8 %), les États-Unis restant le premier marché avec 1,5 milliard d'euros (+2,1 %).",
    "url": "https://www.vinetur.com/fr/20261214113200/french-wine-exports-rose-07-in-value-through-september.html"
-  },
-  {
-   "titre": "Une surabondance mondiale de vin touche tous les grands pays exportateurs, selon un économiste",
-   "source": "Vinetur",
-   "date": "2026-12-14",
-   "resume": "Pour l'économiste Kym Anderson (université d'Adélaïde), le recul de la consommation dans les pays riches est structurel : la part du vin dans l'alcool consommé dans le monde est passée d'un tiers au début des années 1960 à environ un huitième, et les importations chinoises ont été divisées par plus de deux depuis 2017.",
-   "url": "https://www.vinetur.com/fr/20261214113212/a-global-wine-glut-has-hit-every-major-wine-exporter-an-economist-says.html"
   },
   {
    "titre": "La France abaisse à 3 300 pieds par hectare la densité minimale de plantation des vins d'appellation",
