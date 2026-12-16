@@ -1,6 +1,34 @@
 {
- "maj": "2026-12-15T12:18:46Z",
+ "maj": "2026-12-16T05:18:36Z",
  "items": [
+  {
+   "titre": "La France propose 33 euros par hectolitre pour distiller les excédents de vins rouges et rosés",
+   "source": "Vinetur",
+   "date": "2026-12-15",
+   "resume": "Troisième campagne de distillation de crise : l'aide de 33 €/hl (30 € pour le détenteur, 3 € pour le distillateur) vise les rouges et rosés en stock au 31 juillet 2025, avec des demandes ouvertes du 1er décembre au 27 janvier.",
+   "url": "https://www.vinetur.com/fr/20261215113318/france-offers-33-euros-per-hectoliter-to-distill-surplus-red-and-rose-wine.html"
+  },
+  {
+   "titre": "Les ventes de vin au détail reculent de 4,7 % aux États-Unis au début des achats de Noël",
+   "source": "Vinetur",
+   "date": "2026-12-15",
+   "resume": "D'après NielsenIQ, sur les quatre semaines closes le 5 décembre, les ventes de vin baissent de 4,7 % en valeur et de 5,9 % en volume ; les effervescents résistent (-0,8 %) et le sans-alcool bondit de 20,6 % en valeur.",
+   "url": "https://www.vinetur.com/fr/20261215113342/us-retail-wine-sales-fall-47-at-the-start-of-the-christmas-shopping-season.html"
+  },
+  {
+   "titre": "L'Italie dépasse la France et devient le deuxième fournisseur de vin du Japon en volume",
+   "source": "Vinetur",
+   "date": "2026-12-15",
+   "resume": "De janvier à septembre, le Japon a importé 34,2 millions de litres de vin italien (+10 %) contre 33,9 millions de litres français (-10,6 %) ; la France reste toutefois loin devant en valeur avec 594,6 millions d'euros, soit 17,54 € le litre.",
+   "url": "https://www.vinetur.com/fr/20261215113343/italy-overtakes-france-as-japans-second-largest-wine-supplier-by-volume.html"
+  },
+  {
+   "titre": "Le changement climatique a durablement modifié les règles de production du Chablis et du Cognac, selon un rapport",
+   "source": "Vinetur",
+   "date": "2026-12-14",
+   "resume": "Selon l'ECIU, les cahiers des charges des produits protégés européens ont été suspendus 349 fois depuis 2014 à cause d'événements extrêmes, dont 131 fois pour le vin ; 2026 bat le record avec 94 dérogations, contre environ 23 par an entre 2015 et 2025.",
+   "url": "https://www.vinetur.com/fr/20261214113198/climate-change-has-permanently-altered-production-rules-for-chablis-and-cognac-a-report-finds.html"
+  },
   {
    "titre": "Les exportations françaises de vin progressent de 0,7 % en valeur à fin septembre",
    "source": "Vinetur",
@@ -21,34 +49,6 @@
    "date": "2026-12-14",
    "resume": "Le comité national de l'INAO a approuvé le 25 novembre le passage de 4 000 à 3 300 pieds par hectare pour les AOP, avec effet immédiat ; il a aussi voté pour une irrigation encadrée (formation et suivi des volumes d'eau), dont les règles sont attendues d'ici mai 2027.",
    "url": "https://www.vinetur.com/fr/20261214113207/france-lowers-minimum-planting-density-for-protected-origin-wines-to-3300-vines-per-hectare.html"
-  },
-  {
-   "titre": "Le commerce mondial du vin en vrac recule de 11,6 % en volume sur un an",
-   "source": "Vinetur",
-   "date": "2026-12-14",
-   "resume": "Selon l'analyste Rafael del Rey au World Bulk Wine Exhibition d'Amsterdam, le vrac a représenté 28,7 millions d'hectolitres (32,1 % des volumes mondiaux) et 2,3 milliards d'euros sur les 12 mois à fin août, en baisse de 11,6 % en volume et de 10,5 % en valeur.",
-   "url": "https://www.vinetur.com/fr/20261214113202/global-bulk-wine-trade-fell-116-by-volume-in-the-year-through-august.html"
-  },
-  {
-   "titre": "Les repas informels pourraient faire gagner près de 300 millions de bouteilles au vin en France",
-   "source": "Vinetur",
-   "date": "2026-12-14",
-   "resume": "Une étude du CIVL (vins du Languedoc) menée par l'agence Big Happy estime à environ 2,2 millions d'hectolitres le potentiel des pizzas, burgers, sushis et brunchs, alors que la consommation française a chuté de 19 % entre 2010 et 2025.",
-   "url": "https://www.vinetur.com/fr/20261214113204/casual-meals-could-lift-wine-consumption-in-france-by-nearly-300-million-bottles-study-finds.html"
-  },
-  {
-   "titre": "Les vignerons français réclament une année de répit pour rembourser leurs prêts",
-   "source": "Vinetur",
-   "date": "2026-12-13",
-   "resume": "Au Salon des Vignerons Indépendants à Paris, Jean-Marie Fabre demande à l'État de prendre en charge les intérêts d'un report d'un an des échéances bancaires, pour un coût estimé à 90 à 100 millions d'euros ; sans cela, jusqu'à 50 000 emplois seraient menacés.",
-   "url": "https://www.vinetur.com/fr/20261213113135/french-winegrowers-seek-a-one-year-pause-on-loan-repayments.html"
-  },
-  {
-   "titre": "L'Inde exclut les vins canadiens des baisses de droits de douane",
-   "source": "Vinetur",
-   "date": "2026-12-13",
-   "resume": "L'accord de partenariat Inde-Canada annoncé le 12 décembre exclut vin, rhum et gin des concessions indiennes, seul le whisky de seigle canadien en bénéficiant ; l'Inde baissera ses droits sur environ 84 % de ses lignes tarifaires, avec une entrée en vigueur prévue en 2027.",
-   "url": "https://www.vinetur.com/fr/20261213113141/india-excludes-canadian-wine-from-tariff-cuts-in-trade-deal.html"
   }
  ]
 }
