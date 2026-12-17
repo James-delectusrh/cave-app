@@ -1,6 +1,20 @@
 {
- "maj": "2026-12-16T12:22:04Z",
+ "maj": "2026-12-17T05:22:24Z",
  "items": [
+  {
+   "titre": "La production mondiale de vin devrait dépasser la consommation de 2,324 milliards de litres en 2026",
+   "source": "Vinetur",
+   "date": "2026-12-16",
+   "resume": "Selon le Global Supply Monitor de Wine Australia, la production mondiale reculerait à 22,5 milliards de litres (-0,75 %) et la consommation à 20,176 milliards (-3 %), portant l'excédent théorique à 2,324 milliards de litres, en hausse de 24,2 % sur un an.",
+   "url": "https://www.vinetur.com/fr/20261216113426/global-wine-production-is-projected-to-exceed-consumption-by-2324-billion-liters-in-2026.html"
+  },
+  {
+   "titre": "Onze appellations Côtes du Rhône Villages pourront produire des vins blancs dès la récolte 2026",
+   "source": "Vinetur",
+   "date": "2026-12-16",
+   "resume": "Grâce à une révision globale du cahier des charges, onze Côtes du Rhône Villages à nom géographique, dont Chusclan, Plan de Dieu et Suze-la-Rousse, peuvent désormais revendiquer la couleur blanche, une évolution pensée pour simplifier les règles et s'adapter au changement climatique.",
+   "url": "https://www.vinetur.com/fr/20261216113413/11-cotes-du-rhone-villages-appellations-can-produce-white-wines-starting-with-the-2026-harvest.html"
+  },
   {
    "titre": "La France propose 33 euros par hectolitre pour distiller les excédents de vins rouges et rosés",
    "source": "Vinetur",
@@ -30,25 +44,11 @@
    "url": "https://www.vinetur.com/fr/20261215113333/champagne-producers-test-ways-to-keep-their-wines-fresh-in-hotter-years.html"
   },
   {
-   "titre": "Les ventes mondiales de cava reculent de 6,89 % à fin septembre",
-   "source": "Vinetur",
-   "date": "2026-12-15",
-   "resume": "La baisse des volumes de cava ralentit (-8,22 % au premier semestre) ; en valeur, le Royaume-Uni progresse de 6,64 % et la Belgique de 2,25 %, tandis que les États-Unis (-1,63 %) et l'Espagne (-2,1 %) reculent.",
-   "url": "https://www.vinetur.com/fr/20261215113340/cavas-global-sales-decline-eases-to-689-through-september.html"
-  },
-  {
-   "titre": "Les exportations françaises de vin progressent de 0,7 % en valeur à fin septembre",
+   "titre": "Les expéditions de Champagne rebondissent de 8,6 % en novembre",
    "source": "Vinetur",
    "date": "2026-12-14",
-   "resume": "Sur janvier-septembre, la France a exporté pour 8,2 milliards d'euros de vin (+0,7 %) et 947,5 millions de litres (+0,8 %) ; les effervescents (+7,2 %, 3,1 milliards) compensent le recul des vins tranquilles en bouteille (-2,8 %), les États-Unis restant le premier marché avec 1,5 milliard d'euros (+2,1 %).",
-   "url": "https://www.vinetur.com/fr/20261214113200/french-wine-exports-rose-07-in-value-through-september.html"
-  },
-  {
-   "titre": "La France abaisse à 3 300 pieds par hectare la densité minimale de plantation des vins d'appellation",
-   "source": "Vinetur",
-   "date": "2026-12-14",
-   "resume": "Le comité national de l'INAO a approuvé le 25 novembre le passage de 4 000 à 3 300 pieds par hectare pour les AOP, avec effet immédiat ; il a aussi voté pour une irrigation encadrée (formation et suivi des volumes d'eau), dont les règles sont attendues d'ici mai 2027.",
-   "url": "https://www.vinetur.com/fr/20261214113207/france-lowers-minimum-planting-density-for-protected-origin-wines-to-3300-vines-per-hectare.html"
+   "resume": "En novembre, 39,3 millions de bouteilles ont été expédiées (+8,6 %), portées par l'export (+17,4 %), tandis que la France stagne (+0,7 %) ; de janvier à novembre, le cumul atteint 242,9 millions de bouteilles (+3,1 %), dont plus de 61 % à l'export.",
+   "url": "https://www.vinetur.com/fr/20261214113176/champagne-shipments-rebound-with-an-86-gain-in-november.html"
   }
  ]
 }
