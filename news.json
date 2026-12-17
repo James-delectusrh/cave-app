@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-17T05:22:24Z",
+ "maj": "2026-12-17T10:02:01Z",
  "items": [
   {
    "titre": "La production mondiale de vin devrait dépasser la consommation de 2,324 milliards de litres en 2026",
@@ -14,6 +14,13 @@
    "date": "2026-12-16",
    "resume": "Grâce à une révision globale du cahier des charges, onze Côtes du Rhône Villages à nom géographique, dont Chusclan, Plan de Dieu et Suze-la-Rousse, peuvent désormais revendiquer la couleur blanche, une évolution pensée pour simplifier les règles et s'adapter au changement climatique.",
    "url": "https://www.vinetur.com/fr/20261216113413/11-cotes-du-rhone-villages-appellations-can-produce-white-wines-starting-with-the-2026-harvest.html"
+  },
+  {
+   "titre": "En Saône-et-Loire, les viticulteurs font état de rendements inférieurs de 43 % à la normale",
+   "url": "https://www.vinetur.com/fr/20261216113416/winegrowers-in-frances-saone-et-loire-report-yields-43-below-usual.html",
+   "source": "Vinetur",
+   "date": "2026-12-16",
+   "resume": "Les 178 viticulteurs interrogés en Saône-et-Loire déclarent un rendement moyen de 35,5 hl/ha en 2026, contre 62 hl/ha habituellement. Ils attribuent cette baisse de 43 % principalement à la sécheresse et aux fortes chaleurs."
   },
   {
    "titre": "La France propose 33 euros par hectolitre pour distiller les excédents de vins rouges et rosés",
@@ -42,13 +49,6 @@
    "date": "2026-12-15",
    "resume": "Après un millésime 2026 très chaud, vendangé dès août, le degré potentiel moyen a atteint 11,8 % (jusqu'à 14 % pour certains chardonnays) ; la filière teste acidification, levures acidifiantes et désalcoolisation partielle, faute de solution unique.",
    "url": "https://www.vinetur.com/fr/20261215113333/champagne-producers-test-ways-to-keep-their-wines-fresh-in-hotter-years.html"
-  },
-  {
-   "titre": "Les expéditions de Champagne rebondissent de 8,6 % en novembre",
-   "source": "Vinetur",
-   "date": "2026-12-14",
-   "resume": "En novembre, 39,3 millions de bouteilles ont été expédiées (+8,6 %), portées par l'export (+17,4 %), tandis que la France stagne (+0,7 %) ; de janvier à novembre, le cumul atteint 242,9 millions de bouteilles (+3,1 %), dont plus de 61 % à l'export.",
-   "url": "https://www.vinetur.com/fr/20261214113176/champagne-shipments-rebound-with-an-86-gain-in-november.html"
   }
  ]
 }
