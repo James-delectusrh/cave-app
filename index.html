@@ -129,16 +129,6 @@ main.wide{max-width:1840px}
 dialog[open]{animation:dlgIn .22s ease-out}@keyframes dlgIn{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
 .epuise{margin-top:8px;font-size:13px;color:#8a5a14;background:#fbf0dc;border-radius:8px;padding:5px 9px;display:inline-block}
 .tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
-.row .jopen{display:block;background:none;color:var(--acc);border:none;align-self:flex-start;text-align:left;padding:5px 0 2px;font-size:13px;font-weight:650;white-space:normal}
-.jopen:hover{text-decoration:underline}
-.jlog{margin:14px 0;border:1px solid var(--line);border-radius:14px;padding:12px}
-.jlog h3{margin:0 0 9px;font-size:15px}
-.jdates{display:grid;gap:4px;max-height:210px;overflow:auto}
-.jdates button{display:flex;align-items:center;text-align:left;justify-content:space-between;gap:10px;padding:9px 10px;border-radius:9px;font-size:14px;white-space:normal;overflow-wrap:anywhere}
-.jdates strong{white-space:nowrap}
-.jdates [aria-pressed=true]{background:var(--acc);color:white}
-.jlog small{display:block;line-height:1.4;margin-top:4px}
-.jlog>small{color:var(--mute);margin-top:9px}
 .qtyb{display:inline-block;background:var(--acc);color:#fff;border-radius:999px;padding:1px 10px;font-weight:700;font-size:14px;margin-left:8px;vertical-align:middle;white-space:nowrap}
 .tag{font-size:12px;border-radius:6px;padding:2px 7px;background:#f1ebe6;color:#55484d}
 .tag.ok{background:#e1f2e8;color:var(--ok)}.tag.warn{background:#fbecd9;color:#9a5d12}.tag.bad{background:#f9dcda;color:var(--bad)}.tag.info{background:#dcebf7;color:var(--info)}
@@ -176,15 +166,6 @@ dialog::backdrop{background:rgba(30,15,20,.45)}
 @media(max-width:640px){.hero{grid-template-columns:104px 1fr}.hero .thumb,.hero .ph{width:104px;height:142px}.hero h2{font-size:19px}}
 a{color:var(--acc)}
 .fgrid{display:block}
-.fgrid .coverage{font-size:13px;color:var(--mute);overflow-wrap:anywhere}
-.fgrid .coverage h4{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 10px;color:var(--ink);margin:0}
-.fgrid .coverage h4 span{font-size:13px;color:var(--acc);font-weight:600}
-.coverage progress{display:block;width:100%;height:6px;border:0;border-radius:6px;overflow:hidden;accent-color:var(--acc);margin:9px 0 5px}
-.coverage progress::-webkit-progress-bar{background:var(--line)}
-.coverage progress::-webkit-progress-value{background:var(--acc)}
-.fgrid .coverage p,.coverage details{margin:5px 0 0;font-size:13px;line-height:1.45}
-.coverage summary{cursor:pointer;color:var(--acc)}
-@media(min-width:1500px){dialog:has(.fgrid.f2){max-width:min(94vw,1320px)!important}}
 @media(min-width:900px){dialog:has(.fgrid){max-width:1040px}.fgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 18px;align-items:start}.fgrid .db,dialog:has(.fgrid) .db{max-height:84vh}.fgrid .hero{margin-bottom:12px}.fgrid .facts{grid-template-columns:repeat(3,1fr);gap:8px}.fgrid .facts div{padding:7px 10px}.fgrid .facts b{font-size:14px}.fgrid .sc{margin-bottom:10px}}
 details.sc summary{cursor:pointer;font-size:15px;font-weight:600;list-style:none}details.sc summary::before{content:'▸ ';color:var(--mute)}details.sc[open] summary::before{content:'▾ '}details.sc[open] summary{margin-bottom:8px}
 .row[data-fiche],.row[data-hfiche]{cursor:pointer}
@@ -273,7 +254,7 @@ form textarea{min-height:62px;resize:vertical}
 .sboxd{margin-bottom:14px}.sboxd>summary{cursor:pointer;display:inline-block;list-style:none;padding:8px 16px;border:1px solid var(--line,#e3d9d3);border-radius:999px;background:#fff;font-weight:600;font-size:14px;color:var(--acc)}
 .sboxd>summary::-webkit-details-marker{display:none}.sboxd[open]>summary{margin-bottom:10px}.sboxd .sbox{max-width:600px;margin-bottom:0}
 </style>
-<style>.states .chip{min-height:32px}.states .chip.on{background:#76203d;color:white}@media(max-width:640px){.tools input[type=search]{font-size:16px;min-width:0;flex:1 1 100%}.states .chip{min-height:38px}}</style></head>
+</head>
 <body>
 <header>
   <h1>🍷 Ma cave</h1>
@@ -309,10 +290,7 @@ function applyOps(ops) {
     if (!op || !op.oid || done.has(op.oid) || !ENT.includes(op.k)) return;
     const L = data[op.k], i = L.findIndex(x => x.id === op.id);
     if (op.obj === null) { if (i >= 0) L.splice(i, 1); }
-    else { const o = Object.assign({}, op.obj);
-      if (photoDone(o) && (L[i]?.aCompleter || (i<0 && /ajouté par photo/i.test(o.note||o.notes||'')))) o.photoCompletedAt=Number(op.ts);
-      else if(L[i]?.photoCompletedAt && !o.aCompleter) o.photoCompletedAt=L[i].photoCompletedAt;
-      if (i >= 0) L[i] = o; else L.unshift(o); }
+    else { const o = Object.assign({}, op.obj); if (i >= 0) L[i] = o; else L.unshift(o); }
     done.add(op.oid); n++;
   });
   data.phoneApplied = [...done].slice(-2000);
@@ -345,13 +323,7 @@ const ARCH_EMB = [{"id":"h-viv-58","nom":"Médoc","domaine":"Château Potensac",
 let ARCH = ARCH_EMB.map(x => Object.assign({}, x, { _a: true })), archHandle = null, archMsg = '';
 const ser = () => JSON.stringify(data, (k, v) => k === 'historique' ? v.filter(x => !x._a) : v, 2);
 const archKey = h => String((h.domaine || '') + '|' + (h.nom || '') + '|' + (h.millesime || '')).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9|]/g, '');
-function applyArch(list) { if (list) ARCH = list.map(x => Object.assign({}, x, { _a: true })); const own = data.historique.filter(x => !x._a), seen = new Set(own.map(h => h.id).filter(Boolean));
-  // Deux dégustations du même vin peuvent avoir des dates et des identifiants distincts.
-  data.historique = own.concat(ARCH.filter(a => {
-    if (!a.id) return !own.some(h => archKey(h) === archKey(a) && h.date === a.date && hq(h) === hq(a));
-    if (seen.has(a.id)) return false;
-    seen.add(a.id); return true;
-  })); }
+function applyArch(list) { if (list) ARCH = list.map(x => Object.assign({}, x, { _a: true })); const own = data.historique.filter(x => !x._a), seen = new Set(own.map(archKey)); data.historique = own.concat(ARCH.filter(a => !seen.has(archKey(a)))); }
 const BUS_ITEMS = [];
 /* Fiches complètes des vins bus : fichiers bus-1.txt … bus-6.txt (PC : balises script ; téléphone : lecture OneDrive). Elles remplacent les entrées de base de l'archive. */
 function mergeShards(lists) { const m = new Map(ARCH_EMB.map(x => [archKey(x), Object.assign({}, x, { _a: true })])); lists.forEach(l => (l || []).forEach(x => m.set(archKey(x), Object.assign({}, x, { _a: true })))); ARCH = [...m.values()]; applyArch(); }
@@ -416,7 +388,7 @@ function setStatus(msg, err) { const s = $('#status'); s.textContent = msg || ''
 function toast(m) { const t = document.createElement('div'); t.className = 'toast'; t.textContent = m; document.body.appendChild(t); setTimeout(() => t.remove(), 2600); }
 
 function loadText(text, mod) {
-  data = normalize(JSON.parse(text)); applyConfirmedPair(data.historique);
+  data = normalize(JSON.parse(text));
   lastText = text; lastMod = mod || 0; dirty = false; loaded = true;
   if (ARCH.length) applyArch();
   render();
@@ -544,9 +516,7 @@ function garde(v) {
   return { k: 'now', label: 'À boire', cls: 'ok' };
 }
 const photoSrc = v => { const p = String(v.photo || ''); if (!p && /^https:\/\/images\.vivino\.com\/[\w\-\/.]+\.(jpe?g|png|webp)$/i.test(String(v.photoUrl || ''))) return v.photoUrl; if (ART && LIVE[p]) return LIVE[p]; return /^[\w\-.\u00C0-\u017F ]+(\/[\w\-.\u00C0-\u017F ]+)*\.(jpe?g|png|webp)$/i.test(p) && !p.includes('..') ? p.split('/').map(encodeURIComponent).join('/') : ''; };
-const thumb = v => ART && /^photos\/[\w.-]+\.(?:jpe?g|png|webp)$/i.test(v.photo) && !LIVE[v.photo]
-  ? `<img class="thumb" data-lazyphoto="${esc(v.photo)}" alt="" style="background:#eee9e5">`
-  : photoSrc(v) ? `<img class="thumb" loading="lazy" src="${esc(photoSrc(v))}" alt="" data-c="${esc(colorOf(v.categorie))}" data-p="${esc(v.photo || '')}" onerror="if(window.__pm)window.__pm(this.dataset.p);this.outerHTML='<div class=&quot;ph&quot; style=&quot;background:'+this.dataset.c+'&quot;>🍷</div>'">` : '';
+const thumb = v => photoSrc(v) ? `<img class="thumb" loading="lazy" src="${esc(photoSrc(v))}" alt="" data-c="${esc(colorOf(v.categorie))}" data-p="${esc(v.photo || '')}" onerror="if(window.__pm)window.__pm(this.dataset.p);this.outerHTML='<div class=&quot;ph&quot; style=&quot;background:'+this.dataset.c+'&quot;>🍷</div>'">` : '';
 const title = v => esc(v.nom) + (v.millesime ? ' ' + esc(v.millesime) : '');
 const sub = v => [v.domaine, v.appellation].filter(Boolean).map(esc).join(' · ');
 const FLAGS = { 'france': '🇫🇷', 'italie': '🇮🇹', 'espagne': '🇪🇸', 'portugal': '🇵🇹', 'allemagne': '🇩🇪', 'suisse': '🇨🇭', 'autriche': '🇦🇹', 'belgique': '🇧🇪', 'états-unis': '🇺🇸', 'etats-unis': '🇺🇸', 'usa': '🇺🇸', 'argentine': '🇦🇷', 'chili': '🇨🇱', 'australie': '🇦🇺', 'afrique du sud': '🇿🇦', 'nouvelle-zélande': '🇳🇿', 'grèce': '🇬🇷', 'hongrie': '🇭🇺', 'liban': '🇱🇧', 'géorgie': '🇬🇪' };
@@ -593,20 +563,20 @@ function renderTabs() {
 }
 function matches(v) {
   if (!q) return true;
-  const s = searchText([v.nom, v.domaine, v.pays, v.appellation, v.region, v.cepages, v.categorie, v.millesime, v.emplacement, (v.accords || []).join(' ')].join(' '));
-  return searchText(q).split(/\s+/).every(w => s.includes(w));
+  const s = [v.nom, v.domaine, v.appellation, v.region, v.cepages, v.categorie, v.millesime, v.emplacement, (v.accords || []).join(' ')].join(' ').toLowerCase();
+  return q.toLowerCase().split(/\s+/).every(w => s.includes(w));
 }
 function epuiseHtml(v) {
   const n = hsum(histosOf(v)), d = lastDrunk(v);
   return `<div class="epuise">Épuisé${d ? ' · dernière bouteille bue le ' + fmtDate(d) : ''}${n ? ' · ' + n + ' bue' + (n > 1 ? 's' : '') + ' au total' : ''}</div>
   <div class="acts"><button class="pri" data-rachat="${esc(v.id)}" title="Remettre des bouteilles en cave avec cette fiche">↻ Racheter</button><button data-v2envie="${esc(v.id)}" title="Mettre dans mes envies d'achat">♡ Envie</button></div>`;
 }
-function rowHtml(v,states) {
+function rowHtml(v) {
   const g = garde(v);
   return `<div class="row ${v.quantite === 0 ? 'empty' : ''}" style="--cc:${colorOf(v.categorie)}" data-fiche="${esc(v.id)}">${visuel(v)}
   <div><div class="dom">${esc(v.domaine || '')}</div><div class="t" data-fiche="${esc(v.id)}">${title(v)}</div>${origine(v)}
   <div class="pill"><i style="background:${colorOf(v.categorie)}"></i>${esc(v.categorie || '')}${pxShort(v) ? ' · <span class="px">' + pxShort(v) + '</span>' : ''}${rate(v)}</div>
-  <div class="tags">${v.emplacement ? `<span class="tag">📍 ${esc(v.emplacement)}</span>` : ''}${g.label ? `<span class="tag ${g.cls}">${g.label}</span>` : ''}${states?.badge?.(v)||''}${v.aVerifier && !v.aCompleter ? '<span class="tag warn">Fiche à vérifier</span>' : ''}${scoreBadge(v, v.quantite > 0)}</div>
+  <div class="tags">${v.emplacement ? `<span class="tag">📍 ${esc(v.emplacement)}</span>` : ''}${g.label ? `<span class="tag ${g.cls}">${g.label}</span>` : ''}${v.aVerifier ? '<span class="tag warn">Fiche à vérifier</span>' : ''}${scoreBadge(v, v.quantite > 0)}</div>
   ${v.quantite < 1 ? epuiseHtml(v) : `<div class="acts"><div class="qty"><button data-adj="${esc(v.id)}" data-d="-1" title="Retirer une bouteille (sans historique)">−</button><b>${v.quantite}</b><button data-adj="${esc(v.id)}" data-d="1" title="Ajouter une bouteille">+</button></div><button data-bu="${esc(v.id)}" class="pri">🍷 Bu</button></div>`}</div></div>`;
 }
 const hasV = x => x != null && x !== '' && !(Array.isArray(x) && !x.length);
@@ -640,7 +610,7 @@ const confHtml = v => {
   const stored = !!(v && v.confiance), A = stored ? null : confAuto(v || {}), k = stored ? (v.confiance === 'verifiee' ? 'verifiee' : capSpi(v, v.confiance)) : A.k, c = CF[k]; if (!c) return '';
   const ch = stored ? (v.confianceChamps && typeof v.confianceChamps === 'object' ? Object.entries(v.confianceChamps) : []) : A.est.map(e => [e, 'estimé']);
   const raison = stored ? v.confianceRaison : A.raison;
-  return `<div class="cfbox"><div class="cfh">${c[0]} ${c[1]}${k === 'verifiee' ? ' — vérifiée par toi ✓' : ''}${stored ? '' : ' <span style="font-weight:400;font-size:12px;color:#7b7075">· indice calculé</span>'}</div>${raison ? `<div class="cfr">${esc(raison)}</div>` : ''}${(() => { return ch.length ? `<details class="cfd"><summary>Détail par champ</summary>${ch.length ? `<div class="cfg">${ch.map(([kk, o]) => { const [cl, lb] = CF_ORIG(o); return `<span><b>${esc(kk)}</b><em class="${cl}" style="font-style:normal">${lb}</em></span>`; }).join('')}</div>` : ''}</details>` : ''; })()}</div>`;
+  return `<div class="cfbox"><div class="cfh">${c[0]} ${c[1]}${k === 'verifiee' ? ' — vérifiée par toi ✓' : ''}${stored ? '' : ' <span style="font-weight:400;font-size:12px;color:#7b7075">· indice calculé</span>'}</div>${raison ? `<div class="cfr">${esc(raison)}</div>` : ''}${(() => { const sc = ficheScore(v || {}, (v || {}).quantite != null), miss = sc.miss || []; return ch.length || miss.length ? `<details class="cfd"><summary>Détail par champ</summary>${ch.length ? `<div class="cfg">${ch.map(([kk, o]) => { const [cl, lb] = CF_ORIG(o); return `<span><b>${esc(kk)}</b><em class="${cl}" style="font-style:normal">${lb}</em></span>`; }).join('')}</div>` : ''}${miss.length ? `<div class="cfm">Manquant : ${miss.map(esc).join(', ')}</div>` : ''}</details>` : ''; })()}</div>`;
 };
 function scoreBadge(v, withGarde) {
   const s = ficheScore(v, withGarde);
@@ -688,22 +658,19 @@ function viewCave() {
   const base = data.vins.filter(v => stockF === 'tous' || (stockF === 'epuise' ? v.quantite < 1 : v.quantite > 0));
   const nb = a => stockF === 'epuise' ? pl(a.length, 'vin') : a.reduce((t, v) => t + Math.max(0, v.quantite), 0) + ' bt';
   const count = c => nb(base.filter(v => v.categorie === c));
-  const scope = base.filter(v => (!filterCat || v.categorie === filterCat) && (!confF || (confF === 'verif' ? v.aVerifier : confLvl(v) === 'faible')) && matches(v));
-  const states=statusFilters('vins',scope,cellarFilter);
-  let list=scope.filter(states.keep);
+  let list = base.filter(v => (!filterCat || v.categorie === filterCat) && (!confF || (confF === 'verif' ? v.aVerifier : confLvl(v) === 'faible')) && matches(v));
   const nVerif = base.filter(v => v.aVerifier).length, nFaible = base.filter(v => confLvl(v) === 'faible').length;
   const cmp = { ajout: (a, b) => addedTs(b) - addedTs(a), 'ajout-old': (a, b) => (addedTs(a) || 9e15) - (addedTs(b) || 9e15), nom: (a, b) => (a.nom || '').localeCompare(b.nom || '', 'fr'), millesime: (a, b) => (a.millesime || 0) - (b.millesime || 0), quantite: (a, b) => b.quantite - a.quantite, garde: (a, b) => (a.gardeA ?? 9999) - (b.gardeA ?? 9999), categorie: byStr('categorie'), region: byStr('region'), note: byNum('noteVivino', -1), fiche: (a, b) => ficheScore(a, a.quantite > 0).pct - ficheScore(b, b.quantite > 0).pct, domaine: (a, b) => (a.domaine || '').localeCompare(b.domaine || '', 'fr') }[sort];
   list.sort(cmp);
-  return `<div class="tools"><input type="search" id="q" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Rechercher (nom, domaine, région, cépage, plat…)" value="${esc(q)}">
+  return `<div class="tools"><input type="search" id="q" placeholder="Rechercher (nom, domaine, région, cépage, plat…)" value="${esc(q)}">
    <select id="sort"><option value="nom">Tri : nom</option><option value="domaine">Tri : domaine</option><option value="millesime">Tri : millésime</option><option value="ajout">Tri : ajouté récemment</option><option value="ajout-old">Tri : ajouté en premier</option><option value="quantite">Tri : quantité</option><option value="garde">Tri : fin de garde</option><option value="categorie">Tri : couleur</option><option value="region">Tri : région</option><option value="note">Tri : note Vivino</option><option value="fiche">Tri : fiche la moins complète</option></select>
    <span class="vsw"><button data-stock="stock" class="${stockF === 'stock' ? 'on' : ''}">En stock (${pl(nBt, 'bouteille')})</button><button data-stock="epuise" class="${stockF === 'epuise' ? 'on' : ''}">Épuisés (${pl(nEmp, 'vin')})</button><button data-stock="tous" class="${stockF === 'tous' ? 'on' : ''}">Tous</button></span>${vueBtn()}<button class="pri" data-add="vin">+ Ajouter un vin</button></div>
 
 
-   <div class="chips"><button class="chip ${!filterCat ? 'on' : ''}" data-cat="">Toutes (${nb(base)})</button>${all.map(c => `<button class="chip ${filterCat === c ? 'on' : ''}" data-cat="${esc(c)}"><i style="background:${colorOf(c)}"></i>${esc(c)} (${count(c)})</button>`).join('')}${nFaible || confF === 'faible' ? `<button class="chip cf ${confF === 'faible' ? 'on' : ''}" data-conf="faible" title="Fiches dont l'identification est incertaine">🔴 Confiance faible (${nFaible})</button>` : ''}</div>
-   ${states.html}
+   <div class="chips"><button class="chip ${!filterCat ? 'on' : ''}" data-cat="">Toutes (${nb(base)})</button>${all.map(c => `<button class="chip ${filterCat === c ? 'on' : ''}" data-cat="${esc(c)}"><i style="background:${colorOf(c)}"></i>${esc(c)} (${count(c)})</button>`).join('')}${nVerif || confF ? `<span style="flex:0 0 12px"></span><button class="chip cf ${confF === 'verif' ? 'on' : ''}" data-conf="verif" title="Fiches à contrôler">⚠ À vérifier (${nVerif})</button>` : ''}${nFaible || confF === 'faible' ? `<button class="chip cf ${confF === 'faible' ? 'on' : ''}" data-conf="faible" title="Fiches dont l'identification est incertaine">🔴 Confiance faible (${nFaible})</button>` : ''}</div>
    ${progHtml(data.vins.filter(v => v.quantite > 0), true, 'cave')}
    <div class="s" style="margin:0 0 10px;color:var(--mute)">${pl(list.length, 'vin')} affiché${list.length > 1 ? 's' : ''}${stockF === 'epuise' ? '' : ' · ' + pl(list.reduce((t, v) => t + Math.max(0, v.quantite), 0), 'bouteille')}</div>
-   ${list.length ? `<div class="${listCls()}">${list.map(v=>rowHtml(v,states)).join('')}</div>` : `<div class="empty-msg">${data.vins.length ? 'Aucun vin ne correspond.' : 'Ta cave est vide. Ajoute un vin ou envoie une photo d\'étiquette à Claude avec « cave +6 ».'}</div>`}`;
+   ${list.length ? `<div class="${listCls()}">${list.map(rowHtml).join('')}</div>` : `<div class="empty-msg">${data.vins.length ? 'Aucun vin ne correspond.' : 'Ta cave est vide. Ajoute un vin ou envoie une photo d\'étiquette à Claude avec « cave +6 ».'}</div>`}`;
 }
 /* ---------- carte viticole ---------- */
 const norm = x => String(x || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
@@ -1097,7 +1064,7 @@ const mineRe = name => { const k = norm(String(name).replace(/ \(.*\)/, '').repl
   };
   const cepAll = [...new Set((effSel && INFO[effSel] ? [INFO[effSel]] : Object.values(INFO)).flatMap(i => [...i.r, ...i.b]))].sort((a, b) => a.localeCompare(b, 'fr')); if (fCep && !cepAll.includes(fCep)) cepAll.push(fCep);
   const appAll = ZONES.filter(z => INFO[z[0]] && (!effSel || z[0] === effSel)).map(z => [z, INFO[z[0]].a.filter(x => APPXY[x])]).filter(g => g[1].length);
-  const explorer = `<div class="tools expl"><input type="search" id="q" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Région, cépage, appellation, château…" value="${esc(q)}">
+  const explorer = `<div class="tools expl"><input type="search" id="q" placeholder="Région, cépage, appellation, château…" value="${esc(q)}">
     <select id="fReg"><option value="">Toutes les régions</option>${ZONES.map(z => `<option value="${esc(z[0])}" ${carteSel === z[0] ? 'selected' : ''}>${esc(z[1])}</option>`).join('')}</select>
     <select id="fCep"><option value="">Tous les cépages</option>${cepAll.map(c => `<option ${fCep === c ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select>
     <select id="fApp"><option value="">Aller à une appellation…</option>${appAll.map(([z, L]) => `<optgroup label="${esc(z[1])}">${L.map(x => `<option value="${esc(z[0] + '|' + x)}" ${appSel === x ? 'selected' : ''}>${esc(x)}</option>`).join('')}</optgroup>`).join('')}</select>
@@ -1276,177 +1243,31 @@ function viewBoire0() {
   return `<div class="tools">${vueBtn()}</div><div class="chips">${G.map(([k, l, L]) => `<button class="chip ${bGrp === k ? 'on' : ''}" data-bgrp="${k}">${l} (${L.length} vin${L.length > 1 ? 's' : ''} · ${L.reduce((a, v) => a + v.quantite, 0)} bt)</button>`).join('')}</div>` +
     (cur ? `<div class="${listCls()}">${cur[2].map(rowHtml).join('')}</div>` : '<div class="empty-msg">Choisis un groupe ci-dessus.</div>');
 }
-// Les lignes sources restent indépendantes pour la synchro, les statistiques et l'édition.
-const journalText = s => norm(s).replace(/[’‘]/g,"'").replace(/[‐‑–—]/g,'-').replace(/\s+/g,' ').trim();
-const producerKey = v => journalText(v.domaine).replace(/^domaine\s+/, '');
-const familyKey = v => !v.aCompleter && producerKey(v) && journalText(v.nom) && journalText(v.nom)!=='vin a identifier (photo)'
-  ? JSON.stringify([producerKey(v),journalText(v.nom),journalText(v.categorie)]) : '';
-// Seule une paire explicitement confirmée peut compléter une année manquante.
-// Empreinte de la paire, pour ne pas exposer le journal dans la page publique.
-const confirmedPairs = new Set(['58825b6b2c64f2232e04aad8ef1d59eae7137967834e5eb9066a2417d6f2cf23']);
-const checkedPairs = new WeakMap();
-function possiblePairs(rows) {
-  const families = new Map(), possible = new Map();
-  for (const v of rows) {
-    const key = familyKey(v);
-    if (!key) continue;
-    if (!families.has(key)) families.set(key,[]);
-    families.get(key).push(v);
-  }
-  for (const group of families.values()) {
-    if (group.length<2 || !group.some(v=>!v.millesime)) continue;
-    for (const v of group) possible.set(v,group);
-  }
-  return possible;
-}
-async function applyConfirmedPair(rows) {
-  if (!globalThis.crypto?.subtle) return;
-  const pairs = possiblePairs(rows);
-  for (const [v,group] of pairs) {
-    if (v.millesime || v._a || !v.date) continue;
-    const signature = w => JSON.stringify([familyKey(v),v.date,w.date,String(w.millesime)]);
-    for (const w of group) {
-      if (!w.millesime || !w.date) continue;
-      const key = signature(w);
-      let seen = checkedPairs.get(v);
-      if (!seen) checkedPairs.set(v,seen=new Set());
-      if (seen.has(key)) continue;
-      seen.add(key);
-      const bytes = await crypto.subtle.digest('SHA-256',new TextEncoder().encode(key));
-      const hash = Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('');
-      if (!confirmedPairs.has(hash) || v.millesime || signature(w)!==key || familyKey(v)!==familyKey(w)
-          || !data.historique.includes(v) || !data.historique.includes(w)) continue;
-      v.millesime = Number(w.millesime);
-      v.confianceChamps = {...v.confianceChamps,millesime:'Confirmé par le propriétaire'};
-      if (/lot ne prouve pas le millésime/i.test(v.confianceRaison||'')) v.confianceRaison='Producteur, appellation, cépage et degré lisibles. Millésime confirmé par le propriétaire.';
-      render();
-    }
-  }
-}
-let journalFilter='', cellarFilter='';
-const photoDone = v => !v.aCompleter && !!v.photo && !!v.confianceChamps && (v.sources||[]).length>=3;
-function completionTimes(kind, rows) {
-  const times = new Map();
-  for (const id of data.phoneApplied||[]) {
-    const m=/^(vins|historique):(.+)@(\d{13})$/.exec(id);
-    if (m && m[1]===kind) times.set(m[2],Math.max(times.get(m[2])||0,+m[3]));
-  }
-  const now=Date.now();
-  return new Set(rows.filter(v=>{
-    const stamp=v.photoCompletedAt || (photoDone(v) && /ajouté par photo/i.test(v.note||v.notes||'') ? times.get(v.id) : 0);
-    return !v.aCompleter && stamp>now-604800000 && stamp<=now;
-  }));
-}
-function statusFilters(kind,rows,active) {
-  const hist=kind==='historique', recent=completionTimes(kind,rows), pairs=possiblePairs(data[kind]);
-  const tests={
-    pending:v=>!!v.aCompleter,
-    verify:v=>!!v.aVerifier && !v.aCompleter,
-    recent:v=>recent.has(v),
-    pair:v=>pairs.has(v)
-  };
-  const labels={pending:'À compléter',verify:'À vérifier',recent:'Complétées · 7 j',pair:'Doublons possibles'};
-  const groups=hist?journalGroups(rows):rows.map(v=>[v]);
-  const chosen=new Set();
-  const buttons=Object.keys(tests).map(k=>{
-    let n=0;
-    for(const group of groups) if(group.some(tests[k])){
-      n++; if(active===k) group.forEach(v=>chosen.add(v));
-    }
-    if(k==='pair' && !n && active!==k)return '';
-    return `<button class="chip ${active===k?'on':''}" aria-pressed="${active===k}" data-statefilter="${k}">${labels[k]} (${n})</button>`;
-  }).join('');
-  return {html:`<div class="chips states" aria-label="Suivi des fiches">${buttons}${active?'<button class="chip" data-statefilter="">✕ Effacer</button>':''}</div>`,
-    keep:v=>!active||chosen.has(v), badge:v=>v.aCompleter?'<span class="tag warn">À compléter</span>':pairs.has(v)?'<span class="tag warn">Doublon possible · millésime à vérifier</span>':''};
-}
-const searchText = s=>norm(s).replace(/œ/g,'oe').replace(/[^a-z0-9]+/g,' ').trim();
-function replaceView(markup,fid) {
-  const root=$('#view'), field=fid && document.getElementById(fid);
-  if (!field || !root.contains(field)) {root.innerHTML=markup;return;}
-  const t=document.createElement('template'); t.innerHTML=markup;
-  const next=t.content.querySelector('#'+fid);
-  if (!next || next.placeholder!==field.placeholder) {root.replaceChildren(t.content);return;}
-  // Conserver le champ et ses parents dans le DOM pendant la saisie mobile.
-  function patch(parent,fresh) {
-    const oldChild=[...parent.children].find(x=>x.contains(field));
-    const newChild=[...fresh.children].find(x=>x.contains(next));
-    if(!oldChild||!newChild||oldChild.tagName!==newChild.tagName){parent.replaceChildren(...fresh.childNodes);return;}
-    while(parent.firstChild!==oldChild) parent.firstChild.remove();
-    while(parent.lastChild!==oldChild) parent.lastChild.remove();
-    const before=[],after=[];
-    while(fresh.firstChild!==newChild) before.push(fresh.removeChild(fresh.firstChild));
-    while(fresh.lastChild!==newChild) after.unshift(fresh.removeChild(fresh.lastChild));
-    oldChild.before(...before);oldChild.after(...after);
-    if(oldChild!==field) patch(oldChild,newChild);
-    else if(field.value!==next.value) field.value=next.value;
-  }
-  patch(root,t.content);
-}
-
-function journalKey(h) {
-  const d = producerKey(h), n = journalText(h.nom), y = String(h.millesime ?? '').trim();
-  if (h.aCompleter || !d || !n || n === 'vin a identifier (photo)' || !/^\d{4}$/.test(y)) return null;
-  return JSON.stringify([d,n,y,journalText(h.categorie)]);
-}
-function journalNote(h, field='note') {
-  const raw = h[field] || '';
-  if (h.aCompleter || !h.nom || journalText(h.nom) === 'vin a identifier (photo)') return raw;
-  return String(raw).replace(/(?:ajouté par photo le \d{4}-\d{2}-\d{2}(?:\s*\(déjà bu\))?\s*:\s*)?fiche à compléter automatiquement(?:\s*\(lire l['’]étiquette, chercher les données\))?\.?/gi,'').trim();
-}
-function journalGroups(list) {
-  const groups = new Map();
-  for (const h of list) {
-    const key = journalKey(h) ?? h;
-    if (!groups.has(key)) groups.set(key,[]);
-    groups.get(key).push(h);
-  }
-  return [...groups.values()];
-}
-const recentFirst = (a,b) => String(b.date||'').localeCompare(String(a.date||''));
-function journalDates(h) {
-  const key = journalKey(h);
-  const items = key ? data.historique.filter(x=>journalKey(x)===key).sort(recentFirst) : [h];
-  const count = hsum(items);
-  if (count < 2) return '';
-  return `<section class="jlog"><h3>Historique des consommations <span class="qtyb">× ${count}</span></h3>
-    <div class="jdates">${items.map(x=>`<button type="button" data-hfiche="${esc(x.id)}" aria-pressed="${x===h}">
-      <span><b>${esc(fmtDate(x.date)||'Sans date')}</b>${x.lieu?' · '+esc(x.lieu):''}
-      ${journalNote(x)?'<small>'+esc(journalNote(x))+'</small>':''}</span>
-      <strong>× ${hq(x)}</strong></button>`).join('')}</div>
-    ${items.length>1?'<small>Choisis une consommation pour consulter sa fiche. Les actions concernent uniquement la ligne sélectionnée.</small>':''}</section>`;
-}
-
 function viewHisto() {
   const base = data.historique;
   const regs = [...new Set(base.map(h => h.region).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'fr'));
   const count = c => hsum(base.filter(h => h.categorie === c));
   const CMP = { 'date-desc': (a, b) => (b.date || '').localeCompare(a.date || ''), 'date-asc': (a, b) => (a.date || '').localeCompare(b.date || ''), nom: byStr('nom'), domaine: byStr('domaine'), categorie: byStr('categorie'), region: byStr('region'), note: byNum('noteVivino', -1), 'millesime-asc': byNum('millesime', 1), 'millesime-desc': byNum('millesime', -1), fiche: (a, b) => ficheScore(a, false).pct - ficheScore(b, false).pct };
-  const scope = base.filter(h => (!hCat || h.categorie === hCat) && (!hReg || h.region === hReg) && matches(h));
-  const states=statusFilters('historique',scope,journalFilter);
-  const L=scope.filter(states.keep).sort(CMP[hSort] || CMP['date-desc']);
+  const L = base.filter(h => (!hCat || h.categorie === hCat) && (!hReg || h.region === hReg) && matches(h)).sort(CMP[hSort] || CMP['date-desc']);
   const groupOf = h => hSort.startsWith('date') ? (/^\d{4}-\d{2}/.test(h.date || '') ? new Date(h.date.slice(0, 7) + '-01T12:00:00').toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' }) : 'Sans date')
     : hSort === 'categorie' ? (h.categorie || 'Sans catégorie') : hSort === 'region' ? (h.region || 'Sans région') : hSort === 'domaine' ? (h.domaine || 'Sans domaine') : hSort.startsWith('millesime') ? (h.millesime ? String(h.millesime) : 'Sans millésime') : null;
   const opt = (v, l) => `<option value="${v}" ${hSort === v ? 'selected' : ''}>${l}</option>`;
-  let html = progHtml(base, false, 'histo') + `<div class="tools"><input type="search" id="q" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Rechercher dans l'historique" value="${esc(q)}">
+  let html = progHtml(base, false, 'histo') + `<div class="tools"><input type="search" id="q" placeholder="Rechercher dans l'historique" value="${esc(q)}">
    <select id="hSort">${opt('date-desc', 'Tri : date (récent d\'abord)')}${opt('date-asc', 'Tri : date (ancien d\'abord)')}${opt('nom', 'Tri : nom')}${opt('domaine', 'Tri : domaine')}${opt('categorie', 'Tri : couleur')}${opt('region', 'Tri : région')}${opt('note', 'Tri : note Vivino')}${opt('millesime-desc', 'Tri : millésime (récent)')}${opt('millesime-asc', 'Tri : millésime (ancien)')}${opt('fiche', 'Tri : fiche la moins complète')}</select>
    <select id="hReg"><option value="">Toutes les régions</option>${regs.map(r => `<option value="${esc(r)}" ${hReg === r ? 'selected' : ''}>${esc(r)}</option>`).join('')}</select>
    ${vueBtn()}<button class="pri" data-add="histo">+ Vin bu (hors cave)</button>${canWrite && !ARCH.length ? `<button data-act="arch" title="Charge vivino-archive.json (historique des scans Vivino)">📥 ${archMsg === 'reconnect' ? 'Reconnecter l\'archive Vivino' : 'Archive Vivino'}</button>` : ''}</div>
    <div class="chips"><button class="chip ${!hCat ? 'on' : ''}" data-hcat="">Toutes (${hsum(base)})</button>${cats().filter(c => count(c) > 0 || c === hCat).map(c => `<button class="chip ${hCat === c ? 'on' : ''}" data-hcat="${esc(c)}"><i style="background:${colorOf(c)}"></i>${esc(c)} (${count(c)})</button>`).join('')}</div>`;
-  html+=states.html;
   if (!L.length) return html + '<div class="empty-msg">' + (base.length ? 'Aucun résultat avec ces filtres.' : 'Aucune bouteille bue enregistrée.') + '</div>';
   let last = null, rows = '';
-  const groups = journalGroups(L);
-  groups.forEach(items => {
-    const latest = [...items].sort(recentFirst);
-    const h = hSort.startsWith('date') ? items[0] : latest[0], count = hsum(items), imageRow = latest.find(x=>photoSrc(x)) || h;
-    const g = groupOf(h), summary = items.length>1 ? wineView(h,items).view : h;
+  L.forEach(h => {
+    const g = groupOf(h);
     if (g !== null && g !== last) { rows += `<div class="sec">${esc(g)}</div>`; last = g; }
-    rows += `<div class="row" data-hfiche="${esc(h.id)}">${visuel(imageRow)}<div><div class="dom">${esc(h.domaine || '')}</div><div class="t" data-hfiche="${esc(h.id)}">${title(h)}<span class="qtyb" title="Bouteilles bues">× ${count}</span></div>${origine(h)}
-      <div class="pill"><i style="background:${colorOf(h.categorie)}"></i>${esc(h.categorie || '')}${pxShort(h) ? ' · <span class="px">' + pxShort(h) + '</span>' : ''}${rate(h)}</div>${items.length>1 ? `<button type="button" class="jopen" data-hfiche="${esc(h.id)}">${items.length} consommations · Voir les dates ›</button><div class="s">${hSort==='date-asc'?'Première':'Dernière'} le ${esc(fmtDate(h.date)||'—')}</div>` : `<div class="s">🗓 ${esc(fmtDate(h.date)||'Sans date')}</div>${h.lieu ? `<div class="s">📍 ${esc(h.lieu)}</div>` : ''}${journalNote(h) ? `<div class="s" style="color:var(--ink)">« ${esc(journalNote(h))} »</div>` : ''}`}
-      <div class="tags">${h.vinId ? '' : '<span class="tag">Hors cave</span>'}${states.badge(h)}${items.some(v=>v.aVerifier&&!v.aCompleter) ? '<span class="tag warn">Fiche à vérifier</span>' : ''}${confBadge(h)}${scoreBadge(summary, !!summary.millesime)}</div>
+    rows += `<div class="row" data-hfiche="${esc(h.id)}">${visuel(h)}<div><div class="dom">${esc(h.domaine || '')}</div><div class="t" data-hfiche="${esc(h.id)}">${title(h)}${hq(h) > 1 ? '<span class="qtyb">× ' + hq(h) + '</span>' : ''}</div>${origine(h)}
+      <div class="pill"><i style="background:${colorOf(h.categorie)}"></i>${esc(h.categorie || '')}${pxShort(h) ? ' · <span class="px">' + pxShort(h) + '</span>' : ''}${rate(h)}</div><div class="s">🗓 ${fmtDate(h.date)}</div>${h.lieu ? `<div class="s">📍 ${esc(h.lieu)}</div>` : ''}${h.note ? `<div class="s" style="color:var(--ink)">« ${esc(h.note)} »</div>` : ''}
+      <div class="tags">${h.vinId ? '' : '<span class="tag">Hors cave</span>'}${h.aVerifier ? '<span class="tag warn">Fiche à vérifier</span>' : ''}${confBadge(h)}${scoreBadge(h, false)}</div>
       <div class="acts"><button data-h2envie="${esc(h.id)}" title="Ajouter ce vin à mes envies">♡ Envie</button><button class="pri" data-h2qty="${esc(h.id)}" title="Ajouter des bouteilles à ma cave">+ Cave</button></div></div></div>`;
   });
-  return html + `<div class="s" style="margin:0 0 8px;color:var(--mute)">${hsum(L)} sur ${hsum(base)} bouteille(s) bue(s) · ${groups.length} fiche${groups.length>1?'s':''}</div><div class="${listCls()}">${rows}</div>`;
+  return html + `<div class="s" style="margin:0 0 8px;color:var(--mute)">${hsum(L)} sur ${hsum(base)} bouteille(s) bue(s)</div><div class="${listCls()}">${rows}</div>`;
 }
 function viewEnvies() {
   return `<div class="tools"><button data-tab="${envBack}" style="border-radius:999px">← Retour</button>${vueBtn(true)}<button class="pri" data-add="envie">+ Ajouter une envie</button></div>` +
@@ -1467,11 +1288,11 @@ function render() {
     $('#view').innerHTML = handle ? `<div class="welcome"><h2>Reconnexion</h2><p>Autorise l'accès au fichier pour reprendre.</p><button class="pri" data-act="reconnect">Reconnecter ${esc(handle.name || 'cave.json')}</button></div>` : viewWelcome();
     return;
   }
-  replaceView({ cave: viewCave, boire: viewBoire, carte: viewCarte, stats: viewStats, profils: viewPanorama, actus: viewActus, histo: viewHisto, envies: viewEnvies }[tab](),fid); watchPhotos();
+  $('#view').innerHTML = { cave: viewCave, boire: viewBoire, carte: viewCarte, stats: viewStats, profils: viewPanorama, actus: viewActus, histo: viewHisto, envies: viewEnvies }[tab]();
   $('#view').classList.toggle('wide', vue !== 'liste' || tab === 'carte' || tab === 'stats' || (tab === 'profils' && panSub === 'millesimes'));
   const s = $('#sort'); if (s) s.value = sort;
   if (tab === 'carte') { const sv = $('#view svg.fmap'); if (sv) { const w = sv.getBoundingClientRect().width; if (w > 120 && Math.abs(w - (mapPx || 650)) / (mapPx || 650) > 0.06 && !render._m) { mapPx = w; render._m = 1; try { render(); } finally { render._m = 0; } return; } } }
-  if (keepFocus) { const i = $('#' + fid); if (i && i!==document.activeElement) { i.focus({preventScroll:true}); i.setSelectionRange(pos,pos); } }
+  if (keepFocus) { const i = $('#' + fid); if (i) { i.focus(); i.setSelectionRange(pos, pos); } }
 }
 
 /* ---------- fiches et formulaires ---------- */
@@ -1490,7 +1311,7 @@ function incList(kind, fld) {
    <select onchange="incList('${kind}', this.value)" style="margin-bottom:10px;max-width:100%">${opts}</select>
    <div>${shown.map(({ v, s }) => `<div ${attr}="${esc(v.id)}" style="padding:8px 4px;border-top:1px solid #0001;cursor:pointer"><div><b>${esc(v.domaine || '')}</b> ${esc(v.nom || '')}${v.millesime ? ' ' + v.millesime : ''} <span style="color:${s.col}">● ${s.lvl}</span></div><div style="font-size:12px;color:var(--mute)">${s.miss.length ? 'Manque : ' + s.miss.map(esc).join(', ') : ''}${s.miss.length && s.estim.length ? ' · ' : ''}${s.estim.length ? 'Estimé : ' + s.estim.map(esc).join(', ') : ''}</div></div>`).join('') || '<div class="empty-msg">Aucune fiche à compléter 🎉</div>'}</div></div>`);
 }
-function openDlg(html) { dlg.classList.remove('big'); dlg.innerHTML = html; if (!dlg.open) dlg.showModal(); watchPhotos(); }
+function openDlg(html) { dlg.classList.remove('big'); dlg.innerHTML = html; if (!dlg.open) dlg.showModal(); }
 function closeDlg() { if (dlg.open) dlg.close(); }
 function kv(pairs) { const r = pairs.filter(([, v]) => v !== null && v !== undefined && v !== '').map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join(''); return r ? `<dl class="kv">${r}</dl>` : ''; }
 const accIcon = a => { a = a.toLowerCase(); const M = [[/poisson|saumon|thon|bar |sole|crevette|fruits de mer|huître|homard/, '🐟'], [/fromage|comté|abondance|chèvre|brie|roquefort|morbier|reblochon/, '🧀'], [/boeuf|bœuf|veau|agneau|viande|filet|côte|steak|canard|gibier|porc|volaille|poulet|burger/, '🥩'], [/dessert|tarte|chocolat|gâteau|fruit|rhubarbe|noix/, '🍰'], [/melon|jambon|charcut|apéritif|allumette|tapas/, '🥂'], [/légume|salade|champignon|racine/, '🥗'], [/pâtes|risotto|riz/, '🍝']]; for (const [r, i] of M) if (r.test(a)) return i; return '🍽'; };
@@ -1553,79 +1374,23 @@ function vintFiche(v) {
   if (c === 'BxR') { const p = bxSide(v); h += vintScale(p ? 'Rive droite (Pomerol, Saint-Émilion…)' : 'Rive gauche (Médoc, Graves…)', k => (VINT_BX[k] || [])[p], y, 10, 2); }
   return `<div class="sc"><h4>Millésime ${y} <small style="font-weight:400;color:var(--mute)">dans sa région</small></h4>${h}<div class="s" style="margin-top:2px;font-size:12px">Moyenne régionale · case cerclée = ce millésime</div></div>`;
 }
-// Vue de consultation uniquement. Les données saisies et les actions restent liées à leur date.
-function wineView(row, siblings) {
-  const view = {...row}, borrowed = [], unclear = [];
-  const key = journalKey(row);
-  if (!key || isSpi(row)) return {view,borrowed,unclear};
-  const compatible = (siblings || data.historique).filter(x=>x!==row && journalKey(x)===key &&
-    ['categorie','appellation','pays'].every(k=>!x[k] || !row[k] || journalText(x[k])===journalText(row[k])));
-  if (!compatible.length) return {view,borrowed,unclear};
-  const definitions = [
-    ['Cépages','cepages'],['Alcool','alcool'],['Service','service'],['Garde','gardeDe','gardeA'],
-    ['Région','region'],['Appellation','appellation'],['Pays','pays'],['Description','description'],
-    ['Accords','accords'],['Estimation du prix','prixMin','prixMax'],['Note Vivino','noteVivino','avisVivino']
-  ];
-  const estimates = new Set(row.estimes||[]);
-  const sources = new Set(row.sources||[]);
-  for (const [label,...keys] of definitions) {
-    if (keys.some(k=>hasV(row[k]))) continue;
-    const estimated = x => (keys[0]==='gardeDe' && x.gardeEstimee) || (x.estimes||[]).some(e=>
-      [...keys,label,keys[0]==='prixMin'?'prix':keys[0]].some(k=>journalText(e)===journalText(k)));
-    const rank = x => (estimated(x)?0:20) + (x.confiance==='verifiee'?10:0) +
-      ({haute:6,moyenne:3,faible:0}[confLvl(x)]||0) + (x.confianceChamps?.[keys[0]]?1:0);
-    const candidates = compatible.filter(x=>!x.aVerifier && x.confiance!=='faible' &&
-      (keys[0]==='prixMin' ? keys.some(k=>hasV(x[k])) : hasV(x[keys[0]])))
-      .sort((a,b)=>rank(b)-rank(a)||recentFirst(a,b));
-    const pick = candidates[0];
-    if (!pick) continue;
-    if (candidates.some(x=>rank(x)===rank(pick) && keys.some(k=>hasV(x[k]) && hasV(pick[k]) &&
-        journalText(String(x[k]))!==journalText(String(pick[k]))))) { unclear.push(label); continue; }
-    for (const k of keys) if (hasV(pick[k])) view[k]=pick[k];
-    if (keys[0]==='gardeDe') view.gardeEstimee=!!estimated(pick);
-    if (estimated(pick)) estimates.add(keys[0]==='prixMin'?'prix':keys[0]);
-    for (const url of pick.sources||[]) sources.add(url);
-    borrowed.push([label,fmtDate(pick.date)||'Sans date',!!estimated(pick)]);
-  }
-  view.estimes=[...estimates];view.sources=[...sources];
-  return {view,borrowed,unclear};
-}
-function wineCoverage(v, info) {
-  const sc=ficheScore(v,!!v.millesime);
-  const filled=sc.ok.length+sc.estim.length, total=filled+sc.miss.length;
-  const estimated=[...new Set([...sc.estim,...info.borrowed.filter(x=>x[2]).map(x=>x[0])])];
-  return `<section class="sc coverage"><h4>Fiche du vin <span>${filled} / ${total} champs renseignés</span></h4>
-    <progress max="${total}" value="${filled}" aria-label="Champs renseignés"></progress>
-    ${sc.miss.length?`<p>À compléter · ${esc(sc.miss.join(', '))}</p>`:''}
-    ${estimated.length?`<p>Estimations · ${esc(estimated.join(', '))}</p>`:''}
-    ${info.unclear.length?`<p>Valeurs divergentes · ${esc(info.unclear.join(', '))}</p>`:''}
-    ${info.borrowed.length?`<details><summary>Autres consommations · ${esc(info.borrowed.map(x=>x[0]).join(', '))}</summary>
-    <p>Ces informations complètent uniquement l’affichage.</p>
-    ${info.borrowed.map(([name,date,est])=>`<div>${esc(name)} · ${esc(date)}${est?' (estimation)':''}</div>`).join('')}</details>`:''}</section>`;
-}
-
 function ficheBody(v, isCave) {
-  const dates = isCave ? '' : journalDates(v);
-  const original = v;
-  const info = isCave ? {view:v,borrowed:[],unclear:[]} : wineView(v);
-  v = info.view;
-  v = {...v, note: journalNote(v), notes: journalNote(v,'notes')};
   const g = isCave ? garde(v) : { label: '' };
   const links = (v.sources || []).map(u => /^https?:\/\//.test(u) ? `<div><a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(u.replace(/^https?:\/\/(www\.)?/, '').slice(0, 70))}</a></div>` : '').join('');
   const gtxt = (v.gardeDe || v.gardeA) ? esc((v.gardeDe || '?') + ' → ' + (v.gardeA || '?')) + (v.gardeEstimee ? ' <small style="font-weight:400;color:var(--mute)">(estimée)</small>' : '') : '';
   const est = (k, h) => h && (v.estimes || []).includes(k) ? h + ' <small style="font-weight:400;color:var(--mute)">(estimé)</small>' : h;
   const clsN = classFor(v), xF = [fact('Verre', `<span data-goverre="1" style="cursor:pointer;border-bottom:1px dotted currentColor" title="Voir le guide des verres">🥂 ${esc(verreFor(v))}</span>`), fact('Classement', clsN ? `<span data-goclass="1" style="cursor:pointer;border-bottom:1px dotted currentColor" title="Voir la hiérarchie des classements">🏅 ${esc(clsN)}</span>` : '')].join('');
   const factsSpi = [fact('Type', esc(v.typeSpi)), fact('Âge', v.age != null && v.age !== '' ? esc(v.age) + ' ans' : ''), fact('Degré', v.alcool != null ? esc(v.alcool) + ' %' : '', true), fact('Volume', esc(v.volume)), fact('N° de bouteille', esc(v.numero)), fact('Origine', mapLink(v, esc([v.region, v.pays].filter(Boolean).join(', ')))), ...(isCave ? [fact('Emplacement', esc(v.emplacement))] : [fact('Lieu', esc(v.lieu))]), fact(isCave ? 'Prix payé' : 'Prix indicatif', v.prix != null ? eur(v.prix) : '', true), fact('Estimation', pxRange(v), true)].join('') + xF;
-  const facts = isSpi(v) ? factsSpi : [fact('Cépages', est('cepages', cepLinks(v.cepages)), true), fact('Alcool', est('alcool', v.alcool != null ? esc(v.alcool) + ' %' : ''), true), fact('Service', est('service', esc(v.service)), true), fact('Région', mapLink(v, esc([v.region, v.pays].filter(Boolean).join(', ')))),
+  const facts = isSpi(v) ? factsSpi : [fact('Cépages', est('cepages', cepLinks(v.cepages))), fact('Alcool', est('alcool', v.alcool != null ? esc(v.alcool) + ' %' : ''), true), fact('Service', est('service', esc(v.service)), true), fact('Région', mapLink(v, esc([v.region, v.pays].filter(Boolean).join(', ')))),
     fact('Garde', (gtxt ? gtxt + ' ' : '') + (g.label ? `<span class="tag ${g.cls}">${g.label}</span>` : ''), true), ...(isCave ? [fact('Emplacement', esc(v.emplacement))] : [fact('Lieu', esc(v.lieu))]),
     fact(isCave ? 'Prix payé' : 'Prix indicatif', v.prix != null ? eur(v.prix) : '', true), fact('Estimation', pxRange(v), true)].join('') + xF;
   const det = (t, body) => `<details class="sc"><summary>${t}</summary>${body}</details>`;
   const left = `<div class="hero">${canWrite ? `<div class="hphoto" data-photoid="${esc(v.id)}" title="Cliquer pour changer la photo" style="cursor:pointer;position:relative">${visuel(v)}<span style="position:absolute;right:6px;bottom:6px;background:#000a;color:#fff;border-radius:8px;padding:2px 6px;font-size:13px">📷</span></div>` : visuel(v)}<div><div class="dom">${esc(v.domaine || '')}</div><h2>${title(v)}</h2>${origine(v, true)}${photoSrc(v) ? `<div style="margin:6px 0"><button type="button" data-copyphoto="${esc(v.id)}" title="Copier la photo pour la retravailler">📋 Copier la photo</button> <button type="button" data-savephoto="${esc(v.id)}" title="Choisir le dossier et le nom du fichier">💾 Enregistrer sous…</button></div>` : ''}
-    <div class="pill"><i style="background:${colorOf(v.categorie)}"></i>${esc(v.categorie || '')}${isCave ? ' · <b>' + v.quantite + '</b> en cave' : ' · 🗓 ' + esc(fmtDate(v.date))}${rate(v)}</div>
-    </div></div>` + dates +
-    (v.aVerifier ? `<div class="warnbox"><b>Fiche à vérifier.</b> ${esc(v.notes || '')}</div>` : '') + confHtml(original) +
+    <div class="pill"><i style="background:${colorOf(v.categorie)}"></i>${esc(v.categorie || '')}${isCave ? ' · <b>' + v.quantite + '</b> en cave' : ' · 🗓 ' + fmtDate(v.date)}${rate(v)}</div>
+    </div></div>` +
+    (v.aVerifier ? `<div class="warnbox"><b>Fiche à vérifier.</b> ${esc(v.notes || '')}</div>` : '') + confHtml(v) +
     (facts ? `<div class="sc"><h4>Caractéristiques</h4><div class="facts">${facts}</div></div>` : '');
-  const right = wineCoverage(v,info) + (v.accords && v.accords.length ? `<div class="sc"><h4>Accords mets-vins</h4><div class="acc">${v.accords.map(a => `<span>${accIcon(a)} ${esc(a)}</span>`).join('')}</div></div>` : '') +
+  const right = (v.accords && v.accords.length ? `<div class="sc"><h4>Accords mets-vins</h4><div class="acc">${v.accords.map(a => `<span>${accIcon(a)} ${esc(a)}</span>`).join('')}</div></div>` : '') +
     (v.description ? `<div class="sc"><h4>À propos de ce vin</h4><p>${esc(v.description)}</p></div>` : '') +
     (v.degustation ? `<div class="sc"><h4>Dégustation</h4><p>${esc(v.degustation)}</p></div>` : '') + vintFiche(v) +
     (!isCave && v.note ? `<div class="sc"><h4>Ma note</h4><p>${esc(v.note)}</p></div>` : '') +
@@ -1641,16 +1406,12 @@ function openFiche(id) {
 }
 function openHFiche(id) {
   const h = data.historique.find(x => x.id === id); if (!h) return;
-  const y = dlg.open ? dlg.querySelector('.jdates')?.scrollTop || 0 : 0;
   openDlg(`<div class="dh plain"><button class="xbtn" data-close>✕</button></div><div class="db">${ficheBody(h, false)}</div>
   <div class="df">${h._a ? '' : `<button class="danger" data-hdel="${esc(h.id)}">Supprimer</button><button data-hedit="${esc(h.id)}">Modifier</button>`}${h.aVerifier ? `<button data-hverif="${esc(h.id)}" title="Retirer le drapeau « Fiche à vérifier »">✓ Marquer vérifié</button>` : ''}<button data-h2envie="${esc(h.id)}">♡ Envie</button><button class="pri" data-h2cave="${esc(h.id)}">→ En cave</button></div>`);
-  const log = dlg.querySelector('.jdates');
-  if (log) { log.scrollTop = y; log.querySelector('[aria-pressed=true]')?.scrollIntoView({block:'nearest'}); }
 }
 const F = (name, label, val, opt = {}) => `<label class="${opt.full ? 'full' : ''}">${label}${opt.area ? `<textarea name="${name}">${esc(val)}</textarea>` : `<input name="${name}" value="${esc(val)}" ${opt.type ? 'type="' + opt.type + '"' : ''} ${opt.step ? 'step="' + opt.step + '"' : ''} ${opt.req ? 'required' : ''} ${opt.list ? 'list="' + opt.list + '"' : ''}>`}</label>`;
 function openForm(kind, v, isNew) {
   v = v || {};
-  v = {...v, note: journalNote(v), notes: journalNote(v,'notes')};
   const isCave = kind === 'vin';
   const extra = isCave ? F('quantite', 'Quantité', v.quantite ?? 1, { type: 'number' }) + F('emplacement', 'Emplacement', v.emplacement) + F('prix', 'Prix payé (€)', v.prix, { step: 'any' }) + F('prixMin', 'Estimation min (€)', v.prixMin, { step: 'any' }) + F('prixMax', 'Estimation max (€)', v.prixMax, { step: 'any' }) + F('gardeDe', 'Garde : de (année)', v.gardeDe, { type: 'number' }) + F('gardeA', 'Garde : à (année)', v.gardeA, { type: 'number' })
     : F('date', 'Date', v.date || today(), { type: 'date' }) + F('quantite', 'Nombre de bouteilles bues', v.quantite ?? 1, { type: 'number' }) + F('lieu', 'Lieu', v.lieu) + F('prix', 'Prix indicatif (€)', v.prix, { step: 'any' }) + F('prixMin', 'Estimation min (€)', v.prixMin, { step: 'any' }) + F('prixMax', 'Estimation max (€)', v.prixMax, { step: 'any' }) + F('note', 'Ma note', v.note, { full: true, area: true });
@@ -1716,7 +1477,7 @@ document.addEventListener('click', e => {
   else if (d.goverre) { closeDlg(); tab = 'profils'; panSub = 'verres'; render(); }
   else if (d.incomp) { incList(d.incomp, ''); }
   else if (d.psub) { panSub = d.psub; render(); }
-  else if (d.tab) { if (d.tab === 'envies') envBack = (tab === 'envies' ? envBack : tab); tab = d.tab; q = ''; journalFilter=cellarFilter=''; render(); }
+  else if (d.tab) { if (d.tab === 'envies') envBack = (tab === 'envies' ? envBack : tab); tab = d.tab; q = ''; render(); }
   else if (d.stock !== undefined) { stockF = d.stock; render(); }
   else if (d.vopen !== undefined) { vintOpen = d.vopen; vintSel = ''; render(); }
   else if (d.vcell) { vintSel = vintSel === d.vcell ? '' : d.vcell; render(); }
@@ -1741,12 +1502,6 @@ document.addEventListener('click', e => {
   else if (d.bgrp !== undefined) { bGrp = bGrp === d.bgrp ? '-' : d.bgrp; render(); }
   else if (d.cat !== undefined) { filterCat = d.cat; render(); }
   else if (d.conf !== undefined) { confF = confF === d.conf ? '' : d.conf; render(); }
-  else if(d.statefilter!==undefined){
-    const k=d.statefilter;
-    if(tab==='histo') journalFilter=journalFilter===k?'':k;
-    else cellarFilter=cellarFilter===k?'':k;
-    render();
-  }
   else if (d.hcat !== undefined) { hCat = d.hcat; render(); }
   else if (d.adj) adjust(d.adj, Number(d.d));
   else if (d.fiche) openFiche(d.fiche);
@@ -1780,8 +1535,7 @@ document.addEventListener('click', e => {
   else if (t.id === 'bPerm') { handle.requestPermission({ mode: 'readwrite' }).then(p => { if (p === 'granted') save(); else toast('Autorisation refusée'); }).catch(err => setStatus(err.message, true)); }
   else if (t.id === 'bRetry') save();
 });
-document.addEventListener('compositionend',e=>{if(e.target.id==='q'){q=e.target.value;render();}});
-document.addEventListener('input', e => { if(e.isComposing)return; if (e.target.id === 'q') { q = e.target.value; render(); } else if (e.target.id === 'platq') { platQ = e.target.value; render(); } });
+document.addEventListener('input', e => { if (e.target.id === 'q') { q = e.target.value; render(); } else if (e.target.id === 'platq') { platQ = e.target.value; render(); } });
 function mapVB() { const sv = document.querySelector('.fmap'); if (!sv) return null; const v = sv.getAttribute('viewBox').split(' ').map(Number); return { sv, key: sv.dataset.mzkey, x: v[0], y: v[1], w: v[2] }; }
 function mapZoom(mode, f, px, py) {
   const m = mapVB(); if (!m) return;
@@ -1924,9 +1678,9 @@ async function artRead(uri) {
   }
   return txt;
 }
-
-let photoBase = '', photoOk = 0, photoErr = '', photoLast = '';
-const BUILD = 'v130.1-gh';
+const PPROBE = new Set();
+let photoQ = Promise.resolve(), photoBase = '', photoOk = 0, photoErr = '', photoLast = '';
+const BUILD = 'v127-gh';
 const photoLog = [];
 function photoBanner() {
   let d = document.getElementById('pdbg');
@@ -1935,82 +1689,26 @@ function photoBanner() {
   d.textContent = BUILD + ' · photos ' + photoOk + '/' + PTRIED.size + ' — échecs : ' + photoLog.join(' | ') + ' (toucher pour fermer)';
 }
 function photoStatus() { photoBanner(); const s = $('#status'); if (ART && s && photoBase) { s.textContent = photoBase + ' · photos ' + photoOk + '/' + PTRIED.size + (photoErr ? ' (' + photoErr + ')' : ''); } }
-const photoJobs=new Set();
-let runningPhotos=0;
-function paintPhoto(path){
-  for(const img of document.querySelectorAll('img[data-lazyphoto]')){
-    if(img.dataset.lazyphoto!==path) continue;
-    img.src=LIVE[path]; img.removeAttribute('data-lazyphoto');
-    photoObserver?.unobserve(img);
-  }
-}
-function pumpPhotos(){
-  while(runningPhotos<3 && photoJobs.size){
-    const path=photoJobs.values().next().value;
-    photoJobs.delete(path);
-    if(LIVE[path]) {paintPhoto(path);continue;}
-    if(PTRIED.has(path)) continue;
-    if(![...document.querySelectorAll('img[data-lazyphoto]')].some(i=>i.dataset.lazyphoto===path && i.getClientRects().length))continue;
-    PTRIED.add(path); runningPhotos++;
-    artPhotoOne(path).finally(()=>{runningPhotos--;pumpPhotos();});
-  }
-}
-function queuePhoto(img){
-  const p=img.dataset.lazyphoto;
-  if(!p||!img.isConnected)return;
-  if(LIVE[p])return paintPhoto(p);
-  photoJobs.add(p);pumpPhotos();
-}
-const photoObserver=typeof IntersectionObserver==='undefined'?null:new IntersectionObserver(entries=>{
-  for(const e of entries) if(e.isIntersecting)queuePhoto(e.target);
-},{rootMargin:'240px 0px'});
-function watchPhotos(){
-  photoObserver?.disconnect(); photoJobs.clear();
-  for(const img of document.querySelectorAll('dialog[open] img[data-lazyphoto],#view img[data-lazyphoto]')){
-    if(img.closest('dialog[open]')||!photoObserver)queuePhoto(img);else photoObserver.observe(img);
-  }
-}
-// Seuls les octets déjà chiffrés sont conservés. Une photo remplacée reçoit un nouveau chemin.
-async function readPhoto(path){
-  const key=GHKEY;
-  let cache, url;
-  try {
-    cache=await caches.open('cave-photos-130');
-    url=new URL('./.photo-cache/'+encodeURIComponent(ghB64e(GHSALT))+'/'+path,location.href).href;
-    const hit=await cache.match(url);
-    if(hit){
-      try{return await ghDec(key,new Uint8Array(await hit.arrayBuffer()));}
-      catch{await cache.delete(url);}
-    }
-  } catch {cache=null;}
-  const buf=await ghGetRaw(path+'.enc');
-  if(!buf)return null;
-  const bytes=await ghDec(key,new Uint8Array(buf));
-  if(cache) {
+async function artPhotoOne(path) {
+  for (let t = 0; t < 3; t++) {
     try {
-      await cache.put(url,new Response(buf));
-      const keys=await cache.keys();
-      if(keys.length>160)await Promise.all(keys.slice(0,keys.length-144).map(k=>cache.delete(k)));
-    } catch {}
+      const buf = await ghGetRaw(path + '.enc');
+      if (!buf) { photoErr = 'photo absente'; photoLast = path.replace('photos/', '') + ': pas encore publiée'; break; }
+      const bytes = await ghDec(GHKEY, new Uint8Array(buf));
+      const ext = (path.match(/\.(\w+)$/) || [, 'jpg'])[1].toLowerCase(); const mt = ext === 'png' ? 'image/png' : ext === 'webp' ? 'image/webp' : 'image/jpeg';
+      LIVE[path] = URL.createObjectURL(new Blob([bytes], { type: mt })); photoOk++; render(); photoStatus(); return;
+    } catch (e) { photoErr = String((e && e.message) || 'erreur').slice(0, 40); photoLast = path.replace('photos/', '') + ': ' + photoErr; }
+    await new Promise(ok => setTimeout(ok, 1500 * (t + 1)));
   }
-  return bytes;
+  photoLog.push(photoLast || path); photoStatus();
+  setTimeout(() => { PTRIED.delete(path); const i = photoLog.findIndex(x => x.startsWith(path.replace('photos/', ''))); if (i >= 0) photoLog.splice(i, 1); render(); }, 60000);
 }
-async function artPhotoOne(path){
-  try {
-    const bytes=await readPhoto(path);
-    if(!bytes)throw Error('indisponible');
-    const ext=path.split('.').pop().toLowerCase();
-    LIVE[path]=URL.createObjectURL(new Blob([bytes],{type:'image/'+(ext==='jpg'?'jpeg':ext)}));
-    photoOk++;paintPhoto(path);photoStatus();
-  } catch {
-    PTRIED.delete(path);
-    for(const img of document.querySelectorAll('img[data-lazyphoto]')){
-      if(img.dataset.lazyphoto!==path)continue;
-      img.alt='Photo indisponible';photoObserver?.unobserve(img);
-    }
-    photoStatus();
-  }
+function artPhoto(path) {
+  if (!artMcp || PTRIED.has(path) || !/^photos\/[\w\-.]+\.(jpe?g|png|webp)$/i.test(path)) return;
+  PTRIED.add(path);
+  photoQ = photoQ.then(() => artPhotoOne(path));
 }
+window.__pm = p => { if (ART) artPhoto(p); };
 let GHKEY = null, ghSha = null;
 /* ---------- Téléphone : modifications envoyées au PC via inbox.enc ---------- */
 let myOps = new Map(), baseMap = new Map(), GHSALT = null, telTimer = null, telVer = 0, telBusy = false;
@@ -2076,7 +1774,7 @@ function ghLogin(msg) {
   document.body.appendChild(d);
   d.querySelector('form').onsubmit = e => { e.preventDefault(); const f = e.target; ghLS.set('ghTok', f.t.value.trim()); ghLS.set('ghPw', f.p.value); d.remove(); artRefresh(); };
 }
-window.ghLogout = () => { if(window.caches)caches.delete('cave-photos-130').catch(()=>{}); ghLS.set('ghTok', ''); ghLS.set('ghPw', ''); GHKEY = null; ghLogin(''); };
+window.ghLogout = () => { ghLS.set('ghTok', ''); ghLS.set('ghPw', ''); GHKEY = null; ghLogin(''); };
 async function artRefresh() {
   const dl = document.getElementById('dlg'); if (artBusy || telBusy || telTimer && telVer && ghLS.get('telOps') || (dl && dl.open)) return;
   if (!ghLS.get('ghTok') || !ghLS.get('ghPw')) { ghLogin(''); return; }
@@ -2086,10 +1784,12 @@ async function artRefresh() {
     const buf = await ghGetRaw('cave.enc');
     if (!buf) throw Object.assign(new Error('rien'), { code: 'vide' });
     const u = await ghUnpack(ghLS.get('ghPw'), buf); GHKEY = u.key; GHSALT = u.salt;
-    data = normalize(parseCaveText(u.text)); loaded = true; artLast = Date.now(); await artInbox(); if (ARCH.length) applyArch(); await applyConfirmedPair(data.historique); baseMap=entMap(); await phLoadQ(); phSync();
+    data = normalize(parseCaveText(u.text)); loaded = true; artLast = Date.now(); await artInbox(); await phLoadQ(); phSync();
     setStatus('En direct ✓ ' + new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }));
     photoBase = $('#status').textContent + ' · ' + BUILD;
     render(); photoStatus();
+    /* sonde les photos sans dépendre des handlers inline : celles qui ne se chargent pas passent par OneDrive */
+    [...data.vins, ...(data.historique || [])].forEach(v => { const ph = String(v.photo || ''); if (!ph || LIVE[ph] || PTRIED.has(ph) || PPROBE.has(ph)) return; PPROBE.add(ph); const im = new Image(); im.onerror = () => artPhoto(ph); im.src = ph.split('/').map(encodeURIComponent).join('/'); });
   } catch (e) {
     loaded = loaded || false;
     if (e.code === 'pw') { artBusy = false; ghLS.set('ghPw', ''); ghLogin('Mot de passe incorrect.'); return; }
