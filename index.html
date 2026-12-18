@@ -129,6 +129,16 @@ main.wide{max-width:1840px}
 dialog[open]{animation:dlgIn .22s ease-out}@keyframes dlgIn{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
 .epuise{margin-top:8px;font-size:13px;color:#8a5a14;background:#fbf0dc;border-radius:8px;padding:5px 9px;display:inline-block}
 .tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.row .jopen{display:block;background:none;color:var(--acc);border:none;align-self:flex-start;text-align:left;padding:5px 0 2px;font-size:13px;font-weight:650;white-space:normal}
+.jopen:hover{text-decoration:underline}
+.jlog{margin:14px 0;border:1px solid var(--line);border-radius:14px;padding:12px}
+.jlog h3{margin:0 0 9px;font-size:15px}
+.jdates{display:grid;gap:4px;max-height:210px;overflow:auto}
+.jdates button{display:flex;align-items:center;text-align:left;justify-content:space-between;gap:10px;padding:9px 10px;border-radius:9px;font-size:14px;white-space:normal;overflow-wrap:anywhere}
+.jdates strong{white-space:nowrap}
+.jdates [aria-pressed=true]{background:var(--acc);color:white}
+.jlog small{display:block;line-height:1.4;margin-top:4px}
+.jlog>small{color:var(--mute);margin-top:9px}
 .qtyb{display:inline-block;background:var(--acc);color:#fff;border-radius:999px;padding:1px 10px;font-weight:700;font-size:14px;margin-left:8px;vertical-align:middle;white-space:nowrap}
 .tag{font-size:12px;border-radius:6px;padding:2px 7px;background:#f1ebe6;color:#55484d}
 .tag.ok{background:#e1f2e8;color:var(--ok)}.tag.warn{background:#fbecd9;color:#9a5d12}.tag.bad{background:#f9dcda;color:var(--bad)}.tag.info{background:#dcebf7;color:var(--info)}
@@ -323,7 +333,13 @@ const ARCH_EMB = [{"id":"h-viv-58","nom":"Médoc","domaine":"Château Potensac",
 let ARCH = ARCH_EMB.map(x => Object.assign({}, x, { _a: true })), archHandle = null, archMsg = '';
 const ser = () => JSON.stringify(data, (k, v) => k === 'historique' ? v.filter(x => !x._a) : v, 2);
 const archKey = h => String((h.domaine || '') + '|' + (h.nom || '') + '|' + (h.millesime || '')).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9|]/g, '');
-function applyArch(list) { if (list) ARCH = list.map(x => Object.assign({}, x, { _a: true })); const own = data.historique.filter(x => !x._a), seen = new Set(own.map(archKey)); data.historique = own.concat(ARCH.filter(a => !seen.has(archKey(a)))); }
+function applyArch(list) { if (list) ARCH = list.map(x => Object.assign({}, x, { _a: true })); const own = data.historique.filter(x => !x._a), seen = new Set(own.map(h => h.id).filter(Boolean));
+  // Deux dégustations du même vin peuvent avoir des dates et des identifiants distincts.
+  data.historique = own.concat(ARCH.filter(a => {
+    if (!a.id) return !own.some(h => archKey(h) === archKey(a) && h.date === a.date && hq(h) === hq(a));
+    if (seen.has(a.id)) return false;
+    seen.add(a.id); return true;
+  })); }
 const BUS_ITEMS = [];
 /* Fiches complètes des vins bus : fichiers bus-1.txt … bus-6.txt (PC : balises script ; téléphone : lecture OneDrive). Elles remplacent les entrées de base de l'archive. */
 function mergeShards(lists) { const m = new Map(ARCH_EMB.map(x => [archKey(x), Object.assign({}, x, { _a: true })])); lists.forEach(l => (l || []).forEach(x => m.set(archKey(x), Object.assign({}, x, { _a: true })))); ARCH = [...m.values()]; applyArch(); }
@@ -1243,6 +1259,41 @@ function viewBoire0() {
   return `<div class="tools">${vueBtn()}</div><div class="chips">${G.map(([k, l, L]) => `<button class="chip ${bGrp === k ? 'on' : ''}" data-bgrp="${k}">${l} (${L.length} vin${L.length > 1 ? 's' : ''} · ${L.reduce((a, v) => a + v.quantite, 0)} bt)</button>`).join('')}</div>` +
     (cur ? `<div class="${listCls()}">${cur[2].map(rowHtml).join('')}</div>` : '<div class="empty-msg">Choisis un groupe ci-dessus.</div>');
 }
+// Les lignes sources restent indépendantes pour la synchro, les statistiques et l'édition.
+const journalText = s => norm(s).replace(/[’‘]/g,"'").replace(/[‐‑–—]/g,'-').replace(/\s+/g,' ').trim();
+function journalKey(h) {
+  const d = journalText(h.domaine), n = journalText(h.nom), y = String(h.millesime ?? '').trim();
+  if (h.aCompleter || !d || !n || n === 'vin a identifier (photo)' || !/^\d{4}$/.test(y)) return null;
+  return JSON.stringify([d,n,y]);
+}
+function journalNote(h, field='note') {
+  const raw = h[field] || '';
+  if (h.aCompleter || !h.nom || journalText(h.nom) === 'vin a identifier (photo)') return raw;
+  return String(raw).replace(/(?:ajouté par photo le \d{4}-\d{2}-\d{2}(?:\s*\(déjà bu\))?\s*:\s*)?fiche à compléter automatiquement(?:\s*\(lire l['’]étiquette, chercher les données\))?\.?/gi,'').trim();
+}
+function journalGroups(list) {
+  const groups = new Map();
+  for (const h of list) {
+    const key = journalKey(h) ?? h;
+    if (!groups.has(key)) groups.set(key,[]);
+    groups.get(key).push(h);
+  }
+  return [...groups.values()];
+}
+const recentFirst = (a,b) => String(b.date||'').localeCompare(String(a.date||''));
+function journalDates(h) {
+  const key = journalKey(h);
+  const items = key ? data.historique.filter(x=>journalKey(x)===key).sort(recentFirst) : [h];
+  const count = hsum(items);
+  if (count < 2) return '';
+  return `<section class="jlog"><h3>Historique des consommations <span class="qtyb">× ${count}</span></h3>
+    <div class="jdates">${items.map(x=>`<button type="button" data-hfiche="${esc(x.id)}" aria-pressed="${x===h}">
+      <span><b>${esc(fmtDate(x.date)||'Sans date')}</b>${x.lieu?' · '+esc(x.lieu):''}
+      ${journalNote(x)?'<small>'+esc(journalNote(x))+'</small>':''}</span>
+      <strong>× ${hq(x)}</strong></button>`).join('')}</div>
+    ${items.length>1?'<small>Choisis une consommation pour consulter sa fiche. Les actions concernent uniquement la ligne sélectionnée.</small>':''}</section>`;
+}
+
 function viewHisto() {
   const base = data.historique;
   const regs = [...new Set(base.map(h => h.region).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'fr'));
@@ -1259,15 +1310,18 @@ function viewHisto() {
    <div class="chips"><button class="chip ${!hCat ? 'on' : ''}" data-hcat="">Toutes (${hsum(base)})</button>${cats().filter(c => count(c) > 0 || c === hCat).map(c => `<button class="chip ${hCat === c ? 'on' : ''}" data-hcat="${esc(c)}"><i style="background:${colorOf(c)}"></i>${esc(c)} (${count(c)})</button>`).join('')}</div>`;
   if (!L.length) return html + '<div class="empty-msg">' + (base.length ? 'Aucun résultat avec ces filtres.' : 'Aucune bouteille bue enregistrée.') + '</div>';
   let last = null, rows = '';
-  L.forEach(h => {
+  const groups = journalGroups(L);
+  groups.forEach(items => {
+    const latest = [...items].sort(recentFirst);
+    const h = hSort.startsWith('date') ? items[0] : latest[0], count = hsum(items), imageRow = latest.find(x=>photoSrc(x)) || h;
     const g = groupOf(h);
     if (g !== null && g !== last) { rows += `<div class="sec">${esc(g)}</div>`; last = g; }
-    rows += `<div class="row" data-hfiche="${esc(h.id)}">${visuel(h)}<div><div class="dom">${esc(h.domaine || '')}</div><div class="t" data-hfiche="${esc(h.id)}">${title(h)}${hq(h) > 1 ? '<span class="qtyb">× ' + hq(h) + '</span>' : ''}</div>${origine(h)}
-      <div class="pill"><i style="background:${colorOf(h.categorie)}"></i>${esc(h.categorie || '')}${pxShort(h) ? ' · <span class="px">' + pxShort(h) + '</span>' : ''}${rate(h)}</div><div class="s">🗓 ${fmtDate(h.date)}</div>${h.lieu ? `<div class="s">📍 ${esc(h.lieu)}</div>` : ''}${h.note ? `<div class="s" style="color:var(--ink)">« ${esc(h.note)} »</div>` : ''}
+    rows += `<div class="row" data-hfiche="${esc(h.id)}">${visuel(imageRow)}<div><div class="dom">${esc(h.domaine || '')}</div><div class="t" data-hfiche="${esc(h.id)}">${title(h)}<span class="qtyb" title="Bouteilles bues">× ${count}</span></div>${origine(h)}
+      <div class="pill"><i style="background:${colorOf(h.categorie)}"></i>${esc(h.categorie || '')}${pxShort(h) ? ' · <span class="px">' + pxShort(h) + '</span>' : ''}${rate(h)}</div>${items.length>1 ? `<button type="button" class="jopen" data-hfiche="${esc(h.id)}">${items.length} consommations · Voir les dates ›</button><div class="s">${hSort==='date-asc'?'Première':'Dernière'} le ${esc(fmtDate(h.date)||'—')}</div>` : `<div class="s">🗓 ${esc(fmtDate(h.date)||'Sans date')}</div>${h.lieu ? `<div class="s">📍 ${esc(h.lieu)}</div>` : ''}${journalNote(h) ? `<div class="s" style="color:var(--ink)">« ${esc(journalNote(h))} »</div>` : ''}`}
       <div class="tags">${h.vinId ? '' : '<span class="tag">Hors cave</span>'}${h.aVerifier ? '<span class="tag warn">Fiche à vérifier</span>' : ''}${confBadge(h)}${scoreBadge(h, false)}</div>
       <div class="acts"><button data-h2envie="${esc(h.id)}" title="Ajouter ce vin à mes envies">♡ Envie</button><button class="pri" data-h2qty="${esc(h.id)}" title="Ajouter des bouteilles à ma cave">+ Cave</button></div></div></div>`;
   });
-  return html + `<div class="s" style="margin:0 0 8px;color:var(--mute)">${hsum(L)} sur ${hsum(base)} bouteille(s) bue(s)</div><div class="${listCls()}">${rows}</div>`;
+  return html + `<div class="s" style="margin:0 0 8px;color:var(--mute)">${hsum(L)} sur ${hsum(base)} bouteille(s) bue(s) · ${groups.length} fiche${groups.length>1?'s':''}</div><div class="${listCls()}">${rows}</div>`;
 }
 function viewEnvies() {
   return `<div class="tools"><button data-tab="${envBack}" style="border-radius:999px">← Retour</button>${vueBtn(true)}<button class="pri" data-add="envie">+ Ajouter une envie</button></div>` +
@@ -1375,6 +1429,8 @@ function vintFiche(v) {
   return `<div class="sc"><h4>Millésime ${y} <small style="font-weight:400;color:var(--mute)">dans sa région</small></h4>${h}<div class="s" style="margin-top:2px;font-size:12px">Moyenne régionale · case cerclée = ce millésime</div></div>`;
 }
 function ficheBody(v, isCave) {
+  const dates = isCave ? '' : journalDates(v);
+  v = {...v, note: journalNote(v), notes: journalNote(v,'notes')};
   const g = isCave ? garde(v) : { label: '' };
   const links = (v.sources || []).map(u => /^https?:\/\//.test(u) ? `<div><a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(u.replace(/^https?:\/\/(www\.)?/, '').slice(0, 70))}</a></div>` : '').join('');
   const gtxt = (v.gardeDe || v.gardeA) ? esc((v.gardeDe || '?') + ' → ' + (v.gardeA || '?')) + (v.gardeEstimee ? ' <small style="font-weight:400;color:var(--mute)">(estimée)</small>' : '') : '';
@@ -1386,8 +1442,8 @@ function ficheBody(v, isCave) {
     fact(isCave ? 'Prix payé' : 'Prix indicatif', v.prix != null ? eur(v.prix) : '', true), fact('Estimation', pxRange(v), true)].join('') + xF;
   const det = (t, body) => `<details class="sc"><summary>${t}</summary>${body}</details>`;
   const left = `<div class="hero">${canWrite ? `<div class="hphoto" data-photoid="${esc(v.id)}" title="Cliquer pour changer la photo" style="cursor:pointer;position:relative">${visuel(v)}<span style="position:absolute;right:6px;bottom:6px;background:#000a;color:#fff;border-radius:8px;padding:2px 6px;font-size:13px">📷</span></div>` : visuel(v)}<div><div class="dom">${esc(v.domaine || '')}</div><h2>${title(v)}</h2>${origine(v, true)}${photoSrc(v) ? `<div style="margin:6px 0"><button type="button" data-copyphoto="${esc(v.id)}" title="Copier la photo pour la retravailler">📋 Copier la photo</button> <button type="button" data-savephoto="${esc(v.id)}" title="Choisir le dossier et le nom du fichier">💾 Enregistrer sous…</button></div>` : ''}
-    <div class="pill"><i style="background:${colorOf(v.categorie)}"></i>${esc(v.categorie || '')}${isCave ? ' · <b>' + v.quantite + '</b> en cave' : ' · 🗓 ' + fmtDate(v.date)}${rate(v)}</div>
-    </div></div>` +
+    <div class="pill"><i style="background:${colorOf(v.categorie)}"></i>${esc(v.categorie || '')}${isCave ? ' · <b>' + v.quantite + '</b> en cave' : ' · 🗓 ' + esc(fmtDate(v.date))}${rate(v)}</div>
+    </div></div>` + dates +
     (v.aVerifier ? `<div class="warnbox"><b>Fiche à vérifier.</b> ${esc(v.notes || '')}</div>` : '') + confHtml(v) +
     (facts ? `<div class="sc"><h4>Caractéristiques</h4><div class="facts">${facts}</div></div>` : '');
   const right = (v.accords && v.accords.length ? `<div class="sc"><h4>Accords mets-vins</h4><div class="acc">${v.accords.map(a => `<span>${accIcon(a)} ${esc(a)}</span>`).join('')}</div></div>` : '') +
@@ -1406,12 +1462,16 @@ function openFiche(id) {
 }
 function openHFiche(id) {
   const h = data.historique.find(x => x.id === id); if (!h) return;
+  const y = dlg.open ? dlg.querySelector('.jdates')?.scrollTop || 0 : 0;
   openDlg(`<div class="dh plain"><button class="xbtn" data-close>✕</button></div><div class="db">${ficheBody(h, false)}</div>
   <div class="df">${h._a ? '' : `<button class="danger" data-hdel="${esc(h.id)}">Supprimer</button><button data-hedit="${esc(h.id)}">Modifier</button>`}${h.aVerifier ? `<button data-hverif="${esc(h.id)}" title="Retirer le drapeau « Fiche à vérifier »">✓ Marquer vérifié</button>` : ''}<button data-h2envie="${esc(h.id)}">♡ Envie</button><button class="pri" data-h2cave="${esc(h.id)}">→ En cave</button></div>`);
+  const log = dlg.querySelector('.jdates');
+  if (log) { log.scrollTop = y; log.querySelector('[aria-pressed=true]')?.scrollIntoView({block:'nearest'}); }
 }
 const F = (name, label, val, opt = {}) => `<label class="${opt.full ? 'full' : ''}">${label}${opt.area ? `<textarea name="${name}">${esc(val)}</textarea>` : `<input name="${name}" value="${esc(val)}" ${opt.type ? 'type="' + opt.type + '"' : ''} ${opt.step ? 'step="' + opt.step + '"' : ''} ${opt.req ? 'required' : ''} ${opt.list ? 'list="' + opt.list + '"' : ''}>`}</label>`;
 function openForm(kind, v, isNew) {
   v = v || {};
+  v = {...v, note: journalNote(v), notes: journalNote(v,'notes')};
   const isCave = kind === 'vin';
   const extra = isCave ? F('quantite', 'Quantité', v.quantite ?? 1, { type: 'number' }) + F('emplacement', 'Emplacement', v.emplacement) + F('prix', 'Prix payé (€)', v.prix, { step: 'any' }) + F('prixMin', 'Estimation min (€)', v.prixMin, { step: 'any' }) + F('prixMax', 'Estimation max (€)', v.prixMax, { step: 'any' }) + F('gardeDe', 'Garde : de (année)', v.gardeDe, { type: 'number' }) + F('gardeA', 'Garde : à (année)', v.gardeA, { type: 'number' })
     : F('date', 'Date', v.date || today(), { type: 'date' }) + F('quantite', 'Nombre de bouteilles bues', v.quantite ?? 1, { type: 'number' }) + F('lieu', 'Lieu', v.lieu) + F('prix', 'Prix indicatif (€)', v.prix, { step: 'any' }) + F('prixMin', 'Estimation min (€)', v.prixMin, { step: 'any' }) + F('prixMax', 'Estimation max (€)', v.prixMax, { step: 'any' }) + F('note', 'Ma note', v.note, { full: true, area: true });
@@ -1680,7 +1740,7 @@ async function artRead(uri) {
 }
 const PPROBE = new Set();
 let photoQ = Promise.resolve(), photoBase = '', photoOk = 0, photoErr = '', photoLast = '';
-const BUILD = 'v127-gh';
+const BUILD = 'v129-gh';
 const photoLog = [];
 function photoBanner() {
   let d = document.getElementById('pdbg');
@@ -1784,7 +1844,7 @@ async function artRefresh() {
     const buf = await ghGetRaw('cave.enc');
     if (!buf) throw Object.assign(new Error('rien'), { code: 'vide' });
     const u = await ghUnpack(ghLS.get('ghPw'), buf); GHKEY = u.key; GHSALT = u.salt;
-    data = normalize(parseCaveText(u.text)); loaded = true; artLast = Date.now(); await artInbox(); await phLoadQ(); phSync();
+    data = normalize(parseCaveText(u.text)); loaded = true; artLast = Date.now(); await artInbox(); if (ARCH.length) applyArch(); await phLoadQ(); phSync();
     setStatus('En direct ✓ ' + new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }));
     photoBase = $('#status').textContent + ' · ' + BUILD;
     render(); photoStatus();
