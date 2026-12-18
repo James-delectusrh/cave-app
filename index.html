@@ -176,6 +176,15 @@ dialog::backdrop{background:rgba(30,15,20,.45)}
 @media(max-width:640px){.hero{grid-template-columns:104px 1fr}.hero .thumb,.hero .ph{width:104px;height:142px}.hero h2{font-size:19px}}
 a{color:var(--acc)}
 .fgrid{display:block}
+.fgrid .coverage{font-size:13px;color:var(--mute);overflow-wrap:anywhere}
+.fgrid .coverage h4{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 10px;color:var(--ink);margin:0}
+.fgrid .coverage h4 span{font-size:13px;color:var(--acc);font-weight:600}
+.coverage progress{display:block;width:100%;height:6px;border:0;border-radius:6px;overflow:hidden;accent-color:var(--acc);margin:9px 0 5px}
+.coverage progress::-webkit-progress-bar{background:var(--line)}
+.coverage progress::-webkit-progress-value{background:var(--acc)}
+.fgrid .coverage p,.coverage details{margin:5px 0 0;font-size:13px;line-height:1.45}
+.coverage summary{cursor:pointer;color:var(--acc)}
+@media(min-width:1500px){dialog:has(.fgrid.f2){max-width:min(94vw,1320px)!important}}
 @media(min-width:900px){dialog:has(.fgrid){max-width:1040px}.fgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 18px;align-items:start}.fgrid .db,dialog:has(.fgrid) .db{max-height:84vh}.fgrid .hero{margin-bottom:12px}.fgrid .facts{grid-template-columns:repeat(3,1fr);gap:8px}.fgrid .facts div{padding:7px 10px}.fgrid .facts b{font-size:14px}.fgrid .sc{margin-bottom:10px}}
 details.sc summary{cursor:pointer;font-size:15px;font-weight:600;list-style:none}details.sc summary::before{content:'▸ ';color:var(--mute)}details.sc[open] summary::before{content:'▾ '}details.sc[open] summary{margin-bottom:8px}
 .row[data-fiche],.row[data-hfiche]{cursor:pointer}
@@ -626,7 +635,7 @@ const confHtml = v => {
   const stored = !!(v && v.confiance), A = stored ? null : confAuto(v || {}), k = stored ? (v.confiance === 'verifiee' ? 'verifiee' : capSpi(v, v.confiance)) : A.k, c = CF[k]; if (!c) return '';
   const ch = stored ? (v.confianceChamps && typeof v.confianceChamps === 'object' ? Object.entries(v.confianceChamps) : []) : A.est.map(e => [e, 'estimé']);
   const raison = stored ? v.confianceRaison : A.raison;
-  return `<div class="cfbox"><div class="cfh">${c[0]} ${c[1]}${k === 'verifiee' ? ' — vérifiée par toi ✓' : ''}${stored ? '' : ' <span style="font-weight:400;font-size:12px;color:#7b7075">· indice calculé</span>'}</div>${raison ? `<div class="cfr">${esc(raison)}</div>` : ''}${(() => { const sc = ficheScore(v || {}, (v || {}).quantite != null), miss = sc.miss || []; return ch.length || miss.length ? `<details class="cfd"><summary>Détail par champ</summary>${ch.length ? `<div class="cfg">${ch.map(([kk, o]) => { const [cl, lb] = CF_ORIG(o); return `<span><b>${esc(kk)}</b><em class="${cl}" style="font-style:normal">${lb}</em></span>`; }).join('')}</div>` : ''}${miss.length ? `<div class="cfm">Manquant : ${miss.map(esc).join(', ')}</div>` : ''}</details>` : ''; })()}</div>`;
+  return `<div class="cfbox"><div class="cfh">${c[0]} ${c[1]}${k === 'verifiee' ? ' — vérifiée par toi ✓' : ''}${stored ? '' : ' <span style="font-weight:400;font-size:12px;color:#7b7075">· indice calculé</span>'}</div>${raison ? `<div class="cfr">${esc(raison)}</div>` : ''}${(() => { return ch.length ? `<details class="cfd"><summary>Détail par champ</summary>${ch.length ? `<div class="cfg">${ch.map(([kk, o]) => { const [cl, lb] = CF_ORIG(o); return `<span><b>${esc(kk)}</b><em class="${cl}" style="font-style:normal">${lb}</em></span>`; }).join('')}</div>` : ''}</details>` : ''; })()}</div>`;
 };
 function scoreBadge(v, withGarde) {
   const s = ficheScore(v, withGarde);
@@ -1314,11 +1323,11 @@ function viewHisto() {
   groups.forEach(items => {
     const latest = [...items].sort(recentFirst);
     const h = hSort.startsWith('date') ? items[0] : latest[0], count = hsum(items), imageRow = latest.find(x=>photoSrc(x)) || h;
-    const g = groupOf(h);
+    const g = groupOf(h), summary = items.length>1 ? wineView(h,items).view : h;
     if (g !== null && g !== last) { rows += `<div class="sec">${esc(g)}</div>`; last = g; }
     rows += `<div class="row" data-hfiche="${esc(h.id)}">${visuel(imageRow)}<div><div class="dom">${esc(h.domaine || '')}</div><div class="t" data-hfiche="${esc(h.id)}">${title(h)}<span class="qtyb" title="Bouteilles bues">× ${count}</span></div>${origine(h)}
       <div class="pill"><i style="background:${colorOf(h.categorie)}"></i>${esc(h.categorie || '')}${pxShort(h) ? ' · <span class="px">' + pxShort(h) + '</span>' : ''}${rate(h)}</div>${items.length>1 ? `<button type="button" class="jopen" data-hfiche="${esc(h.id)}">${items.length} consommations · Voir les dates ›</button><div class="s">${hSort==='date-asc'?'Première':'Dernière'} le ${esc(fmtDate(h.date)||'—')}</div>` : `<div class="s">🗓 ${esc(fmtDate(h.date)||'Sans date')}</div>${h.lieu ? `<div class="s">📍 ${esc(h.lieu)}</div>` : ''}${journalNote(h) ? `<div class="s" style="color:var(--ink)">« ${esc(journalNote(h))} »</div>` : ''}`}
-      <div class="tags">${h.vinId ? '' : '<span class="tag">Hors cave</span>'}${h.aVerifier ? '<span class="tag warn">Fiche à vérifier</span>' : ''}${confBadge(h)}${scoreBadge(h, false)}</div>
+      <div class="tags">${h.vinId ? '' : '<span class="tag">Hors cave</span>'}${h.aVerifier ? '<span class="tag warn">Fiche à vérifier</span>' : ''}${confBadge(h)}${scoreBadge(summary, !!summary.millesime)}</div>
       <div class="acts"><button data-h2envie="${esc(h.id)}" title="Ajouter ce vin à mes envies">♡ Envie</button><button class="pri" data-h2qty="${esc(h.id)}" title="Ajouter des bouteilles à ma cave">+ Cave</button></div></div></div>`;
   });
   return html + `<div class="s" style="margin:0 0 8px;color:var(--mute)">${hsum(L)} sur ${hsum(base)} bouteille(s) bue(s) · ${groups.length} fiche${groups.length>1?'s':''}</div><div class="${listCls()}">${rows}</div>`;
@@ -1428,8 +1437,62 @@ function vintFiche(v) {
   if (c === 'BxR') { const p = bxSide(v); h += vintScale(p ? 'Rive droite (Pomerol, Saint-Émilion…)' : 'Rive gauche (Médoc, Graves…)', k => (VINT_BX[k] || [])[p], y, 10, 2); }
   return `<div class="sc"><h4>Millésime ${y} <small style="font-weight:400;color:var(--mute)">dans sa région</small></h4>${h}<div class="s" style="margin-top:2px;font-size:12px">Moyenne régionale · case cerclée = ce millésime</div></div>`;
 }
+// Vue de consultation uniquement. Les données saisies et les actions restent liées à leur date.
+function wineView(row, siblings) {
+  const view = {...row}, borrowed = [], unclear = [];
+  const key = journalKey(row);
+  if (!key || isSpi(row)) return {view,borrowed,unclear};
+  const compatible = (siblings || data.historique).filter(x=>x!==row && journalKey(x)===key &&
+    ['categorie','appellation','pays'].every(k=>!x[k] || !row[k] || journalText(x[k])===journalText(row[k])));
+  if (!compatible.length) return {view,borrowed,unclear};
+  const definitions = [
+    ['Cépages','cepages'],['Alcool','alcool'],['Service','service'],['Garde','gardeDe','gardeA'],
+    ['Région','region'],['Appellation','appellation'],['Pays','pays'],['Description','description'],
+    ['Accords','accords'],['Estimation du prix','prixMin','prixMax'],['Note Vivino','noteVivino','avisVivino']
+  ];
+  const estimates = new Set(row.estimes||[]);
+  const sources = new Set(row.sources||[]);
+  for (const [label,...keys] of definitions) {
+    if (keys.some(k=>hasV(row[k]))) continue;
+    const estimated = x => (keys[0]==='gardeDe' && x.gardeEstimee) || (x.estimes||[]).some(e=>
+      [...keys,label,keys[0]==='prixMin'?'prix':keys[0]].some(k=>journalText(e)===journalText(k)));
+    const rank = x => (estimated(x)?0:20) + (x.confiance==='verifiee'?10:0) +
+      ({haute:6,moyenne:3,faible:0}[confLvl(x)]||0) + (x.confianceChamps?.[keys[0]]?1:0);
+    const candidates = compatible.filter(x=>!x.aVerifier && x.confiance!=='faible' &&
+      (keys[0]==='prixMin' ? keys.some(k=>hasV(x[k])) : hasV(x[keys[0]])))
+      .sort((a,b)=>rank(b)-rank(a)||recentFirst(a,b));
+    const pick = candidates[0];
+    if (!pick) continue;
+    if (candidates.some(x=>rank(x)===rank(pick) && keys.some(k=>hasV(x[k]) && hasV(pick[k]) &&
+        journalText(String(x[k]))!==journalText(String(pick[k]))))) { unclear.push(label); continue; }
+    for (const k of keys) if (hasV(pick[k])) view[k]=pick[k];
+    if (keys[0]==='gardeDe') view.gardeEstimee=!!estimated(pick);
+    if (estimated(pick)) estimates.add(keys[0]==='prixMin'?'prix':keys[0]);
+    for (const url of pick.sources||[]) sources.add(url);
+    borrowed.push([label,fmtDate(pick.date)||'Sans date',!!estimated(pick)]);
+  }
+  view.estimes=[...estimates];view.sources=[...sources];
+  return {view,borrowed,unclear};
+}
+function wineCoverage(v, info) {
+  const sc=ficheScore(v,!!v.millesime);
+  const filled=sc.ok.length+sc.estim.length, total=filled+sc.miss.length;
+  const estimated=[...new Set([...sc.estim,...info.borrowed.filter(x=>x[2]).map(x=>x[0])])];
+  return `<section class="sc coverage"><h4>Fiche du vin <span>${filled} / ${total} champs renseignés</span></h4>
+    <progress max="${total}" value="${filled}" aria-label="Champs renseignés"></progress>
+    ${sc.miss.length?`<p>À compléter · ${esc(sc.miss.join(', '))}</p>`:''}
+    ${estimated.length?`<p>Estimations · ${esc(estimated.join(', '))}</p>`:''}
+    ${info.unclear.length?`<p>Valeurs divergentes · ${esc(info.unclear.join(', '))}</p>`:''}
+    ${info.borrowed.length?`<details><summary>Autres consommations · ${esc(info.borrowed.map(x=>x[0]).join(', '))}</summary>
+    <p>Ces informations complètent uniquement l’affichage.</p>
+    ${info.borrowed.map(([name,date,est])=>`<div>${esc(name)} · ${esc(date)}${est?' (estimation)':''}</div>`).join('')}</details>`:''}</section>`;
+}
+
 function ficheBody(v, isCave) {
   const dates = isCave ? '' : journalDates(v);
+  const original = v;
+  const info = isCave ? {view:v,borrowed:[],unclear:[]} : wineView(v);
+  v = info.view;
   v = {...v, note: journalNote(v), notes: journalNote(v,'notes')};
   const g = isCave ? garde(v) : { label: '' };
   const links = (v.sources || []).map(u => /^https?:\/\//.test(u) ? `<div><a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(u.replace(/^https?:\/\/(www\.)?/, '').slice(0, 70))}</a></div>` : '').join('');
@@ -1437,16 +1500,16 @@ function ficheBody(v, isCave) {
   const est = (k, h) => h && (v.estimes || []).includes(k) ? h + ' <small style="font-weight:400;color:var(--mute)">(estimé)</small>' : h;
   const clsN = classFor(v), xF = [fact('Verre', `<span data-goverre="1" style="cursor:pointer;border-bottom:1px dotted currentColor" title="Voir le guide des verres">🥂 ${esc(verreFor(v))}</span>`), fact('Classement', clsN ? `<span data-goclass="1" style="cursor:pointer;border-bottom:1px dotted currentColor" title="Voir la hiérarchie des classements">🏅 ${esc(clsN)}</span>` : '')].join('');
   const factsSpi = [fact('Type', esc(v.typeSpi)), fact('Âge', v.age != null && v.age !== '' ? esc(v.age) + ' ans' : ''), fact('Degré', v.alcool != null ? esc(v.alcool) + ' %' : '', true), fact('Volume', esc(v.volume)), fact('N° de bouteille', esc(v.numero)), fact('Origine', mapLink(v, esc([v.region, v.pays].filter(Boolean).join(', ')))), ...(isCave ? [fact('Emplacement', esc(v.emplacement))] : [fact('Lieu', esc(v.lieu))]), fact(isCave ? 'Prix payé' : 'Prix indicatif', v.prix != null ? eur(v.prix) : '', true), fact('Estimation', pxRange(v), true)].join('') + xF;
-  const facts = isSpi(v) ? factsSpi : [fact('Cépages', est('cepages', cepLinks(v.cepages))), fact('Alcool', est('alcool', v.alcool != null ? esc(v.alcool) + ' %' : ''), true), fact('Service', est('service', esc(v.service)), true), fact('Région', mapLink(v, esc([v.region, v.pays].filter(Boolean).join(', ')))),
+  const facts = isSpi(v) ? factsSpi : [fact('Cépages', est('cepages', cepLinks(v.cepages)), true), fact('Alcool', est('alcool', v.alcool != null ? esc(v.alcool) + ' %' : ''), true), fact('Service', est('service', esc(v.service)), true), fact('Région', mapLink(v, esc([v.region, v.pays].filter(Boolean).join(', ')))),
     fact('Garde', (gtxt ? gtxt + ' ' : '') + (g.label ? `<span class="tag ${g.cls}">${g.label}</span>` : ''), true), ...(isCave ? [fact('Emplacement', esc(v.emplacement))] : [fact('Lieu', esc(v.lieu))]),
     fact(isCave ? 'Prix payé' : 'Prix indicatif', v.prix != null ? eur(v.prix) : '', true), fact('Estimation', pxRange(v), true)].join('') + xF;
   const det = (t, body) => `<details class="sc"><summary>${t}</summary>${body}</details>`;
   const left = `<div class="hero">${canWrite ? `<div class="hphoto" data-photoid="${esc(v.id)}" title="Cliquer pour changer la photo" style="cursor:pointer;position:relative">${visuel(v)}<span style="position:absolute;right:6px;bottom:6px;background:#000a;color:#fff;border-radius:8px;padding:2px 6px;font-size:13px">📷</span></div>` : visuel(v)}<div><div class="dom">${esc(v.domaine || '')}</div><h2>${title(v)}</h2>${origine(v, true)}${photoSrc(v) ? `<div style="margin:6px 0"><button type="button" data-copyphoto="${esc(v.id)}" title="Copier la photo pour la retravailler">📋 Copier la photo</button> <button type="button" data-savephoto="${esc(v.id)}" title="Choisir le dossier et le nom du fichier">💾 Enregistrer sous…</button></div>` : ''}
     <div class="pill"><i style="background:${colorOf(v.categorie)}"></i>${esc(v.categorie || '')}${isCave ? ' · <b>' + v.quantite + '</b> en cave' : ' · 🗓 ' + esc(fmtDate(v.date))}${rate(v)}</div>
     </div></div>` + dates +
-    (v.aVerifier ? `<div class="warnbox"><b>Fiche à vérifier.</b> ${esc(v.notes || '')}</div>` : '') + confHtml(v) +
+    (v.aVerifier ? `<div class="warnbox"><b>Fiche à vérifier.</b> ${esc(v.notes || '')}</div>` : '') + confHtml(original) +
     (facts ? `<div class="sc"><h4>Caractéristiques</h4><div class="facts">${facts}</div></div>` : '');
-  const right = (v.accords && v.accords.length ? `<div class="sc"><h4>Accords mets-vins</h4><div class="acc">${v.accords.map(a => `<span>${accIcon(a)} ${esc(a)}</span>`).join('')}</div></div>` : '') +
+  const right = wineCoverage(v,info) + (v.accords && v.accords.length ? `<div class="sc"><h4>Accords mets-vins</h4><div class="acc">${v.accords.map(a => `<span>${accIcon(a)} ${esc(a)}</span>`).join('')}</div></div>` : '') +
     (v.description ? `<div class="sc"><h4>À propos de ce vin</h4><p>${esc(v.description)}</p></div>` : '') +
     (v.degustation ? `<div class="sc"><h4>Dégustation</h4><p>${esc(v.degustation)}</p></div>` : '') + vintFiche(v) +
     (!isCave && v.note ? `<div class="sc"><h4>Ma note</h4><p>${esc(v.note)}</p></div>` : '') +
@@ -1740,7 +1803,7 @@ async function artRead(uri) {
 }
 const PPROBE = new Set();
 let photoQ = Promise.resolve(), photoBase = '', photoOk = 0, photoErr = '', photoLast = '';
-const BUILD = 'v129-gh';
+const BUILD = 'v130-gh';
 const photoLog = [];
 function photoBanner() {
   let d = document.getElementById('pdbg');
